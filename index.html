@@ -1157,9 +1157,6 @@
               دخول مجاني إلى المنصة
             </button>
 
-            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);">
-              دخول الإدارة الافتراضي للتجربة: <strong>01000000000</strong> / كلمة المرور: <strong>admin123</strong>
-            </div>
           </form>
 
           <form id="registerForm" class="hidden">
@@ -1836,7 +1833,7 @@
       const safeRoom = (roomName || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
       const encodedName = encodeURIComponent(displayName || "طالب منصة نور");
       const muteSetting = isModerator ? "false" : "true";
-      const configHash = `#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=${muteSetting}`;
+      const configHash = `#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=${muteSetting}`;
       return `https://meet.jit.si/${safeRoom}${configHash}`;
     }
 
@@ -2558,7 +2555,7 @@
 
       const iframe = document.createElement("iframe");
       iframe.src = roomUrl;
-      iframe.allow = "camera; microphone; fullscreen; display-capture; autoplay";
+      iframe.allow = "camera *; microphone *; fullscreen *; display-capture *; autoplay *";
       iframe.allowFullscreen = true;
       stage.prepend(iframe);
 
