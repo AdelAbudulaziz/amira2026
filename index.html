@@ -1014,7 +1014,7 @@
     .modal-card {
       background: var(--surface);
       border-radius: var(--radius);
-      max-width: 820px;
+      max-width: 900px;
       width: 100%;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
@@ -1299,7 +1299,7 @@
 
         <!-- خيارات الدفع وواتساب وملحوظة التفعيل -->
         <div class="payment-box">
-          <div style="font-weight: 900; font-size: 1rem;">خيارات الدفع والاشتراك</div>
+          <div style="font-weight: 900; font-size: 1rem;">خيارات الدفع والاشتراك — الدفع عن طريق فودافون كاش</div>
           <div class="payment-methods-row">
             <div class="payment-chip">
               <span>فودافون كاش:</span>
@@ -1377,7 +1377,7 @@
       <!-- تقسيم حسب المادة للطالب وإضافة مادة أخرى لحسابه -->
       <div class="card">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <h3 style="font-weight: 900; font-size: 1.05rem;">المواد الدراسية</h3>
+          <h3 style="font-weight: 900; font-size: 1.05rem;">المواد الدراسية المسجّلة في حسابك</h3>
           <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
             <select id="studentAddSubjectSelect" style="width: auto; min-width: 170px; padding: 7px 11px; font-size: 0.85rem;"></select>
             <button type="button" class="btn btn-outline btn-sm" id="studentAddSubjectBtn">+ إضافة مادة لحسابي</button>
@@ -1434,11 +1434,11 @@
       </div>
 
       <div class="alert alert-warn hidden" id="expiredSubscriptionAlert">
-        المادة المختارة حالياً في وضع الدخول المجاني: يمكنك مشاهدة الدروس المجانية، بينما تُفتح الدروس المدفوعة بعد موافقة الإدارة بعد المراجعة واستلام التحويل على أرقام فودافون كاش وإرسال صورة التحويل على واتساب 01099776670.
+        المادة المختارة حالياً في وضع الدخول المجاني: يمكنك مشاهدة الدروس المجانية، بينما تُفتح الدروس المدفوعة والحصة المباشرة التفاعلية بعد موافقة الإدارة بعد المراجعة واستلام التحويل على أرقام فودافون كاش وإرسال صورة التحويل على واتساب 01099776670.
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="live" id="tabLiveBtn">الحصة المباشرة (Live)</button>
+        <button class="tab-btn active" data-tab="live" id="tabLiveBtn">الحصة المباشرة التفاعلية (Live)</button>
         <button class="tab-btn" data-tab="lessons" id="tabLessonsBtn">الدروس المخزّنة (مجانية ومدفوعة)</button>
       </div>
 
@@ -1448,11 +1448,12 @@
             <span id="liveStatusBadge" class="status-pill" style="margin-bottom: 8px;"></span>
             <h3 id="liveTitleText" style="font-weight: 800; margin-bottom: 4px;"></h3>
             <p id="liveScheduleText" style="color: var(--muted); font-size: 0.9rem;"></p>
+            <p style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">تُفتح غرفة الشرح التفاعلية مباشرة داخل المنصة باسمك.</p>
           </div>
           <div>
-            <a id="joinLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">
-              دخول الحصة المباشرة
-            </a>
+            <button type="button" id="joinLiveBtn" class="btn btn-success">
+              دخول الحصة المباشرة الآن
+            </button>
           </div>
         </div>
       </div>
@@ -1468,7 +1469,7 @@
       <div class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
         <div>
           <h2 style="font-weight: 800;">لوحة تحكم المعلم / الإدارة — منصة نور التعليمية</h2>
-          <p style="color: var(--muted); font-size: 0.9rem;">إدارة المواد، الحصص المباشرة، الدروس المخزّنة، البوسترات، واشتراكات الطلاب لكل مادة.</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">إدارة المواد، الحصص المباشرة التفاعلية، الدروس المخزّنة، البوسترات، واشتراكات الطلاب لكل مادة.</p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <div style="min-width: 195px;">
@@ -1547,17 +1548,22 @@
       </div>
 
       <div class="card">
-        <h3 style="font-weight: 800; margin-bottom: 14px;">إدارة الحصص المباشرة (Live)</h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+          <div>
+            <h3 style="font-weight: 800;">إدارة الحصص المباشرة التفاعلية (Live) لكل صف ومادة</h3>
+            <p style="color: var(--muted); font-size: 0.84rem;">اكتب اسم الغرفة (بالإنجليزية بدون مسافات مثل <strong>Noor_G4_Arabic</strong>) واضغط "دخول كمعلم" لبدء الشرح مباشرة داخل المنصة.</p>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>الصف الدراسي</th>
+                <th>الصف والمادة</th>
                 <th>عنوان الحصة</th>
                 <th>الموعد</th>
-                <th>رابط الاجتماع (Zoom / Meet)</th>
+                <th>كود الغرفة التفاعلية (Jitsi)</th>
                 <th>الحالة</th>
-                <th>حفظ</th>
+                <th>إجراءات</th>
               </tr>
             </thead>
             <tbody id="adminLiveTableBody"></tbody>
@@ -1794,7 +1800,10 @@
         if (parsed?.role === "student" && parsed?.user?.phone) {
           const fresh = state.students.find(s => s.phone === parsed.user.phone) || parsed.user;
           const normalized = ensureStudentSubjectsModel(fresh);
-          state.activeStudentSubjectId = normalized.subjectId || "arabic";
+          const enrolled = Object.keys(normalized.subjects);
+          state.activeStudentSubjectId = enrolled.includes(normalized.subjectId)
+            ? normalized.subjectId
+            : (enrolled[0] || "arabic");
           return { role: "student", user: normalized };
         }
       } catch (_) {
@@ -1812,6 +1821,23 @@
       return state.subjects.find(s => s.id === subjectId)?.name
         || DEFAULT_SUBJECTS.find(s => s.id === subjectId)?.name
         || ((subjectId || "").toLowerCase() === "arabic" ? "اللغة العربية" : subjectId);
+    }
+
+    function getLiveRoomKey(gradeId, subjectId) {
+      return `${gradeId}_${subjectId || "arabic"}`;
+    }
+
+    function defaultJitsiRoomCode(gradeId, subjectId) {
+      const cleanSub = (subjectId || "arabic").replace(/[^A-Za-z0-9]/g, "");
+      return `NoorEdu_${gradeId}_${cleanSub}`;
+    }
+
+    function buildJitsiRoomUrl(roomName, displayName, isModerator = false) {
+      const safeRoom = (roomName || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
+      const encodedName = encodeURIComponent(displayName || "طالب منصة نور");
+      const muteSetting = isModerator ? "false" : "true";
+      const configHash = `#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=${muteSetting}`;
+      return `https://meet.jit.si/${safeRoom}${configHash}`;
     }
 
     function ensureStudentSubjectsModel(student) {
@@ -1867,13 +1893,18 @@
     function seedInitialData() {
       const liveSessions = {};
       GRADES.forEach((g, idx) => {
-        liveSessions[g.id] = {
-          gradeId: g.id,
-          title: `حصة مباشرة - ${g.name}`,
-          schedule: idx < 5 ? "الأحد والثلاثاء - 5:00 مساءً" : "الاثنين والأربعاء - 7:00 مساءً",
-          meetingUrl: "https://zoom.us/j/1234567890",
-          isLive: idx === 3
-        };
+        DEFAULT_SUBJECTS.forEach(s => {
+          const rKey = getLiveRoomKey(g.id, s.id);
+          liveSessions[rKey] = {
+            roomKey: rKey,
+            gradeId: g.id,
+            subjectId: s.id,
+            title: `حصة مباشرة (${s.name}) - ${g.name}`,
+            schedule: idx < 5 ? "الأحد والثلاثاء - 5:00 مساءً" : "الاثنين والأربعاء - 7:00 مساءً",
+            meetingUrl: defaultJitsiRoomCode(g.id, s.id),
+            isLive: idx === 3 && s.id === "arabic"
+          };
+        });
       });
 
       const posters = HOME_POSTERS_LIST.map((item, i) => ({
@@ -2067,16 +2098,21 @@
       const liveSnap = await getDocs(collection(db, "live_sessions"));
       const liveMap = {};
       GRADES.forEach(g => {
-        liveMap[g.id] = {
-          gradeId: g.id,
-          title: `حصة مباشرة - ${g.name}`,
-          schedule: "يُحدد عبر الجدول",
-          meetingUrl: "",
-          isLive: false
-        };
+        state.subjects.forEach(s => {
+          const rKey = getLiveRoomKey(g.id, s.id);
+          liveMap[rKey] = {
+            roomKey: rKey,
+            gradeId: g.id,
+            subjectId: s.id,
+            title: `حصة مباشرة (${s.name}) - ${g.name}`,
+            schedule: "يُحدد عبر الجدول",
+            meetingUrl: defaultJitsiRoomCode(g.id, s.id),
+            isLive: false
+          };
+        });
       });
       liveSnap.forEach(docSnap => {
-        liveMap[docSnap.id] = { gradeId: docSnap.id, ...docSnap.data() };
+        liveMap[docSnap.id] = { roomKey: docSnap.id, ...docSnap.data() };
       });
       state.liveSessions = liveMap;
 
@@ -2124,10 +2160,10 @@
       populateSubjectSelects();
     }
 
-    async function saveLiveSession(gradeId, payload) {
-      state.liveSessions[gradeId] = { gradeId, ...payload };
+    async function saveLiveSession(roomKey, payload) {
+      state.liveSessions[roomKey] = { roomKey, ...payload };
       if (isFirebaseConfigured) {
-        await setDoc(doc(db, "live_sessions", gradeId), state.liveSessions[gradeId]);
+        await setDoc(doc(db, "live_sessions", roomKey), state.liveSessions[roomKey]);
       } else {
         saveLocal();
       }
@@ -2247,6 +2283,29 @@
       } else {
         student.subjects[subjectId].enrolled = true;
       }
+      const idx = state.students.findIndex(s => s.phone === phone);
+      state.students[idx] = student;
+      if (isFirebaseConfigured) {
+        await setDoc(doc(db, "students", phone), student);
+      } else {
+        saveLocal();
+      }
+      return student;
+    }
+
+    async function unenrollStudentFromSubject(phone, subjectId) {
+      const raw = state.students.find(s => s.phone === phone);
+      if (!raw) return null;
+      const student = ensureStudentSubjectsModel(raw);
+      const keys = Object.keys(student.subjects);
+      if (keys.length <= 1 || !student.subjects[subjectId]) return student;
+
+      delete student.subjects[subjectId];
+      if (student.subjectId === subjectId) {
+        student.subjectId = Object.keys(student.subjects)[0] || "arabic";
+      }
+      student.isActive = Object.values(student.subjects).some(s => s.isActive);
+
       const idx = state.students.findIndex(s => s.phone === phone);
       state.students[idx] = student;
       if (isFirebaseConfigured) {
@@ -2487,6 +2546,25 @@
       });
     }
 
+    function openLiveJitsiModal(liveTitle, roomUrl, watermarkLabel) {
+      const modal = document.getElementById("videoModal");
+      const stage = document.getElementById("playerStage");
+      const watermark = document.getElementById("videoWatermark");
+
+      document.getElementById("modalLessonTitle").textContent = liveTitle || "الحصة المباشرة";
+      watermark.textContent = watermarkLabel;
+
+      stage.querySelectorAll("video, iframe").forEach(el => el.remove());
+
+      const iframe = document.createElement("iframe");
+      iframe.src = roomUrl;
+      iframe.allow = "camera; microphone; fullscreen; display-capture; autoplay";
+      iframe.allowFullscreen = true;
+      stage.prepend(iframe);
+
+      modal.classList.add("open");
+    }
+
     function renderStudentView() {
       const found = state.students.find(s => s.phone === state.session.user.phone) || state.session.user;
       const freshStudent = ensureStudentSubjectsModel(found);
@@ -2519,13 +2597,17 @@
       tabsEl.innerHTML = allTabSubjects.map(sid => {
         const isSelected = sid === state.activeStudentSubjectId;
         const active = isSubjectSubscriptionValid(freshStudent, sid);
+        const canRemove = allTabSubjects.length > 1;
         return `
-          <button type="button" class="subject-tab-btn ${isSelected ? "active" : ""}" data-subject="${sid}">
-            <span>${getSubjectName(sid)}</span>
-            <span class="status-pill ${active ? "pill-active" : "pill-free"}" style="padding: 2px 8px; font-size: 0.72rem;">
-              ${active ? "مفعّل" : "مجاني"}
-            </span>
-          </button>
+          <div style="display: inline-flex; align-items: center; gap: 4px;">
+            <button type="button" class="subject-tab-btn ${isSelected ? "active" : ""}" data-subject="${sid}">
+              <span>${getSubjectName(sid)}</span>
+              <span class="status-pill ${active ? "pill-active" : "pill-free"}" style="padding: 2px 8px; font-size: 0.72rem;">
+                ${active ? "مفعّل" : "مجاني"}
+              </span>
+            </button>
+            ${canRemove ? `<button type="button" class="btn btn-danger btn-sm remove-subject-btn" data-subject="${sid}" style="padding: 4px 8px; font-size: 0.75rem;" title="إزالة المادة">×</button>` : ""}
+          </div>
         `;
       }).join("");
 
@@ -2536,6 +2618,20 @@
         });
       });
 
+      tabsEl.querySelectorAll(".remove-subject-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.dataset.subject;
+          const ok = confirm(`هل تريد إزالة مادة (${getSubjectName(sid)}) من حسابك؟`);
+          if (!ok) return;
+          const updated = await unenrollStudentFromSubject(freshStudent.phone, sid);
+          if (updated) {
+            state.session.user = updated;
+            state.activeStudentSubjectId = updated.subjectId || Object.keys(updated.subjects)[0] || "arabic";
+            renderStudentView();
+          }
+        });
+      });
+
       const currentSubId = state.activeStudentSubjectId;
       const currentSubObj = freshStudent.subjects[currentSubId];
       const validForSubject = isSubjectSubscriptionValid(freshStudent, currentSubId);
@@ -2543,7 +2639,7 @@
       document.getElementById("activeSubjectNameLabel").textContent = `المادة الحالية: ${getSubjectName(currentSubId)}`;
       document.getElementById("activeSubjectSubNote").textContent = validForSubject
         ? `اشتراك المادة نشط حتى: ${currentSubObj?.expiresAt || "غير محدد"}`
-        : "الدخول مجاني للحصص المجانية؛ والدروس المدفوعة تُفعّل بعد موافقة الإدارة واستلام التحويل.";
+        : "الدخول مجاني للحصص المجانية؛ والدروس المدفوعة والحصة التفاعلية تُفعّل بعد موافقة الإدارة واستلام التحويل.";
 
       const subBadge = document.getElementById("activeSubjectSubBadge");
       subBadge.className = `status-pill ${validForSubject ? "pill-active" : "pill-free"}`;
@@ -2559,24 +2655,29 @@
 
       document.getElementById("expiredSubscriptionAlert").classList.toggle("hidden", validForSubject);
 
-      const live = state.liveSessions[freshStudent.gradeId] || {};
+      const rKey = getLiveRoomKey(freshStudent.gradeId, currentSubId);
+      const live = state.liveSessions[rKey] || state.liveSessions[freshStudent.gradeId] || {};
       const liveBadge = document.getElementById("liveStatusBadge");
       liveBadge.className = `status-pill ${live.isLive ? "pill-live" : "pill-offline"}`;
-      liveBadge.textContent = live.isLive ? "بث مباشر الآن" : "لا يوجد بث نشط حالياً";
+      liveBadge.textContent = live.isLive ? "بث مباشر تفاعلي الآن" : "لا يوجد بث نشط حالياً";
 
-      document.getElementById("liveTitleText").textContent = `${live.title || getGradeName(freshStudent.gradeId)} (${getSubjectName(currentSubId)})`;
+      const displayLiveTitle = live.title || `حصة مباشرة (${getSubjectName(currentSubId)}) - ${getGradeName(freshStudent.gradeId)}`;
+      document.getElementById("liveTitleText").textContent = displayLiveTitle;
       document.getElementById("liveScheduleText").textContent = `الموعد: ${live.schedule || "لم يُحدد"}`;
 
       const joinBtn = document.getElementById("joinLiveBtn");
-      if (validForSubject && live.meetingUrl) {
-        joinBtn.href = live.meetingUrl;
-        joinBtn.style.pointerEvents = "auto";
-        joinBtn.style.opacity = "1";
-      } else {
-        joinBtn.href = "#";
-        joinBtn.style.pointerEvents = "none";
-        joinBtn.style.opacity = "0.5";
-      }
+      const roomCodeOrUrl = (live.meetingUrl || "").trim() || defaultJitsiRoomCode(freshStudent.gradeId, currentSubId);
+      const canJoinLive = Boolean(validForSubject && live.isLive);
+
+      joinBtn.disabled = !canJoinLive;
+      joinBtn.style.opacity = canJoinLive ? "1" : "0.55";
+      joinBtn.onclick = () => {
+        if (!canJoinLive) return;
+        const finalUrl = roomCodeOrUrl.startsWith("http")
+          ? roomCodeOrUrl
+          : buildJitsiRoomUrl(roomCodeOrUrl, freshStudent.name, false);
+        openLiveJitsiModal(displayLiveTitle, finalUrl, `${freshStudent.name} | ${freshStudent.phone}`);
+      };
 
       document.getElementById("studentLessonsHeading").textContent = `مكتبة الدروس المخزّنة — ${getSubjectName(currentSubId)}`;
       const gradeSubjectLessons = state.lessons.filter(
@@ -2675,6 +2776,9 @@
       const targetGrades = selectedGrade === "ALL"
         ? GRADES
         : GRADES.filter(g => g.id === selectedGrade);
+      const targetSubjects = selectedSubject === "ALL"
+        ? state.subjects
+        : state.subjects.filter(s => s.id === selectedSubject);
 
       const subjListEl = document.getElementById("adminSubjectsList");
       subjListEl.innerHTML = state.subjects.map(s => `
@@ -2713,22 +2817,42 @@
         });
       });
 
+      const livePairs = [];
+      targetGrades.forEach(g => {
+        targetSubjects.forEach(s => {
+          livePairs.push({ grade: g, subject: s });
+        });
+      });
+
       const liveBody = document.getElementById("adminLiveTableBody");
-      liveBody.innerHTML = targetGrades.map(g => {
-        const live = state.liveSessions[g.id] || { title: "", schedule: "", meetingUrl: "", isLive: false };
+      liveBody.innerHTML = livePairs.map(({ grade, subject }) => {
+        const rKey = getLiveRoomKey(grade.id, subject.id);
+        const fallbackRoom = defaultJitsiRoomCode(grade.id, subject.id);
+        const live = state.liveSessions[rKey] || {
+          title: `حصة مباشرة (${subject.name}) - ${grade.name}`,
+          schedule: "يُحدد عبر الجدول",
+          meetingUrl: fallbackRoom,
+          isLive: false
+        };
         return `
-          <tr data-grade="${g.id}">
-            <td><strong>${g.name}</strong></td>
+          <tr data-room-key="${rKey}" data-grade="${grade.id}" data-subject="${subject.id}">
+            <td>
+              <strong>${grade.name}</strong>
+              <div style="font-size: 0.78rem; color: var(--primary); font-weight: 800;">${subject.name}</div>
+            </td>
             <td><input type="text" class="live-title" value="${live.title || ""}" /></td>
             <td><input type="text" class="live-schedule" value="${live.schedule || ""}" /></td>
-            <td><input type="url" class="live-url" value="${live.meetingUrl || ""}" placeholder="https://..." /></td>
+            <td><input type="text" class="live-url" value="${live.meetingUrl || fallbackRoom}" placeholder="مثال: NoorEdu_g4_arabic" /></td>
             <td>
               <select class="live-status">
                 <option value="true" ${live.isLive ? "selected" : ""}>مباشر</option>
                 <option value="false" ${!live.isLive ? "selected" : ""}>مغلق</option>
               </select>
             </td>
-            <td><button class="btn btn-primary btn-sm save-live-btn">حفظ</button></td>
+            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm save-live-btn">حفظ</button>
+              <button type="button" class="btn btn-success btn-sm host-live-btn">دخول كمعلم</button>
+            </td>
           </tr>
         `;
       }).join("");
@@ -2736,18 +2860,36 @@
       liveBody.querySelectorAll(".save-live-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
           const row = btn.closest("tr");
+          const roomKey = row.dataset.roomKey;
           const gradeId = row.dataset.grade;
+          const subjectId = row.dataset.subject;
           btn.disabled = true;
           btn.textContent = "جاري الحفظ...";
-          await saveLiveSession(gradeId, {
+          await saveLiveSession(roomKey, {
+            gradeId,
+            subjectId,
             title: row.querySelector(".live-title").value.trim(),
             schedule: row.querySelector(".live-schedule").value.trim(),
-            meetingUrl: row.querySelector(".live-url").value.trim(),
+            meetingUrl: row.querySelector(".live-url").value.trim() || defaultJitsiRoomCode(gradeId, subjectId),
             isLive: row.querySelector(".live-status").value === "true"
           });
           btn.disabled = false;
           btn.textContent = "تم الحفظ ✓";
           setTimeout(() => { btn.textContent = "حفظ"; }, 1500);
+        });
+      });
+
+      liveBody.querySelectorAll(".host-live-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest("tr");
+          const gradeId = row.dataset.grade;
+          const subjectId = row.dataset.subject;
+          const titleVal = row.querySelector(".live-title").value.trim() || `حصة مباشرة (${getSubjectName(subjectId)})`;
+          const roomVal = row.querySelector(".live-url").value.trim() || defaultJitsiRoomCode(gradeId, subjectId);
+          const finalUrl = roomVal.startsWith("http")
+            ? roomVal
+            : buildJitsiRoomUrl(roomVal, "المعلم - منصة نور التعليمية", true);
+          openLiveJitsiModal(`${titleVal} (وضع المعلم)`, finalUrl, "إدارة منصة نور التعليمية");
         });
       });
 
@@ -2921,7 +3063,10 @@
       const student = state.students.find(s => s.phone === phone && s.password === password);
       if (student) {
         const normalized = ensureStudentSubjectsModel(student);
-        state.activeStudentSubjectId = normalized.subjectId || "arabic";
+        const enrolled = Object.keys(normalized.subjects);
+        state.activeStudentSubjectId = enrolled.includes(normalized.subjectId)
+          ? normalized.subjectId
+          : (enrolled[0] || "arabic");
         state.session = { role: "student", user: normalized };
         saveSession(state.session);
         renderApp();
