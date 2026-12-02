@@ -1087,19 +1087,19 @@
 
     .classroom-layout {
       display: grid;
-      grid-template-columns: 1.55fr 0.95fr;
+      grid-template-columns: 1.6fr 0.95fr;
       gap: 14px;
       padding: 14px;
       background: #0f172a;
       color: #fff;
-      max-height: 78vh;
+      max-height: 82vh;
       overflow-y: auto;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .classroom-layout {
         grid-template-columns: 1fr;
-        max-height: 82vh;
+        max-height: 85vh;
       }
     }
 
@@ -1113,25 +1113,80 @@
       gap: 10px;
     }
 
+    .board-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(2, 6, 23, 0.65);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .board-color-input {
+      width: 34px !important;
+      height: 30px !important;
+      padding: 2px !important;
+      border-radius: 7px !important;
+      cursor: pointer;
+    }
+
+    .board-size-input {
+      width: 72px !important;
+      padding: 4px 6px !important;
+      font-size: 0.78rem !important;
+    }
+
     .slide-stage {
       position: relative;
       background: #020617;
       border-radius: 12px;
-      min-height: 290px;
+      min-height: 320px;
       aspect-ratio: 16 / 10;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .slide-stage img,
-    .slide-stage iframe {
+    .slide-bg-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slide-bg-iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      object-fit: contain;
+      z-index: 1;
+    }
+
+    .slide-draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      touch-action: none;
+    }
+
+    .slide-draw-canvas.drawing-active {
+      cursor: crosshair;
+      pointer-events: auto;
+    }
+
+    .slide-draw-canvas.drawing-idle {
+      pointer-events: none;
     }
 
     .teacher-box, .quiz-box {
@@ -1173,6 +1228,19 @@
     .quiz-option-btn:hover:not(:disabled) {
       background: rgba(56, 189, 248, 0.18);
       border-color: #38bdf8;
+    }
+
+    .order-item-row, .match-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      font-size: 0.84rem;
     }
 
     .hidden {
@@ -1783,7 +1851,7 @@
   </main>
 
   <div class="modal-backdrop" id="videoModal">
-    <div class="modal-card" style="max-width: 1060px;">
+    <div class="modal-card" style="max-width: 1120px;">
       <div class="modal-header">
         <h3 id="modalLessonTitle" style="font-weight: 800; font-size: 1rem;">مشاهدة الدرس</h3>
         <button class="btn btn-outline btn-sm" id="closeModalBtn">إغلاق</button>
@@ -1795,18 +1863,32 @@
         <div class="slides-panel">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
             <strong id="slideCounterLabel">شريحة الدرس 1 / 1</strong>
-            <div style="display: flex; gap: 6px;">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <button type="button" class="btn btn-outline btn-sm" id="prevSlideBtn">السابق</button>
               <button type="button" class="btn btn-outline btn-sm" id="nextSlideBtn">التالي</button>
             </div>
           </div>
 
+          <div class="board-toolbar" id="boardToolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="toggleDrawModeBtn">وضع الكتابة: إيقاف</button>
+            <input type="color" id="drawColorPicker" class="board-color-input" value="#facc15" title="لون القلم" />
+            <input type="number" id="drawSizePicker" class="board-size-input" min="1" max="18" value="4" title="سمك القلم" />
+            <button type="button" class="btn btn-outline btn-sm" id="undoDrawBtn">تراجع</button>
+            <button type="button" class="btn btn-danger btn-sm" id="clearDrawBtn">مسح الكتابة</button>
+          </div>
+
           <div class="slide-stage" id="slideCanvas"></div>
 
-          <div id="teacherSlideControls" class="hidden" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
-            <input type="text" id="newSlideUrlInput" placeholder="رابط صورة شريحة أو عرض تقديمي (https://...)" style="flex: 1; min-width: 200px; padding: 7px 10px; font-size: 0.84rem;" />
-            <button type="button" class="btn btn-primary btn-sm" id="addSlideBtn">+ إضافة شريحة</button>
-            <button type="button" class="btn btn-danger btn-sm" id="deleteCurrentSlideBtn">حذف الشريحة</button>
+          <div id="teacherSlideControls" class="hidden" style="display: grid; gap: 8px; margin-top: 4px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <label class="btn btn-gold btn-sm" style="margin: 0; cursor: pointer;">
+                رفع صورة / شريحة من الجهاز
+                <input type="file" id="uploadSlideFileInput" accept="image/*" style="display: none;" />
+              </label>
+              <input type="text" id="newSlideUrlInput" placeholder="أو ضع رابط صورة / عرض تقديمي (https://...)" style="flex: 1; min-width: 190px; padding: 7px 10px; font-size: 0.84rem;" />
+              <button type="button" class="btn btn-primary btn-sm" id="addSlideBtn">+ إضافة شريحة</button>
+              <button type="button" class="btn btn-danger btn-sm" id="deleteCurrentSlideBtn">حذف الشريحة</button>
+            </div>
           </div>
         </div>
 
@@ -1826,9 +1908,9 @@
               </button>
             </div>
 
-            <div style="border-radius: 10px; overflow: hidden; height: 165px; background: #020617; position: relative;">
+            <div style="border-radius: 10px; overflow: hidden; height: 150px; background: #020617; position: relative;">
               <div id="teacherVideoFallback" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center;">
-                <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
+                <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
                 <span style="font-size: 0.78rem; color: #cbd5e1;">وضع الصوت وصورة المدرس</span>
               </div>
               <iframe id="jitsiAudioFrame" style="width: 100%; height: 100%; border: 0; position: absolute; inset: 0; opacity: 0.01; pointer-events: none;" allow="camera *; microphone *; fullscreen *; display-capture *; autoplay *"></iframe>
@@ -1836,23 +1918,55 @@
           </div>
 
           <div class="quiz-box">
-            <strong style="font-size: 0.92rem; color: #fde68a;">سؤال تفاعلي أثناء الشرح</strong>
+            <strong style="font-size: 0.92rem; color: #fde68a;">أسئلة تفاعلية أثناء الشرح</strong>
             <div id="studentQuizArea" style="margin-top: 8px; font-size: 0.88rem; color: #e2e8f0;">
               لا يوجد سؤال نشط حالياً.
             </div>
 
             <div id="teacherQuizControls" class="hidden" style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px;">
-              <input type="text" id="quizQuestionInput" placeholder="اكتب السؤال..." style="margin-bottom: 6px; padding: 6px 9px; font-size: 0.82rem;" />
-              <div class="grid-2" style="gap: 6px; margin-bottom: 6px;">
-                <input type="text" id="quizOpt1" placeholder="الاختيار 1" style="padding: 6px 9px; font-size: 0.82rem;" />
-                <input type="text" id="quizOpt2" placeholder="الاختيار 2" style="padding: 6px 9px; font-size: 0.82rem;" />
-                <input type="text" id="quizOpt3" placeholder="الاختيار 3" style="padding: 6px 9px; font-size: 0.82rem;" />
-                <select id="quizCorrectIdx" style="padding: 6px 9px; font-size: 0.82rem;">
-                  <option value="0">الإجابة الصحيحة: 1</option>
-                  <option value="1">الإجابة الصحيحة: 2</option>
-                  <option value="2">الإجابة الصحيحة: 3</option>
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="quizTypeSelect" style="color: #bae6fd; font-size: 0.8rem;">نوع السؤال التفاعلي</label>
+                <select id="quizTypeSelect" style="padding: 6px 9px; font-size: 0.82rem;">
+                  <option value="mcq">اختيار من متعدد</option>
+                  <option value="order">سؤال ترتيب</option>
+                  <option value="match">سؤال توصيل</option>
                 </select>
               </div>
+
+              <input type="text" id="quizQuestionInput" placeholder="اكتب رأس السؤال..." style="margin-bottom: 6px; padding: 6px 9px; font-size: 0.82rem;" />
+
+              <div id="quizBuilderMcq">
+                <div class="grid-2" style="gap: 6px; margin-bottom: 6px;">
+                  <input type="text" id="quizOpt1" placeholder="الاختيار 1" style="padding: 6px 9px; font-size: 0.82rem;" />
+                  <input type="text" id="quizOpt2" placeholder="الاختيار 2" style="padding: 6px 9px; font-size: 0.82rem;" />
+                  <input type="text" id="quizOpt3" placeholder="الاختيار 3" style="padding: 6px 9px; font-size: 0.82rem;" />
+                  <select id="quizCorrectIdx" style="padding: 6px 9px; font-size: 0.82rem;">
+                    <option value="0">الإجابة الصحيحة: 1</option>
+                    <option value="1">الإجابة الصحيحة: 2</option>
+                    <option value="2">الإجابة الصحيحة: 3</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="quizBuilderOrder" class="hidden" style="margin-bottom: 6px;">
+                <div style="font-size: 0.76rem; color: #cbd5e1; margin-bottom: 4px;">اكتب العناصر بالترتيب الصحيح (ستظهر مبعثرة للطفل):</div>
+                <input type="text" id="orderItem1" placeholder="العنصر الأول (الصحيح)" style="margin-bottom: 5px; padding: 6px 9px; font-size: 0.82rem;" />
+                <input type="text" id="orderItem2" placeholder="العنصر الثاني (الصحيح)" style="margin-bottom: 5px; padding: 6px 9px; font-size: 0.82rem;" />
+                <input type="text" id="orderItem3" placeholder="العنصر الثالث (الصحيح)" style="padding: 6px 9px; font-size: 0.82rem;" />
+              </div>
+
+              <div id="quizBuilderMatch" class="hidden" style="margin-bottom: 6px;">
+                <div style="font-size: 0.76rem; color: #cbd5e1; margin-bottom: 4px;">اكتب كل زوج متطابق (العمود الأول وما يقابله):</div>
+                <div class="grid-2" style="gap: 5px; margin-bottom: 5px;">
+                  <input type="text" id="matchLeft1" placeholder="عنصر 1" style="padding: 5px 8px; font-size: 0.8rem;" />
+                  <input type="text" id="matchRight1" placeholder="المقابل الصحيح 1" style="padding: 5px 8px; font-size: 0.8rem;" />
+                  <input type="text" id="matchLeft2" placeholder="عنصر 2" style="padding: 5px 8px; font-size: 0.8rem;" />
+                  <input type="text" id="matchRight2" placeholder="المقابل الصحيح 2" style="padding: 5px 8px; font-size: 0.8rem;" />
+                  <input type="text" id="matchLeft3" placeholder="عنصر 3" style="padding: 5px 8px; font-size: 0.8rem;" />
+                  <input type="text" id="matchRight3" placeholder="المقابل الصحيح 3" style="padding: 5px 8px; font-size: 0.8rem;" />
+                </div>
+              </div>
+
               <button type="button" class="btn btn-success btn-sm" id="publishQuizBtn" style="width: 100%;">إرسال السؤال للطلاب</button>
               <div id="teacherQuizStats" style="margin-top: 8px; font-size: 0.78rem; color: #86efac;"></div>
             </div>
@@ -2705,11 +2819,16 @@
       roomKey: "",
       isHost: false,
       teacherCamVisible: false,
+      drawEnabled: false,
+      drawColor: "#facc15",
+      drawSize: 4,
       slides: [],
       slideIndex: 0,
       activeQuiz: null,
       quizAnswers: {},
-      unsubscribeRoom: null
+      unsubscribeRoom: null,
+      isPointerDown: false,
+      currentStroke: null
     };
 
     function getClassroomStorageKey(roomKey) {
@@ -2718,8 +2837,8 @@
 
     function applyClassroomSnapshot(data, defaultTitle) {
       classroomState.slides = Array.isArray(data?.slides) && data.slides.length
-        ? data.slides
-        : [{ type: "welcome", title: defaultTitle, text: "أهلاً بكم في الحصة التفاعلية — استمعوا للشرح وتابعوا الشرائح." }];
+        ? data.slides.map(s => ({ ...s, strokes: Array.isArray(s.strokes) ? s.strokes : [] }))
+        : [{ type: "welcome", title: defaultTitle, text: "أهلاً بكم في الحصة التفاعلية — استمعوا للشرح وتابعوا الشرائح.", strokes: [] }];
       classroomState.slideIndex = typeof data?.slideIndex === "number" ? data.slideIndex : 0;
       classroomState.teacherCamVisible = Boolean(data?.teacherCamVisible);
       classroomState.activeQuiz = data?.activeQuiz || null;
@@ -2747,8 +2866,43 @@
       }
     }
 
+    function redrawCanvasStrokes(canvas, strokes) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      (strokes || []).forEach(stroke => {
+        if (!stroke.points || stroke.points.length === 0) return;
+        ctx.save();
+        ctx.strokeStyle = stroke.color || "#facc15";
+        ctx.lineWidth = stroke.size || 4;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        const first = stroke.points[0];
+        ctx.moveTo(first.x * canvas.width, first.y * canvas.height);
+        for (let i = 1; i < stroke.points.length; i++) {
+          const pt = stroke.points[i];
+          ctx.lineTo(pt.x * canvas.width, pt.y * canvas.height);
+        }
+        if (stroke.points.length === 1) {
+          ctx.lineTo(first.x * canvas.width + 0.1, first.y * canvas.height + 0.1);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function syncCanvasInteractivity() {
+      const canvas = document.getElementById("slideDrawCanvas");
+      const btn = document.getElementById("toggleDrawModeBtn");
+      if (!canvas || !btn) return;
+      canvas.classList.toggle("drawing-active", classroomState.drawEnabled);
+      canvas.classList.toggle("drawing-idle", !classroomState.drawEnabled);
+      btn.textContent = classroomState.drawEnabled ? "وضع الكتابة: مفعل ✓" : "وضع الكتابة: إيقاف";
+      btn.className = `btn btn-sm ${classroomState.drawEnabled ? "btn-success" : "btn-primary"}`;
+    }
+
     function renderSlideStage() {
-      const canvas = document.getElementById("slideCanvas");
+      const stage = document.getElementById("slideCanvas");
       const counter = document.getElementById("slideCounterLabel");
       const total = classroomState.slides.length || 1;
       if (classroomState.slideIndex >= total) classroomState.slideIndex = 0;
@@ -2757,18 +2911,85 @@
       const current = classroomState.slides[classroomState.slideIndex];
       counter.textContent = `شريحة الدرس ${classroomState.slideIndex + 1} / ${total}`;
 
+      let mediaHtml = "";
       if (!current || current.type === "welcome") {
-        canvas.innerHTML = `
-          <div style="padding: 24px; text-align: center;">
+        mediaHtml = `
+          <div style="padding: 24px; text-align: center; z-index: 1;">
             <div style="font-size: 1.25rem; font-weight: 900; color: #fde68a; margin-bottom: 8px;">${current?.title || "شريحة الشرح"}</div>
-            <div style="font-size: 0.95rem; color: #cbd5e1;">${current?.text || "بانتظار عرض شرائح الدرس من المعلم."}</div>
+            <div style="font-size: 0.95rem; color: #cbd5e1;">${current?.text || "ارفع صورة أو شريحة من جهازك أو أضف رابطاً وابدأ الشرح والكتابة."}</div>
           </div>
         `;
-      } else if (/\.(png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(current.url)) {
-        canvas.innerHTML = `<img src="${current.url}" alt="شريحة الدرس" />`;
+      } else if (current.dataUrl || /\.(png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(current.url || "")) {
+        const srcUrl = current.dataUrl || current.url;
+        mediaHtml = `<img class="slide-bg-media" src="${srcUrl}" alt="شريحة الدرس" />`;
       } else {
-        canvas.innerHTML = `<iframe src="${current.url}" allowfullscreen></iframe>`;
+        mediaHtml = `<iframe class="slide-bg-iframe" src="${current.url}" allowfullscreen></iframe>`;
       }
+
+      stage.innerHTML = `${mediaHtml}<canvas id="slideDrawCanvas" class="slide-draw-canvas drawing-idle"></canvas>`;
+      const canvas = document.getElementById("slideDrawCanvas");
+      const rect = stage.getBoundingClientRect();
+      canvas.width = Math.max(640, Math.round(rect.width || 640));
+      canvas.height = Math.max(400, Math.round(rect.height || 400));
+
+      redrawCanvasStrokes(canvas, current?.strokes || []);
+      syncCanvasInteractivity();
+      attachCanvasDrawingEvents(canvas);
+    }
+
+    function getNormalizedCoords(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.min(1, Math.max(0, (clientX - rect.left) / (rect.width || 1))),
+        y: Math.min(1, Math.max(0, (clientY - rect.top) / (rect.height || 1)))
+      };
+    }
+
+    function attachCanvasDrawingEvents(canvas) {
+      const startStroke = (e) => {
+        if (!classroomState.drawEnabled) return;
+        e.preventDefault();
+        classroomState.isPointerDown = true;
+        const pt = getNormalizedCoords(e, canvas);
+        classroomState.currentStroke = {
+          color: classroomState.drawColor,
+          size: classroomState.drawSize,
+          points: [pt]
+        };
+      };
+
+      const moveStroke = (e) => {
+        if (!classroomState.drawEnabled || !classroomState.isPointerDown || !classroomState.currentStroke) return;
+        e.preventDefault();
+        const pt = getNormalizedCoords(e, canvas);
+        classroomState.currentStroke.points.push(pt);
+        const currentSlide = classroomState.slides[classroomState.slideIndex];
+        const previewStrokes = [...(currentSlide?.strokes || []), classroomState.currentStroke];
+        redrawCanvasStrokes(canvas, previewStrokes);
+      };
+
+      const endStroke = async () => {
+        if (!classroomState.drawEnabled || !classroomState.isPointerDown) return;
+        classroomState.isPointerDown = false;
+        if (classroomState.currentStroke && classroomState.currentStroke.points.length > 0) {
+          const currentSlide = classroomState.slides[classroomState.slideIndex];
+          currentSlide.strokes = currentSlide.strokes || [];
+          currentSlide.strokes.push(classroomState.currentStroke);
+          classroomState.currentStroke = null;
+          redrawCanvasStrokes(canvas, currentSlide.strokes);
+          await saveClassroomState();
+        }
+      };
+
+      canvas.addEventListener("mousedown", startStroke);
+      window.addEventListener("mousemove", moveStroke);
+      window.addEventListener("mouseup", endStroke);
+
+      canvas.addEventListener("touchstart", startStroke, { passive: false });
+      canvas.addEventListener("touchmove", moveStroke, { passive: false });
+      window.addEventListener("touchend", endStroke);
     }
 
     function renderQuizArea() {
@@ -2783,32 +3004,134 @@
       }
 
       const currentUserPhone = state.session?.user?.phone || "guest";
-      const myAnswer = classroomState.quizAnswers[currentUserPhone];
+      const myRecord = classroomState.quizAnswers[currentUserPhone];
 
-      area.innerHTML = `
-        <div style="font-weight: 800; margin-bottom: 6px;">${q.question}</div>
-        ${q.options.map((opt, i) => {
-          const picked = myAnswer === i;
-          return `<button type="button" class="btn btn-sm quiz-option-btn" data-opt="${i}" style="${picked ? "border-color:#22c55e;background:rgba(34,197,94,0.2);" : ""}">${i + 1}) ${opt}</button>`;
-        }).join("")}
-        ${typeof myAnswer === "number"
-          ? `<div style="margin-top: 8px; font-weight: 800; color: ${myAnswer === q.correctIndex ? "#86efac" : "#fca5a5"};">${myAnswer === q.correctIndex ? "إجابة صحيحة! أحسنت." : "حاول مرة أخرى أو راجع الشرح مع المعلم."}</div>`
-          : ""
-        }
-      `;
+      if (q.type === "order") {
+        const currentOrder = Array.isArray(myRecord?.answer) && myRecord.answer.length === q.items.length
+          ? [...myRecord.answer]
+          : [...q.shuffledItems];
 
-      area.querySelectorAll(".quiz-option-btn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const idx = Number(btn.dataset.opt);
-          classroomState.quizAnswers[currentUserPhone] = idx;
-          renderQuizArea();
-          await saveClassroomState();
+        area.innerHTML = `
+          <div style="font-size: 0.75rem; color: #7dd3fc; font-weight: 800; margin-bottom: 4px;">سؤال ترتيب — رتّب العناصر من الأول إلى الأخير:</div>
+          <div style="font-weight: 800; margin-bottom: 6px;">${q.question}</div>
+          ${currentOrder.map((itemText, idx) => `
+            <div class="order-item-row">
+              <span><strong>${idx + 1})</strong> ${itemText}</span>
+              <span style="display: flex; gap: 4px;">
+                <button type="button" class="btn btn-outline btn-sm move-order-btn" data-idx="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>▲</button>
+                <button type="button" class="btn btn-outline btn-sm move-order-btn" data-idx="${idx}" data-dir="1" ${idx === currentOrder.length - 1 ? "disabled" : ""}>▼</button>
+              </span>
+            </div>
+          `).join("")}
+          <button type="button" class="btn btn-primary btn-sm" id="submitOrderAnswerBtn" style="width: 100%; margin-top: 8px;">تأكيد الترتيب</button>
+          ${myRecord
+            ? `<div style="margin-top: 8px; font-weight: 800; color: ${myRecord.isCorrect ? "#86efac" : "#fca5a5"};">${myRecord.isCorrect ? "ترتيب صحيح 100%! أحسنت." : "الترتيب يحتاج مراجعة، جرّب مرة أخرى."}</div>`
+            : ""
+          }
+        `;
+
+        let workingOrder = [...currentOrder];
+        area.querySelectorAll(".move-order-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.dataset.idx);
+            const dir = Number(btn.dataset.dir);
+            const target = i + dir;
+            if (target < 0 || target >= workingOrder.length) return;
+            const temp = workingOrder[i];
+            workingOrder[i] = workingOrder[target];
+            workingOrder[target] = temp;
+            classroomState.quizAnswers[currentUserPhone] = {
+              answer: [...workingOrder],
+              isCorrect: JSON.stringify(workingOrder) === JSON.stringify(q.items)
+            };
+            renderQuizArea();
+          });
         });
-      });
+
+        const confirmBtn = document.getElementById("submitOrderAnswerBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", async () => {
+            const isCorrect = JSON.stringify(workingOrder) === JSON.stringify(q.items);
+            classroomState.quizAnswers[currentUserPhone] = {
+              answer: [...workingOrder],
+              isCorrect
+            };
+            renderQuizArea();
+            await saveClassroomState();
+          });
+        }
+      } else if (q.type === "match") {
+        const selectedMatches = { ...(myRecord?.answer || {}) };
+        area.innerHTML = `
+          <div style="font-size: 0.75rem; color: #fde68a; font-weight: 800; margin-bottom: 4px;">سؤال توصيل — اختر المقابل الصحيح لكل عنصر:</div>
+          <div style="font-weight: 800; margin-bottom: 6px;">${q.question}</div>
+          ${q.pairs.map((pair, pIdx) => `
+            <div class="match-pair-row">
+              <strong>${pair.left}</strong>
+              <select class="match-select" data-pair-idx="${pIdx}" style="width: auto; min-width: 135px; padding: 4px 7px; font-size: 0.8rem; color: #0f172a; background: #fff;">
+                <option value="">اختر المقابل...</option>
+                ${q.rightOptions.map(opt => `
+                  <option value="${opt}" ${selectedMatches[pIdx] === opt ? "selected" : ""}>${opt}</option>
+                `).join("")}
+              </select>
+            </div>
+          `).join("")}
+          <button type="button" class="btn btn-primary btn-sm" id="submitMatchAnswerBtn" style="width: 100%; margin-top: 8px;">إرسال التوصيل</button>
+          ${myRecord
+            ? `<div style="margin-top: 8px; font-weight: 800; color: ${myRecord.isCorrect ? "#86efac" : "#fca5a5"};">${myRecord.isCorrect ? "توصيل صحيح بالكامل! ممتاز." : "هناك عنصر غير متطابق، راجع التوصيل."}</div>`
+            : ""
+          }
+        `;
+
+        area.querySelectorAll(".match-select").forEach(sel => {
+          sel.addEventListener("change", () => {
+            selectedMatches[sel.dataset.pairIdx] = sel.value;
+          });
+        });
+
+        const matchSubmit = document.getElementById("submitMatchAnswerBtn");
+        if (matchSubmit) {
+          matchSubmit.addEventListener("click", async () => {
+            const allCorrect = q.pairs.every((pair, idx) => selectedMatches[idx] === pair.right);
+            classroomState.quizAnswers[currentUserPhone] = {
+              answer: selectedMatches,
+              isCorrect: allCorrect
+            };
+            renderQuizArea();
+            await saveClassroomState();
+          });
+        }
+      } else {
+        const myAnswer = myRecord?.answer;
+        area.innerHTML = `
+          <div style="font-size: 0.75rem; color: #86efac; font-weight: 800; margin-bottom: 4px;">اختيار من متعدد:</div>
+          <div style="font-weight: 800; margin-bottom: 6px;">${q.question}</div>
+          ${q.options.map((opt, i) => {
+            const picked = myAnswer === i;
+            return `<button type="button" class="btn btn-sm quiz-option-btn" data-opt="${i}" style="${picked ? "border-color:#22c55e;background:rgba(34,197,94,0.2);" : ""}">${i + 1}) ${opt}</button>`;
+          }).join("")}
+          ${typeof myAnswer === "number"
+            ? `<div style="margin-top: 8px; font-weight: 800; color: ${myRecord.isCorrect ? "#86efac" : "#fca5a5"};">${myRecord.isCorrect ? "إجابة صحيحة! أحسنت." : "حاول مرة أخرى أو راجع الشرح مع المعلم."}</div>`
+            : ""
+          }
+        `;
+
+        area.querySelectorAll(".quiz-option-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const idx = Number(btn.dataset.opt);
+            classroomState.quizAnswers[currentUserPhone] = {
+              answer: idx,
+              isCorrect: idx === q.correctIndex
+            };
+            renderQuizArea();
+            await saveClassroomState();
+          });
+        });
+      }
 
       if (stats) {
         const answersArr = Object.values(classroomState.quizAnswers);
-        const correctCount = answersArr.filter(v => v === q.correctIndex).length;
+        const correctCount = answersArr.filter(v => v?.isCorrect).length;
         stats.textContent = `إجمالي الإجابات: ${answersArr.length} | الإجابات الصحيحة: ${correctCount}`;
       }
     }
@@ -2831,6 +3154,15 @@
       }
     }
 
+    function updateQuizBuilderFields() {
+      const qType = document.getElementById("quizTypeSelect").value;
+      document.getElementById("quizBuilderMcq").classList.toggle("hidden", qType !== "mcq");
+      document.getElementById("quizBuilderOrder").classList.toggle("hidden", qType !== "order");
+      document.getElementById("quizBuilderMatch").classList.toggle("hidden", qType !== "match");
+    }
+
+    document.getElementById("quizTypeSelect").addEventListener("change", updateQuizBuilderFields);
+
     async function openInteractiveClassroom(roomKey, liveTitle, roomCodeOrUrl, displayName, isHost) {
       const modal = document.getElementById("videoModal");
       const playerStage = document.getElementById("playerStage");
@@ -2843,10 +3175,12 @@
       classroomState.roomKey = roomKey;
       classroomState.isHost = Boolean(isHost);
       classroomState.teacherCamVisible = false;
+      classroomState.drawEnabled = false;
 
       document.getElementById("teacherSlideControls").classList.toggle("hidden", !isHost);
       document.getElementById("teacherCamToggleWrap").classList.toggle("hidden", !isHost);
       document.getElementById("teacherQuizControls").classList.toggle("hidden", !isHost);
+      updateQuizBuilderFields();
 
       const safeRoom = (roomCodeOrUrl || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
       const encodedName = encodeURIComponent(displayName || (isHost ? "المعلم" : "طالب منصة نور"));
@@ -2870,7 +3204,7 @@
           applyClassroomSnapshot(initialSnap.data(), liveTitle);
         }
         classroomState.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
-          if (snap.exists()) {
+          if (snap.exists() && !classroomState.isPointerDown) {
             applyClassroomSnapshot(snap.data(), liveTitle);
           }
         });
@@ -2881,6 +3215,54 @@
 
       modal.classList.add("open");
     }
+
+    document.getElementById("toggleDrawModeBtn").addEventListener("click", () => {
+      classroomState.drawEnabled = !classroomState.drawEnabled;
+      syncCanvasInteractivity();
+    });
+
+    document.getElementById("drawColorPicker").addEventListener("input", (e) => {
+      classroomState.drawColor = e.target.value;
+    });
+
+    document.getElementById("drawSizePicker").addEventListener("change", (e) => {
+      classroomState.drawSize = Math.min(18, Math.max(1, Number(e.target.value || 4)));
+    });
+
+    document.getElementById("undoDrawBtn").addEventListener("click", async () => {
+      const currentSlide = classroomState.slides[classroomState.slideIndex];
+      if (!currentSlide?.strokes?.length) return;
+      currentSlide.strokes.pop();
+      renderSlideStage();
+      await saveClassroomState();
+    });
+
+    document.getElementById("clearDrawBtn").addEventListener("click", async () => {
+      const currentSlide = classroomState.slides[classroomState.slideIndex];
+      if (!currentSlide) return;
+      currentSlide.strokes = [];
+      renderSlideStage();
+      await saveClassroomState();
+    });
+
+    document.getElementById("uploadSlideFileInput").addEventListener("change", (e) => {
+      if (!classroomState.isHost) return;
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        classroomState.slides.push({
+          type: "uploaded_image",
+          dataUrl: reader.result,
+          strokes: []
+        });
+        classroomState.slideIndex = classroomState.slides.length - 1;
+        e.target.value = "";
+        renderSlideStage();
+        await saveClassroomState();
+      };
+      reader.readAsDataURL(file);
+    });
 
     document.getElementById("prevSlideBtn").addEventListener("click", async () => {
       classroomState.slideIndex = Math.max(0, classroomState.slideIndex - 1);
@@ -2899,7 +3281,7 @@
       const input = document.getElementById("newSlideUrlInput");
       const url = input.value.trim();
       if (!url) return;
-      classroomState.slides.push({ type: "media", url });
+      classroomState.slides.push({ type: "media", url, strokes: [] });
       classroomState.slideIndex = classroomState.slides.length - 1;
       input.value = "";
       renderSlideStage();
@@ -2923,20 +3305,59 @@
 
     document.getElementById("publishQuizBtn").addEventListener("click", async () => {
       if (!classroomState.isHost) return;
+      const qType = document.getElementById("quizTypeSelect").value;
       const question = document.getElementById("quizQuestionInput").value.trim();
-      const o1 = document.getElementById("quizOpt1").value.trim();
-      const o2 = document.getElementById("quizOpt2").value.trim();
-      const o3 = document.getElementById("quizOpt3").value.trim();
-      const correctIndex = Number(document.getElementById("quizCorrectIdx").value || 0);
-      if (!question || !o1 || !o2) return;
+      if (!question) return;
 
-      const options = [o1, o2, ...(o3 ? [o3] : [])];
-      classroomState.activeQuiz = {
-        id: "q_" + Date.now(),
-        question,
-        options,
-        correctIndex: Math.min(correctIndex, options.length - 1)
-      };
+      let quizObj = null;
+
+      if (qType === "order") {
+        const items = [
+          document.getElementById("orderItem1").value.trim(),
+          document.getElementById("orderItem2").value.trim(),
+          document.getElementById("orderItem3").value.trim()
+        ].filter(Boolean);
+        if (items.length < 2) return;
+        const shuffledItems = [...items].reverse();
+        quizObj = {
+          id: "q_" + Date.now(),
+          type: "order",
+          question,
+          items,
+          shuffledItems
+        };
+      } else if (qType === "match") {
+        const pairs = [
+          { left: document.getElementById("matchLeft1").value.trim(), right: document.getElementById("matchRight1").value.trim() },
+          { left: document.getElementById("matchLeft2").value.trim(), right: document.getElementById("matchRight2").value.trim() },
+          { left: document.getElementById("matchLeft3").value.trim(), right: document.getElementById("matchRight3").value.trim() }
+        ].filter(p => p.left && p.right);
+        if (pairs.length < 2) return;
+        const rightOptions = [...pairs.map(p => p.right)].reverse();
+        quizObj = {
+          id: "q_" + Date.now(),
+          type: "match",
+          question,
+          pairs,
+          rightOptions
+        };
+      } else {
+        const o1 = document.getElementById("quizOpt1").value.trim();
+        const o2 = document.getElementById("quizOpt2").value.trim();
+        const o3 = document.getElementById("quizOpt3").value.trim();
+        const correctIndex = Number(document.getElementById("quizCorrectIdx").value || 0);
+        if (!o1 || !o2) return;
+        const options = [o1, o2, ...(o3 ? [o3] : [])];
+        quizObj = {
+          id: "q_" + Date.now(),
+          type: "mcq",
+          question,
+          options,
+          correctIndex: Math.min(correctIndex, options.length - 1)
+        };
+      }
+
+      classroomState.activeQuiz = quizObj;
       classroomState.quizAnswers = {};
       renderQuizArea();
       await saveClassroomState();
@@ -3147,6 +3568,7 @@
         classroomState.unsubscribeRoom = null;
       }
       if (jitsiFrame) jitsiFrame.src = "";
+      classroomState.drawEnabled = false;
       classroomStage.classList.add("hidden");
       stage.classList.remove("hidden");
 
