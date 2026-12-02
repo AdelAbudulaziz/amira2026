@@ -1085,6 +1085,96 @@
       border: 1px solid #fde68a;
     }
 
+    .classroom-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 14px;
+      padding: 14px;
+      background: #0f172a;
+      color: #fff;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 860px) {
+      .classroom-layout {
+        grid-template-columns: 1fr;
+        max-height: 82vh;
+      }
+    }
+
+    .slides-panel {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slide-stage {
+      position: relative;
+      background: #020617;
+      border-radius: 12px;
+      min-height: 290px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .slide-stage img,
+    .slide-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+    }
+
+    .teacher-box, .quiz-box {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .quiz-box {
+      margin-top: 12px;
+    }
+
+    .teacher-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .teacher-avatar-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      background: #0f172a;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: right;
+      margin-top: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1693,7 +1783,7 @@
   </main>
 
   <div class="modal-backdrop" id="videoModal">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width: 1060px;">
       <div class="modal-header">
         <h3 id="modalLessonTitle" style="font-weight: 800; font-size: 1rem;">مشاهدة الدرس</h3>
         <button class="btn btn-outline btn-sm" id="closeModalBtn">إغلاق</button>
@@ -1701,13 +1791,81 @@
       <div class="player-stage" id="playerStage">
         <div class="watermark" id="videoWatermark"></div>
       </div>
+      <div class="classroom-layout hidden" id="interactiveClassroomStage">
+        <div class="slides-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <strong id="slideCounterLabel">شريحة الدرس 1 / 1</strong>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="prevSlideBtn">السابق</button>
+              <button type="button" class="btn btn-outline btn-sm" id="nextSlideBtn">التالي</button>
+            </div>
+          </div>
+
+          <div class="slide-stage" id="slideCanvas"></div>
+
+          <div id="teacherSlideControls" class="hidden" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+            <input type="text" id="newSlideUrlInput" placeholder="رابط صورة شريحة أو عرض تقديمي (https://...)" style="flex: 1; min-width: 200px; padding: 7px 10px; font-size: 0.84rem;" />
+            <button type="button" class="btn btn-primary btn-sm" id="addSlideBtn">+ إضافة شريحة</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteCurrentSlideBtn">حذف الشريحة</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="teacher-box">
+            <div class="teacher-avatar-row">
+              <img id="classroomTeacherPhoto" class="teacher-avatar-img" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" />
+              <div>
+                <div style="font-weight: 800; font-size: 0.95rem;" id="classroomTeacherName">الأستاذة / أميرة عبد الحكيم</div>
+                <div style="font-size: 0.78rem; color: #bae6fd;" id="classroomAudioStatus">الصوت نشط — الكاميرا مغلقة وتظهر صورة المدرس</div>
+              </div>
+            </div>
+
+            <div id="teacherCamToggleWrap" class="hidden" style="margin-bottom: 8px;">
+              <button type="button" class="btn btn-gold btn-sm" id="toggleTeacherCamBtn" style="width: 100%;">
+                إظهار / إخفاء فيديو المدرس
+              </button>
+            </div>
+
+            <div style="border-radius: 10px; overflow: hidden; height: 165px; background: #020617; position: relative;">
+              <div id="teacherVideoFallback" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center;">
+                <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
+                <span style="font-size: 0.78rem; color: #cbd5e1;">وضع الصوت وصورة المدرس</span>
+              </div>
+              <iframe id="jitsiAudioFrame" style="width: 100%; height: 100%; border: 0; position: absolute; inset: 0; opacity: 0.01; pointer-events: none;" allow="camera *; microphone *; fullscreen *; display-capture *; autoplay *"></iframe>
+            </div>
+          </div>
+
+          <div class="quiz-box">
+            <strong style="font-size: 0.92rem; color: #fde68a;">سؤال تفاعلي أثناء الشرح</strong>
+            <div id="studentQuizArea" style="margin-top: 8px; font-size: 0.88rem; color: #e2e8f0;">
+              لا يوجد سؤال نشط حالياً.
+            </div>
+
+            <div id="teacherQuizControls" class="hidden" style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px;">
+              <input type="text" id="quizQuestionInput" placeholder="اكتب السؤال..." style="margin-bottom: 6px; padding: 6px 9px; font-size: 0.82rem;" />
+              <div class="grid-2" style="gap: 6px; margin-bottom: 6px;">
+                <input type="text" id="quizOpt1" placeholder="الاختيار 1" style="padding: 6px 9px; font-size: 0.82rem;" />
+                <input type="text" id="quizOpt2" placeholder="الاختيار 2" style="padding: 6px 9px; font-size: 0.82rem;" />
+                <input type="text" id="quizOpt3" placeholder="الاختيار 3" style="padding: 6px 9px; font-size: 0.82rem;" />
+                <select id="quizCorrectIdx" style="padding: 6px 9px; font-size: 0.82rem;">
+                  <option value="0">الإجابة الصحيحة: 1</option>
+                  <option value="1">الإجابة الصحيحة: 2</option>
+                  <option value="2">الإجابة الصحيحة: 3</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-success btn-sm" id="publishQuizBtn" style="width: 100%;">إرسال السؤال للطلاب</button>
+              <div id="teacherQuizStats" style="margin-top: 8px; font-size: 0.78rem; color: #86efac;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, getDocs, setDoc, deleteDoc, updateDoc
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, updateDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
@@ -2543,24 +2701,246 @@
       });
     }
 
-    function openLiveJitsiModal(liveTitle, roomUrl, watermarkLabel) {
+    const classroomState = {
+      roomKey: "",
+      isHost: false,
+      teacherCamVisible: false,
+      slides: [],
+      slideIndex: 0,
+      activeQuiz: null,
+      quizAnswers: {},
+      unsubscribeRoom: null
+    };
+
+    function getClassroomStorageKey(roomKey) {
+      return `noor_classroom_state_${roomKey}`;
+    }
+
+    function applyClassroomSnapshot(data, defaultTitle) {
+      classroomState.slides = Array.isArray(data?.slides) && data.slides.length
+        ? data.slides
+        : [{ type: "welcome", title: defaultTitle, text: "أهلاً بكم في الحصة التفاعلية — استمعوا للشرح وتابعوا الشرائح." }];
+      classroomState.slideIndex = typeof data?.slideIndex === "number" ? data.slideIndex : 0;
+      classroomState.teacherCamVisible = Boolean(data?.teacherCamVisible);
+      classroomState.activeQuiz = data?.activeQuiz || null;
+      classroomState.quizAnswers = data?.quizAnswers || {};
+
+      syncTeacherVideoDisplay();
+      renderSlideStage();
+      renderQuizArea();
+    }
+
+    async function saveClassroomState() {
+      if (!classroomState.roomKey) return;
+      const payload = {
+        slides: classroomState.slides,
+        slideIndex: classroomState.slideIndex,
+        teacherCamVisible: classroomState.teacherCamVisible,
+        activeQuiz: classroomState.activeQuiz,
+        quizAnswers: classroomState.quizAnswers
+      };
+
+      if (isFirebaseConfigured && db) {
+        await setDoc(doc(db, "live_classrooms", classroomState.roomKey), payload, { merge: true });
+      } else {
+        localStorage.setItem(getClassroomStorageKey(classroomState.roomKey), JSON.stringify(payload));
+      }
+    }
+
+    function renderSlideStage() {
+      const canvas = document.getElementById("slideCanvas");
+      const counter = document.getElementById("slideCounterLabel");
+      const total = classroomState.slides.length || 1;
+      if (classroomState.slideIndex >= total) classroomState.slideIndex = 0;
+      if (classroomState.slideIndex < 0) classroomState.slideIndex = 0;
+
+      const current = classroomState.slides[classroomState.slideIndex];
+      counter.textContent = `شريحة الدرس ${classroomState.slideIndex + 1} / ${total}`;
+
+      if (!current || current.type === "welcome") {
+        canvas.innerHTML = `
+          <div style="padding: 24px; text-align: center;">
+            <div style="font-size: 1.25rem; font-weight: 900; color: #fde68a; margin-bottom: 8px;">${current?.title || "شريحة الشرح"}</div>
+            <div style="font-size: 0.95rem; color: #cbd5e1;">${current?.text || "بانتظار عرض شرائح الدرس من المعلم."}</div>
+          </div>
+        `;
+      } else if (/\.(png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(current.url)) {
+        canvas.innerHTML = `<img src="${current.url}" alt="شريحة الدرس" />`;
+      } else {
+        canvas.innerHTML = `<iframe src="${current.url}" allowfullscreen></iframe>`;
+      }
+    }
+
+    function renderQuizArea() {
+      const area = document.getElementById("studentQuizArea");
+      const stats = document.getElementById("teacherQuizStats");
+      const q = classroomState.activeQuiz;
+
+      if (!q) {
+        area.innerHTML = "لا يوجد سؤال نشط حالياً.";
+        if (stats) stats.textContent = "";
+        return;
+      }
+
+      const currentUserPhone = state.session?.user?.phone || "guest";
+      const myAnswer = classroomState.quizAnswers[currentUserPhone];
+
+      area.innerHTML = `
+        <div style="font-weight: 800; margin-bottom: 6px;">${q.question}</div>
+        ${q.options.map((opt, i) => {
+          const picked = myAnswer === i;
+          return `<button type="button" class="btn btn-sm quiz-option-btn" data-opt="${i}" style="${picked ? "border-color:#22c55e;background:rgba(34,197,94,0.2);" : ""}">${i + 1}) ${opt}</button>`;
+        }).join("")}
+        ${typeof myAnswer === "number"
+          ? `<div style="margin-top: 8px; font-weight: 800; color: ${myAnswer === q.correctIndex ? "#86efac" : "#fca5a5"};">${myAnswer === q.correctIndex ? "إجابة صحيحة! أحسنت." : "حاول مرة أخرى أو راجع الشرح مع المعلم."}</div>`
+          : ""
+        }
+      `;
+
+      area.querySelectorAll(".quiz-option-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.opt);
+          classroomState.quizAnswers[currentUserPhone] = idx;
+          renderQuizArea();
+          await saveClassroomState();
+        });
+      });
+
+      if (stats) {
+        const answersArr = Object.values(classroomState.quizAnswers);
+        const correctCount = answersArr.filter(v => v === q.correctIndex).length;
+        stats.textContent = `إجمالي الإجابات: ${answersArr.length} | الإجابات الصحيحة: ${correctCount}`;
+      }
+    }
+
+    function syncTeacherVideoDisplay() {
+      const frame = document.getElementById("jitsiAudioFrame");
+      const fallback = document.getElementById("teacherVideoFallback");
+      const audioLabel = document.getElementById("classroomAudioStatus");
+
+      if (classroomState.teacherCamVisible) {
+        frame.style.opacity = "1";
+        frame.style.pointerEvents = "auto";
+        fallback.classList.add("hidden");
+        audioLabel.textContent = "الصوت وفيديو المدرس نشطان";
+      } else {
+        frame.style.opacity = "0.01";
+        frame.style.pointerEvents = "none";
+        fallback.classList.remove("hidden");
+        audioLabel.textContent = "الصوت نشط — الكاميرا مغلقة وتظهر صورة المدرس";
+      }
+    }
+
+    async function openInteractiveClassroom(roomKey, liveTitle, roomCodeOrUrl, displayName, isHost) {
       const modal = document.getElementById("videoModal");
-      const stage = document.getElementById("playerStage");
-      const watermark = document.getElementById("videoWatermark");
+      const playerStage = document.getElementById("playerStage");
+      const classroomStage = document.getElementById("interactiveClassroomStage");
 
-      document.getElementById("modalLessonTitle").textContent = liveTitle || "الحصة المباشرة";
-      watermark.textContent = watermarkLabel;
+      playerStage.classList.add("hidden");
+      classroomStage.classList.remove("hidden");
+      document.getElementById("modalLessonTitle").textContent = liveTitle || "الحصة المباشرة التفاعلية";
 
-      stage.querySelectorAll("video, iframe").forEach(el => el.remove());
+      classroomState.roomKey = roomKey;
+      classroomState.isHost = Boolean(isHost);
+      classroomState.teacherCamVisible = false;
 
-      const iframe = document.createElement("iframe");
-      iframe.src = roomUrl;
-      iframe.allow = "camera *; microphone *; fullscreen *; display-capture *; autoplay *";
-      iframe.allowFullscreen = true;
-      stage.prepend(iframe);
+      document.getElementById("teacherSlideControls").classList.toggle("hidden", !isHost);
+      document.getElementById("teacherCamToggleWrap").classList.toggle("hidden", !isHost);
+      document.getElementById("teacherQuizControls").classList.toggle("hidden", !isHost);
+
+      const safeRoom = (roomCodeOrUrl || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
+      const encodedName = encodeURIComponent(displayName || (isHost ? "المعلم" : "طالب منصة نور"));
+      const jitsiUrl = `https://meet.jit.si/${safeRoom}#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=false&config.startWithVideoMuted=true`;
+
+      const frame = document.getElementById("jitsiAudioFrame");
+      frame.src = jitsiUrl;
+
+      if (classroomState.unsubscribeRoom) {
+        classroomState.unsubscribeRoom();
+        classroomState.unsubscribeRoom = null;
+      }
+
+      if (isFirebaseConfigured && db) {
+        const roomRef = doc(db, "live_classrooms", roomKey);
+        const initialSnap = await getDoc(roomRef);
+        if (!initialSnap.exists()) {
+          applyClassroomSnapshot({}, liveTitle);
+          if (isHost) await saveClassroomState();
+        } else {
+          applyClassroomSnapshot(initialSnap.data(), liveTitle);
+        }
+        classroomState.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+          if (snap.exists()) {
+            applyClassroomSnapshot(snap.data(), liveTitle);
+          }
+        });
+      } else {
+        const raw = localStorage.getItem(getClassroomStorageKey(roomKey));
+        applyClassroomSnapshot(raw ? JSON.parse(raw) : {}, liveTitle);
+      }
 
       modal.classList.add("open");
     }
+
+    document.getElementById("prevSlideBtn").addEventListener("click", async () => {
+      classroomState.slideIndex = Math.max(0, classroomState.slideIndex - 1);
+      renderSlideStage();
+      if (classroomState.isHost) await saveClassroomState();
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", async () => {
+      classroomState.slideIndex = Math.min(classroomState.slides.length - 1, classroomState.slideIndex + 1);
+      renderSlideStage();
+      if (classroomState.isHost) await saveClassroomState();
+    });
+
+    document.getElementById("addSlideBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost) return;
+      const input = document.getElementById("newSlideUrlInput");
+      const url = input.value.trim();
+      if (!url) return;
+      classroomState.slides.push({ type: "media", url });
+      classroomState.slideIndex = classroomState.slides.length - 1;
+      input.value = "";
+      renderSlideStage();
+      await saveClassroomState();
+    });
+
+    document.getElementById("deleteCurrentSlideBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost || classroomState.slides.length <= 1) return;
+      classroomState.slides.splice(classroomState.slideIndex, 1);
+      classroomState.slideIndex = Math.max(0, classroomState.slideIndex - 1);
+      renderSlideStage();
+      await saveClassroomState();
+    });
+
+    document.getElementById("toggleTeacherCamBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost) return;
+      classroomState.teacherCamVisible = !classroomState.teacherCamVisible;
+      syncTeacherVideoDisplay();
+      await saveClassroomState();
+    });
+
+    document.getElementById("publishQuizBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost) return;
+      const question = document.getElementById("quizQuestionInput").value.trim();
+      const o1 = document.getElementById("quizOpt1").value.trim();
+      const o2 = document.getElementById("quizOpt2").value.trim();
+      const o3 = document.getElementById("quizOpt3").value.trim();
+      const correctIndex = Number(document.getElementById("quizCorrectIdx").value || 0);
+      if (!question || !o1 || !o2) return;
+
+      const options = [o1, o2, ...(o3 ? [o3] : [])];
+      classroomState.activeQuiz = {
+        id: "q_" + Date.now(),
+        question,
+        options,
+        correctIndex: Math.min(correctIndex, options.length - 1)
+      };
+      classroomState.quizAnswers = {};
+      renderQuizArea();
+      await saveClassroomState();
+    });
 
     function renderStudentView() {
       const found = state.students.find(s => s.phone === state.session.user.phone) || state.session.user;
@@ -2670,10 +3050,7 @@
       joinBtn.style.opacity = canJoinLive ? "1" : "0.55";
       joinBtn.onclick = () => {
         if (!canJoinLive) return;
-        const finalUrl = roomCodeOrUrl.startsWith("http")
-          ? roomCodeOrUrl
-          : buildJitsiRoomUrl(roomCodeOrUrl, freshStudent.name, false);
-        openLiveJitsiModal(displayLiveTitle, finalUrl, `${freshStudent.name} | ${freshStudent.phone}`);
+        openInteractiveClassroom(`${rKey}_class`, displayLiveTitle, roomCodeOrUrl, freshStudent.name, false);
       };
 
       document.getElementById("studentLessonsHeading").textContent = `مكتبة الدروس المخزّنة — ${getSubjectName(currentSubId)}`;
@@ -2762,6 +3139,17 @@
     function closeVideoModal() {
       const modal = document.getElementById("videoModal");
       const stage = document.getElementById("playerStage");
+      const classroomStage = document.getElementById("interactiveClassroomStage");
+      const jitsiFrame = document.getElementById("jitsiAudioFrame");
+
+      if (classroomState.unsubscribeRoom) {
+        classroomState.unsubscribeRoom();
+        classroomState.unsubscribeRoom = null;
+      }
+      if (jitsiFrame) jitsiFrame.src = "";
+      classroomStage.classList.add("hidden");
+      stage.classList.remove("hidden");
+
       modal.classList.remove("open");
       stage.querySelectorAll("video, iframe").forEach(el => el.remove());
     }
@@ -2879,14 +3267,12 @@
       liveBody.querySelectorAll(".host-live-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const row = btn.closest("tr");
+          const roomKey = row.dataset.roomKey;
           const gradeId = row.dataset.grade;
           const subjectId = row.dataset.subject;
           const titleVal = row.querySelector(".live-title").value.trim() || `حصة مباشرة (${getSubjectName(subjectId)})`;
           const roomVal = row.querySelector(".live-url").value.trim() || defaultJitsiRoomCode(gradeId, subjectId);
-          const finalUrl = roomVal.startsWith("http")
-            ? roomVal
-            : buildJitsiRoomUrl(roomVal, "المعلم - منصة نور التعليمية", true);
-          openLiveJitsiModal(`${titleVal} (وضع المعلم)`, finalUrl, "إدارة منصة نور التعليمية");
+          openInteractiveClassroom(`${roomKey}_class`, `${titleVal} (وضع المعلم)`, roomVal, "المعلم - منصة نور التعليمية", true);
         });
       });
 
