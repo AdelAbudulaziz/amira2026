@@ -1945,6 +1945,7 @@
             </div>
 
             <div class="board-toolbar" id="boardToolbar">
+              <button type="button" class="btn btn-success btn-sm" id="toggleAudioSessionBtn">تشغيل الصوت</button>
               <button type="button" class="btn btn-primary btn-sm" id="toggleDrawModeBtn">وضع الكتابة: إيقاف</button>
               <input type="color" id="drawColorPicker" class="board-color-input" value="#facc15" title="لون القلم" />
               <input type="number" id="drawSizePicker" class="board-size-input" min="1" max="18" value="4" title="سمك القلم" />
@@ -1961,10 +1962,11 @@
             <div class="teacher-pip-box">
               <div class="teacher-pip-media">
                 <div id="teacherVideoFallback" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center;">
-                  <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
-                  <span style="font-size: 0.68rem; color: #bae6fd;" id="classroomAudioStatus">الصوت نشط</span>
+                  <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
+                  <span style="font-size: 0.66rem; color: #bae6fd; line-height: 1.25;" id="classroomAudioStatus">اضغط "تشغيل الصوت" للبدء</span>
+                  <button type="button" class="btn btn-success btn-sm" id="quickActivateVoiceBtn" style="padding: 2px 7px; font-size: 0.66rem; margin-top: 2px;">تشغيل الصوت</button>
                 </div>
-                <iframe id="jitsiAudioFrame" style="width: 100%; height: 100%; border: 0; position: absolute; inset: 0; opacity: 0.01; pointer-events: none;" allow="camera *; microphone *; fullscreen *; display-capture *; autoplay *"></iframe>
+                <iframe id="jitsiAudioFrame" style="width: 100%; height: 100%; border: 0; position: absolute; inset: 0; opacity: 0.01; pointer-events: none;" allow="camera *; microphone *; fullscreen *; display-capture *; autoplay *; speaker-selection *"></iframe>
               </div>
               <div class="teacher-pip-caption" id="classroomTeacherName">أ / أميرة عبد الحكيم</div>
             </div>
@@ -3266,12 +3268,29 @@
         }
       } catch (_) {}
 
+      classroomState.voiceActive = false;
+      classroomState.localMicStream = null;
+      const audioBtnReset = document.getElementById("toggleAudioSessionBtn");
+      if (audioBtnReset) {
+        audioBtnReset.textContent = "تشغيل الصوت";
+        audioBtnReset.className = "btn btn-success btn-sm";
+      }
+      const quickBtnReset = document.getElementById("quickActivateVoiceBtn");
+      if (quickBtnReset) quickBtnReset.classList.remove("hidden");
+
       const safeRoom = (roomCodeOrUrl || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
       const encodedName = encodeURIComponent(displayName || (isHost ? "المعلم" : "طالب منصة نور"));
-      const jitsiUrl = `https://meet.jit.si/${safeRoom}#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=false&config.startWithVideoMuted=true`;
+      const muteStart = isHost ? "false" : "true";
+      const jitsiUrl = `https://meet.jit.si/${safeRoom}#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=${muteStart}&config.startWithVideoMuted=true`;
 
       const frame = document.getElementById("jitsiAudioFrame");
       frame.src = jitsiUrl;
+
+      if (classroomState.localMicStream) {
+        classroomState.localMicStream.getTracks().forEach(track => track.stop());
+        classroomState.localMicStream = null;
+      }
+      classroomState.voiceActive = false;
 
       if (classroomState.unsubscribeRoom) {
         classroomState.unsubscribeRoom();
@@ -3379,6 +3398,80 @@
       renderSlideStage();
       await saveClassroomState();
     });
+
+    async function toggleClassroomVoice() {
+      const statusEl = document.getElementById("classroomAudioStatus");
+      const btnEl = document.getElementById("toggleAudioSessionBtn");
+      const quickBtn = document.getElementById("quickActivateVoiceBtn");
+
+      if (classroomState.voiceActive && classroomState.localMicStream) {
+        const audioTracks = classroomState.localMicStream.getAudioTracks();
+        if (audioTracks.length > 0) {
+          const nextEnabled = !audioTracks[0].enabled;
+          audioTracks.forEach(t => { t.enabled = nextEnabled; });
+          if (classroomState.isHost) {
+            if (statusEl) {
+              statusEl.textContent = nextEnabled
+                ? "ميكروفون المعلم نشط — صوتك يُبث للطلاب"
+                : "الميكروفون مكتوم مؤقتاً (Mute)";
+            }
+            if (btnEl) {
+              btnEl.textContent = nextEnabled ? "كتم الميكروفون (Mute)" : "إلغاء كتم الميكروفون";
+              btnEl.className = `btn btn-sm ${nextEnabled ? "btn-warning" : "btn-success"}`;
+            }
+          } else {
+            if (statusEl) {
+              statusEl.textContent = nextEnabled
+                ? "ميكروفون الطالب مفتوح للمشاركة"
+                : "الصوت نشط — تسمع شرح المعلم الآن";
+            }
+            if (btnEl) {
+              btnEl.textContent = nextEnabled ? "كتم الميكروفون" : "فتح الميكروفون للمشاركة";
+              btnEl.className = `btn btn-sm ${nextEnabled ? "btn-warning" : "btn-success"}`;
+            }
+          }
+          return;
+        }
+      }
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: false
+          });
+          classroomState.localMicStream = stream;
+          if (!classroomState.isHost) {
+            stream.getAudioTracks().forEach(t => { t.enabled = false; });
+          }
+        }
+        classroomState.voiceActive = true;
+        const frame = document.getElementById("jitsiAudioFrame");
+        if (!classroomState.teacherCamVisible && frame) {
+          frame.style.opacity = "0.25";
+          frame.style.pointerEvents = "auto";
+        }
+        if (statusEl) {
+          statusEl.textContent = classroomState.isHost
+            ? "ميكروفون المعلم نشط — صوتك يُبث للطلاب"
+            : "الصوت نشط — تسمع شرح المعلم الآن";
+        }
+        if (btnEl) {
+          btnEl.textContent = classroomState.isHost ? "كتم الميكروفون (Mute)" : "فتح الميكروفون للمشاركة";
+          btnEl.className = `btn btn-sm ${classroomState.isHost ? "btn-warning" : "btn-success"}`;
+        }
+        if (quickBtn) {
+          quickBtn.classList.add("hidden");
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "يرجى السماح بإذن الميكروفون من المتصفح";
+        }
+      }
+    }
+
+    document.getElementById("toggleAudioSessionBtn").addEventListener("click", toggleClassroomVoice);
+    document.getElementById("quickActivateVoiceBtn").addEventListener("click", toggleClassroomVoice);
 
     document.getElementById("toggleTeacherCamBtn").addEventListener("click", async () => {
       if (!classroomState.isHost) return;
