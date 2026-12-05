@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://meet.jit.si/external_api.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -284,6 +285,12 @@
     .btn-gold {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #0f172a;
+      font-weight: 800;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
       font-weight: 800;
     }
 
@@ -1158,6 +1165,45 @@
       font-size: 0.78rem !important;
     }
 
+    /* شريط التفاعل الصوتي ورفع اليد */
+    .voice-interaction-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 58, 138, 0.92) 100%);
+      padding: 6px 14px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      z-index: 16;
+    }
+
+    .raised-hands-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hand-chip.speaking {
+      background: rgba(22, 163, 74, 0.25);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+
     .slide-stage {
       position: relative;
       flex: 1;
@@ -1213,8 +1259,8 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      width: 195px;
-      background: rgba(15, 23, 42, 0.9);
+      width: 215px;
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(8px);
       border: 2px solid #38bdf8;
       border-radius: 14px;
@@ -1225,7 +1271,7 @@
 
     @media (max-width: 640px) {
       .teacher-pip-box {
-        width: 140px;
+        width: 155px;
         top: 10px;
         left: 10px;
       }
@@ -1234,11 +1280,24 @@
     .teacher-pip-media {
       position: relative;
       width: 100%;
-      height: 122px;
+      height: 132px;
       background: #020617;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    #jitsiMeetContainer {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    #jitsiMeetContainer iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: 0 !important;
     }
 
     .teacher-pip-caption {
@@ -1251,11 +1310,86 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
+    /* دردشة سريعة جانبية داخل الحصة */
+    .classroom-chat-box {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      width: 280px;
+      max-height: 240px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 24;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      .classroom-chat-box {
+        width: calc(100% - 20px);
+        left: 10px;
+        bottom: 10px;
+        max-height: 175px;
+      }
+    }
+
+    .chat-header-mini {
+      padding: 5px 10px;
+      background: rgba(30, 58, 138, 0.65);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .chat-messages-mini {
+      flex: 1;
+      overflow-y: auto;
+      padding: 7px 10px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.78rem;
+      max-height: 145px;
+    }
+
+    .chat-msg-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 8px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .chat-msg-item.teacher-msg {
+      background: rgba(245, 158, 11, 0.2);
+      border-right: 3px solid #f59e0b;
+    }
+
+    .chat-form-mini {
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(2, 6, 23, 0.85);
+    }
+
+    .chat-form-mini input {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
     /* طبقة السؤال التفاعلي بملء شاشة الشرح */
     .fullscreen-quiz-overlay {
       position: absolute;
       inset: 0;
-      z-index: 20;
+      z-index: 28;
       background: rgba(2, 6, 23, 0.92);
       backdrop-filter: blur(8px);
       display: flex;
@@ -1388,7 +1522,6 @@
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
               دخول مجاني إلى المنصة
             </button>
-
           </form>
 
           <form id="registerForm" class="hidden">
@@ -1677,7 +1810,7 @@
             <span id="liveStatusBadge" class="status-pill" style="margin-bottom: 8px;"></span>
             <h3 id="liveTitleText" style="font-weight: 800; margin-bottom: 4px;"></h3>
             <p id="liveScheduleText" style="color: var(--muted); font-size: 0.9rem;"></p>
-            <p style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">تُفتح غرفة الشرح التفاعلية مباشرة داخل المنصة باسمك.</p>
+            <p style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">تُفتح غرفة الشرح التفاعلية مباشرة داخل المنصة باسمك مع صوت ثنائي الاتجاه ورفع اليد والأسئلة المباشرة.</p>
           </div>
           <div>
             <button type="button" id="joinLiveBtn" class="btn btn-success">
@@ -1780,7 +1913,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
           <div>
             <h3 style="font-weight: 800;">إدارة الحصص المباشرة التفاعلية (Live) لكل صف ومادة</h3>
-            <p style="color: var(--muted); font-size: 0.84rem;">اكتب اسم الغرفة (بالإنجليزية بدون مسافات مثل <strong>Noor_G4_Arabic</strong>) واضغط "دخول كمعلم" لبدء الشرح مباشرة داخل المنصة.</p>
+            <p style="color: var(--muted); font-size: 0.84rem;">اكتب اسم الغرفة (بالإنجليزية بدون مسافات مثل <strong>Noor_G4_Arabic</strong>) واضغط "دخول كمعلم" لبدء الشرح والتحدث مع الطلاب مباشرة.</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -1937,11 +2070,12 @@
         <div class="slides-panel">
           <!-- شريط علوي مدمج للتنقل والكتابة -->
           <div class="board-top-bar">
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <strong id="slideCounterLabel" style="font-size: 0.88rem; color: #fde68a;">شريحة الدرس 1 / 1</strong>
               <button type="button" class="btn btn-outline btn-sm" id="prevSlideBtn">السابق</button>
               <button type="button" class="btn btn-outline btn-sm" id="nextSlideBtn">التالي</button>
               <button type="button" class="btn btn-outline btn-sm" id="toggleFullscreenBtn">ملء الشاشة</button>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleMiniChatBtn">الدردشة 💬</button>
             </div>
 
             <div class="board-toolbar" id="boardToolbar">
@@ -1954,21 +2088,45 @@
             </div>
           </div>
 
-          <!-- مساحة الشرح الكاملة (الصورة / الشريحة + صورة/فيديو المدرس أعلى اليسار + السؤال بملء الشاشة) -->
+          <!-- شريط الحوار الصوتي ثنائي الاتجاه ورفع اليد -->
+          <div class="voice-interaction-bar">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-gold btn-sm" id="raiseHandBtn">✋ رفع اليد للتحدث</button>
+              <button type="button" class="btn btn-outline btn-sm hidden" id="clearAllHandsBtn">إنزال كل الأيادي وكتم الطلاب</button>
+              <button type="button" class="btn btn-success btn-sm hidden" id="allowAllStudentsMicBtn">فتح المايك للجميع</button>
+              <span id="voiceRoleStatusBadge" style="font-size: 0.8rem; font-weight: 800; color: #bae6fd;"></span>
+            </div>
+            <div class="raised-hands-list" id="raisedHandsList"></div>
+          </div>
+
+          <!-- مساحة الشرح الكاملة (الصورة / الشريحة + مربع المدرس + الدردشة + السؤال بملء الشاشة) -->
           <div style="position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden;">
             <div class="slide-stage" id="slideCanvas"></div>
 
-            <!-- مربع المدرس العائم أعلى اليسار -->
+            <!-- مربع المدرس العائم أعلى اليسار (متصل فعلياً بغرفة الصوت Jitsi) -->
             <div class="teacher-pip-box">
               <div class="teacher-pip-media">
-                <div id="teacherVideoFallback" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center;">
-                  <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
-                  <span style="font-size: 0.66rem; color: #bae6fd; line-height: 1.25;" id="classroomAudioStatus">اضغط "تشغيل الصوت" للبدء</span>
-                  <button type="button" class="btn btn-success btn-sm" id="quickActivateVoiceBtn" style="padding: 2px 7px; font-size: 0.66rem; margin-top: 2px;">تشغيل الصوت</button>
+                <div id="jitsiMeetContainer"></div>
+                <div id="teacherVideoFallback" style="position: relative; z-index: 2; width: 100%; height: 100%; background: #020617; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center;">
+                  <img id="teacherBigAvatar" src="./Gemini_Generated_Image_7i4m167i4m167i4m.jpg" alt="صورة المدرس" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;" />
+                  <span style="font-size: 0.66rem; color: #bae6fd; line-height: 1.25;" id="classroomAudioStatus">جاري تجهيز الصوت...</span>
+                  <button type="button" class="btn btn-success btn-sm" id="quickActivateVoiceBtn" style="padding: 2px 8px; font-size: 0.66rem; margin-top: 2px;">تشغيل / فتح المايك</button>
                 </div>
-                <iframe id="jitsiAudioFrame" style="width: 100%; height: 100%; border: 0; position: absolute; inset: 0; opacity: 0.01; pointer-events: none;" allow="camera *; microphone *; fullscreen *; display-capture *; autoplay *; speaker-selection *"></iframe>
               </div>
               <div class="teacher-pip-caption" id="classroomTeacherName">أ / أميرة عبد الحكيم</div>
+            </div>
+
+            <!-- صندوق الدردشة المباشرة السريعة أثناء الشرح -->
+            <div class="classroom-chat-box" id="classroomChatBox">
+              <div class="chat-header-mini">
+                <span>💬 رسائل ومشاركات الحصة</span>
+                <button type="button" id="hideMiniChatBtn" style="background: transparent; border: 0; color: #fff; cursor: pointer; font-weight: 900;">—</button>
+              </div>
+              <div class="chat-messages-mini" id="classroomChatMessages"></div>
+              <form class="chat-form-mini" id="classroomChatForm">
+                <input type="text" id="classroomChatInput" placeholder="اكتب رسالتك أو إجابتك..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm" style="padding: 4px 9px;">إرسال</button>
+              </form>
             </div>
 
             <!-- طبقة السؤال التفاعلي بملء شاشة الشرح -->
@@ -2172,14 +2330,6 @@
     function defaultJitsiRoomCode(gradeId, subjectId) {
       const cleanSub = (subjectId || "arabic").replace(/[^A-Za-z0-9]/g, "");
       return `NoorEdu_${gradeId}_${cleanSub}`;
-    }
-
-    function buildJitsiRoomUrl(roomName, displayName, isModerator = false) {
-      const safeRoom = (roomName || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
-      const encodedName = encodeURIComponent(displayName || "طالب منصة نور");
-      const muteSetting = isModerator ? "false" : "true";
-      const configHash = `#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=${muteSetting}`;
-      return `https://meet.jit.si/${safeRoom}${configHash}`;
     }
 
     function ensureStudentSubjectsModel(student) {
@@ -2888,6 +3038,10 @@
       });
     }
 
+    /* ============================================================
+       غرفة الشرح التفاعلية + الصوت ثنائي الاتجاه (Jitsi External API)
+       + رفع اليد + إذن التحدث + الدردشة الفورية
+       ============================================================ */
     const classroomState = {
       roomKey: "",
       isHost: false,
@@ -2899,27 +3053,314 @@
       slideIndex: 0,
       activeQuiz: null,
       quizAnswers: {},
+      raisedHands: {},
+      allowedSpeakers: {},
+      allowAllMic: false,
+      chatMessages: [],
+      jitsiApi: null,
+      jitsiMuted: true,
+      lastEnforcedMute: null,
       unsubscribeRoom: null,
       isPointerDown: false,
-      currentStroke: null
+      currentStroke: null,
+      dismissedQuizId: null
     };
 
     function getClassroomStorageKey(roomKey) {
       return `noor_classroom_state_${roomKey}`;
     }
 
+    function getMyUserKey() {
+      return state.session?.user?.phone || "guest";
+    }
+
+    function getMyUserName() {
+      return state.session?.user?.name || (classroomState.isHost ? "المعلم" : "طالب");
+    }
+
+    function canCurrentUserSpeak() {
+      if (classroomState.isHost) return true;
+      if (classroomState.allowAllMic) return true;
+      const myPhone = getMyUserKey();
+      return Boolean(classroomState.allowedSpeakers?.[myPhone]);
+    }
+
+    function syncJitsiAudioPermission(forceUnmute = false) {
+      const statusEl = document.getElementById("classroomAudioStatus");
+      const btnEl = document.getElementById("toggleAudioSessionBtn");
+      const quickBtn = document.getElementById("quickActivateVoiceBtn");
+      const roleBadge = document.getElementById("voiceRoleStatusBadge");
+      const allowed = canCurrentUserSpeak();
+
+      if (classroomState.isHost) {
+        if (roleBadge) roleBadge.textContent = "🎙️ وضع المعلم: صوتك يصل لجميع الطلاب";
+        if (quickBtn) quickBtn.textContent = classroomState.jitsiMuted ? "فتح ميكروفون المعلم" : "كتم ميكروفون المعلم";
+        if (btnEl) {
+          btnEl.textContent = classroomState.jitsiMuted ? "فتح المايك 🎙️" : "كتم المايك 🔇";
+          btnEl.className = `btn btn-sm ${classroomState.jitsiMuted ? "btn-success" : "btn-warning"}`;
+        }
+        if (statusEl) {
+          statusEl.textContent = classroomState.jitsiMuted
+            ? "الميكروفون مكتوم — اضغط لبدء التحدث"
+            : "ميكروفون المعلم مفتوح — تتحدث الآن";
+        }
+        return;
+      }
+
+      // للطالب
+      if (allowed) {
+        if (roleBadge) roleBadge.textContent = "🎙️ المايك متاح لك الآن — يمكنك التحدث مع المعلم";
+        if (quickBtn) {
+          quickBtn.classList.remove("hidden");
+          quickBtn.textContent = classroomState.jitsiMuted ? "تحدث الآن 🎙️" : "كتم المايك 🔇";
+        }
+        if (btnEl) {
+          btnEl.textContent = classroomState.jitsiMuted ? "فتح المايك للتحدث 🎙️" : "كتم المايك 🔇";
+          btnEl.className = `btn btn-sm ${classroomState.jitsiMuted ? "btn-success" : "btn-warning"}`;
+        }
+        if (statusEl) {
+          statusEl.textContent = classroomState.jitsiMuted
+            ? "سُمِح لك بالكلام — اضغط فتح المايك"
+            : "ميكروفونك مفتوح — المعلم يسمعك الآن";
+        }
+        if (forceUnmute && classroomState.jitsiApi && classroomState.jitsiMuted) {
+          classroomState.jitsiApi.executeCommand("toggleAudio");
+        }
+      } else {
+        if (roleBadge) roleBadge.textContent = "🎧 وضع الاستماع — ارفع يدك لطلب التحدث";
+        if (quickBtn) quickBtn.classList.add("hidden");
+        if (btnEl) {
+          btnEl.textContent = "المايك مغلق (ارفع يدك)";
+          btnEl.className = "btn btn-outline btn-sm";
+        }
+        if (statusEl) {
+          statusEl.textContent = "تسمع شرح المعلم الآن";
+        }
+        // كتم الطالب تلقائياً إذا سُحب منه إذن الكلام
+        if (classroomState.jitsiApi && !classroomState.jitsiMuted) {
+          classroomState.jitsiApi.executeCommand("toggleAudio");
+        }
+      }
+    }
+
+    function initJitsiVoiceRoom(roomCodeOrUrl, displayName, isHost) {
+      const container = document.getElementById("jitsiMeetContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      if (classroomState.jitsiApi) {
+        try { classroomState.jitsiApi.dispose(); } catch (_) {}
+        classroomState.jitsiApi = null;
+      }
+
+      const safeRoom = (roomCodeOrUrl || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
+      const startMuted = !isHost;
+      classroomState.jitsiMuted = startMuted;
+
+      if (typeof window.JitsiMeetExternalAPI === "function") {
+        const domain = "meet.jit.si";
+        const options = {
+          roomName: safeRoom,
+          parentNode: container,
+          width: "100%",
+          height: "100%",
+          userInfo: {
+            displayName: displayName || (isHost ? "المعلم" : "طالب منصة نور")
+          },
+          configOverwrite: {
+            prejoinPageEnabled: false,
+            disableDeepLinking: true,
+            startWithAudioMuted: startMuted,
+            startWithVideoMuted: true,
+            disableSelfView: false,
+            toolbarButtons: ["microphone", "camera"]
+          },
+          interfaceConfigOverwrite: {
+            SHOW_JITSI_WATERMARK: false,
+            SHOW_WATERMARK_FOR_GUESTS: false,
+            TOOLBAR_ALWAYS_VISIBLE: false
+          }
+        };
+
+        const api = new window.JitsiMeetExternalAPI(domain, options);
+        classroomState.jitsiApi = api;
+
+        api.addListener("audioMuteStatusChanged", ({ muted }) => {
+          classroomState.jitsiMuted = Boolean(muted);
+          // منع الطالب من فتح المايك بدون إذن
+          if (!classroomState.isHost && !muted && !canCurrentUserSpeak()) {
+            api.executeCommand("toggleAudio");
+            return;
+          }
+          syncJitsiAudioPermission(false);
+        });
+
+        api.addListener("videoConferenceJoined", () => {
+          syncJitsiAudioPermission(false);
+        });
+      } else {
+        // بديل تلقائي في حال تعذر تحميل سكربت Jitsi External API
+        const encodedName = encodeURIComponent(displayName || (isHost ? "المعلم" : "طالب منصة نور"));
+        const iframe = document.createElement("iframe");
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.border = "0";
+        iframe.allow = "camera *; microphone *; fullscreen *; display-capture *; autoplay *; speaker-selection *";
+        iframe.src = `https://meet.jit.si/${safeRoom}#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=${startMuted}&config.startWithVideoMuted=true`;
+        container.appendChild(iframe);
+      }
+
+      syncJitsiAudioPermission(false);
+    }
+
+    function renderInteractionHands() {
+      const myPhone = getMyUserKey();
+      const raiseBtn = document.getElementById("raiseHandBtn");
+      const clearBtn = document.getElementById("clearAllHandsBtn");
+      const allowAllBtn = document.getElementById("allowAllStudentsMicBtn");
+      const listEl = document.getElementById("raisedHandsList");
+
+      const handsObj = classroomState.raisedHands || {};
+      const allowedObj = classroomState.allowedSpeakers || {};
+      const handsArr = Object.values(handsObj);
+
+      if (raiseBtn) {
+        if (classroomState.isHost) {
+          raiseBtn.classList.add("hidden");
+        } else {
+          raiseBtn.classList.remove("hidden");
+          const iRaised = Boolean(handsObj[myPhone]);
+          raiseBtn.textContent = iRaised ? "✋ إنزال اليد" : "✋ رفع اليد للتحدث";
+          raiseBtn.className = `btn btn-sm ${iRaised ? "btn-warning" : "btn-gold"}`;
+        }
+      }
+
+      if (clearBtn) {
+        const hasAny = handsArr.length > 0 || Object.values(allowedObj).some(Boolean) || classroomState.allowAllMic;
+        clearBtn.classList.toggle("hidden", !(classroomState.isHost && hasAny));
+      }
+
+      if (allowAllBtn) {
+        allowAllBtn.classList.toggle("hidden", !classroomState.isHost);
+        allowAllBtn.textContent = classroomState.allowAllMic ? "إغلاق المايك الجماعي" : "فتح المايك للجميع";
+        allowAllBtn.className = `btn btn-sm ${classroomState.allowAllMic ? "btn-danger" : "btn-success"}`;
+      }
+
+      if (listEl) {
+        if (classroomState.isHost) {
+          const allActivePhones = new Set([
+            ...Object.keys(handsObj),
+            ...Object.keys(allowedObj).filter(p => allowedObj[p])
+          ]);
+          if (allActivePhones.size === 0) {
+            listEl.innerHTML = `<span style="font-size: 0.76rem; color: #cbd5e1;">لا يوجد طلاب رافعون أيديهم حالياً</span>`;
+          } else {
+            listEl.innerHTML = Array.from(allActivePhones).map(phone => {
+              const name = handsObj[phone]?.name || state.students.find(s => s.phone === phone)?.name || phone;
+              const isSpeaking = Boolean(allowedObj[phone]);
+              return `
+                <span class="hand-chip ${isSpeaking ? "speaking" : ""}">
+                  <span>${isSpeaking ? "🎙️" : "✋"} ${name}</span>
+                  ${!isSpeaking
+                    ? `<button type="button" class="btn btn-success btn-sm allow-speaker-btn" data-phone="${phone}" style="padding: 1px 7px; font-size: 0.7rem;">سماح بالكلام</button>`
+                    : `<button type="button" class="btn btn-danger btn-sm mute-speaker-btn" data-phone="${phone}" style="padding: 1px 7px; font-size: 0.7rem;">كتم</button>`
+                  }
+                </span>
+              `;
+            }).join("");
+
+            listEl.querySelectorAll(".allow-speaker-btn").forEach(b => {
+              b.addEventListener("click", () => setStudentSpeakPermission(b.dataset.phone, true));
+            });
+            listEl.querySelectorAll(".mute-speaker-btn").forEach(b => {
+              b.addEventListener("click", () => setStudentSpeakPermission(b.dataset.phone, false));
+            });
+          }
+        } else {
+          const speakersCount = Object.values(allowedObj).filter(Boolean).length;
+          listEl.innerHTML = handsArr.length > 0 || speakersCount > 0
+            ? `<span style="font-size: 0.76rem; color: #fde68a;">✋ رافعو اليد: ${handsArr.length} | 🎙️ متحدثون: ${speakersCount}</span>`
+            : "";
+        }
+      }
+    }
+
+    async function toggleRaiseHand() {
+      if (!classroomState.roomKey || classroomState.isHost) return;
+      const myPhone = getMyUserKey();
+      const myName = getMyUserName();
+      classroomState.raisedHands = { ...(classroomState.raisedHands || {}) };
+      classroomState.allowedSpeakers = { ...(classroomState.allowedSpeakers || {}) };
+
+      if (classroomState.raisedHands[myPhone]) {
+        delete classroomState.raisedHands[myPhone];
+        delete classroomState.allowedSpeakers[myPhone];
+      } else {
+        classroomState.raisedHands[myPhone] = {
+          phone: myPhone,
+          name: myName,
+          at: Date.now()
+        };
+      }
+      renderInteractionHands();
+      syncJitsiAudioPermission(false);
+      await saveClassroomState();
+    }
+
+    async function setStudentSpeakPermission(phone, allow) {
+      if (!classroomState.isHost) return;
+      classroomState.allowedSpeakers = { ...(classroomState.allowedSpeakers || {}) };
+      classroomState.raisedHands = { ...(classroomState.raisedHands || {}) };
+
+      if (allow) {
+        classroomState.allowedSpeakers[phone] = true;
+      } else {
+        delete classroomState.allowedSpeakers[phone];
+        delete classroomState.raisedHands[phone];
+      }
+      renderInteractionHands();
+      await saveClassroomState();
+    }
+
+    function renderClassroomChat() {
+      const box = document.getElementById("classroomChatMessages");
+      if (!box) return;
+      const msgs = classroomState.chatMessages || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `<div style="color: #94a3b8; font-size: 0.74rem; text-align: center;">اكتب سؤالك أو إجابتك هنا للمشاركة الفورية...</div>`;
+        return;
+      }
+      box.innerHTML = msgs.slice(-30).map(m => `
+        <div class="chat-msg-item ${m.isHost ? "teacher-msg" : ""}">
+          <strong style="color: ${m.isHost ? "#fde68a" : "#7dd3fc"};">${m.sender}:</strong>
+          <span>${m.text}</span>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
     function applyClassroomSnapshot(data, defaultTitle) {
+      const prevAllowed = canCurrentUserSpeak();
       classroomState.slides = Array.isArray(data?.slides) && data.slides.length
         ? data.slides.map(s => ({ ...s, strokes: Array.isArray(s.strokes) ? s.strokes : [] }))
-        : [{ type: "welcome", title: defaultTitle, text: "أهلاً بكم في الحصة التفاعلية — استمعوا للشرح وتابعوا الشرائح.", strokes: [] }];
+        : [{ type: "welcome", title: defaultTitle, text: "أهلاً بكم في الحصة التفاعلية — استمعوا للشرح وارفعوا أيديكم للمشاركة.", strokes: [] }];
       classroomState.slideIndex = typeof data?.slideIndex === "number" ? data.slideIndex : 0;
       classroomState.teacherCamVisible = Boolean(data?.teacherCamVisible);
       classroomState.activeQuiz = data?.activeQuiz || null;
       classroomState.quizAnswers = data?.quizAnswers || {};
+      classroomState.raisedHands = data?.raisedHands || {};
+      classroomState.allowedSpeakers = data?.allowedSpeakers || {};
+      classroomState.allowAllMic = Boolean(data?.allowAllMic);
+      classroomState.chatMessages = Array.isArray(data?.chatMessages) ? data.chatMessages : [];
 
+      const nowAllowed = canCurrentUserSpeak();
       syncTeacherVideoDisplay();
       renderSlideStage();
       renderQuizArea();
+      renderInteractionHands();
+      renderClassroomChat();
+      // إذا سمح المعلم للطالب بالكلام للتو، نفتح المايك تلقائياً أو نجهزه
+      syncJitsiAudioPermission(!prevAllowed && nowAllowed);
     }
 
     async function saveClassroomState() {
@@ -2929,7 +3370,11 @@
         slideIndex: classroomState.slideIndex,
         teacherCamVisible: classroomState.teacherCamVisible,
         activeQuiz: classroomState.activeQuiz,
-        quizAnswers: classroomState.quizAnswers
+        quizAnswers: classroomState.quizAnswers,
+        raisedHands: classroomState.raisedHands,
+        allowedSpeakers: classroomState.allowedSpeakers,
+        allowAllMic: classroomState.allowAllMic,
+        chatMessages: (classroomState.chatMessages || []).slice(-40)
       };
 
       if (isFirebaseConfigured && db) {
@@ -3216,20 +3661,21 @@
     }
 
     function syncTeacherVideoDisplay() {
-      const frame = document.getElementById("jitsiAudioFrame");
+      const jitsiContainer = document.getElementById("jitsiMeetContainer");
       const fallback = document.getElementById("teacherVideoFallback");
-      const audioLabel = document.getElementById("classroomAudioStatus");
 
       if (classroomState.teacherCamVisible) {
-        frame.style.opacity = "1";
-        frame.style.pointerEvents = "auto";
-        fallback.classList.add("hidden");
-        audioLabel.textContent = "الصوت وفيديو المدرس نشطان";
+        if (jitsiContainer) {
+          jitsiContainer.style.zIndex = "5";
+          jitsiContainer.style.opacity = "1";
+        }
+        if (fallback) fallback.classList.add("hidden");
       } else {
-        frame.style.opacity = "0.01";
-        frame.style.pointerEvents = "none";
-        fallback.classList.remove("hidden");
-        audioLabel.textContent = "الصوت نشط — الكاميرا مغلقة وتظهر صورة المدرس";
+        if (jitsiContainer) {
+          jitsiContainer.style.zIndex = "1";
+          jitsiContainer.style.opacity = "0.02";
+        }
+        if (fallback) fallback.classList.remove("hidden");
       }
     }
 
@@ -3268,29 +3714,7 @@
         }
       } catch (_) {}
 
-      classroomState.voiceActive = false;
-      classroomState.localMicStream = null;
-      const audioBtnReset = document.getElementById("toggleAudioSessionBtn");
-      if (audioBtnReset) {
-        audioBtnReset.textContent = "تشغيل الصوت";
-        audioBtnReset.className = "btn btn-success btn-sm";
-      }
-      const quickBtnReset = document.getElementById("quickActivateVoiceBtn");
-      if (quickBtnReset) quickBtnReset.classList.remove("hidden");
-
-      const safeRoom = (roomCodeOrUrl || "NoorEduRoom").replace(/[^A-Za-z0-9_-]/g, "") || "NoorEduRoom";
-      const encodedName = encodeURIComponent(displayName || (isHost ? "المعلم" : "طالب منصة نور"));
-      const muteStart = isHost ? "false" : "true";
-      const jitsiUrl = `https://meet.jit.si/${safeRoom}#userInfo.displayName="${encodedName}"&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.startWithAudioMuted=${muteStart}&config.startWithVideoMuted=true`;
-
-      const frame = document.getElementById("jitsiAudioFrame");
-      frame.src = jitsiUrl;
-
-      if (classroomState.localMicStream) {
-        classroomState.localMicStream.getTracks().forEach(track => track.stop());
-        classroomState.localMicStream = null;
-      }
-      classroomState.voiceActive = false;
+      initJitsiVoiceRoom(roomCodeOrUrl, displayName, isHost);
 
       if (classroomState.unsubscribeRoom) {
         classroomState.unsubscribeRoom();
@@ -3318,6 +3742,60 @@
 
       modal.classList.add("open");
     }
+
+    function toggleClassroomVoice() {
+      if (!canCurrentUserSpeak()) {
+        toggleRaiseHand();
+        return;
+      }
+      if (classroomState.jitsiApi) {
+        classroomState.jitsiApi.executeCommand("toggleAudio");
+      }
+    }
+
+    document.getElementById("toggleAudioSessionBtn").addEventListener("click", toggleClassroomVoice);
+    document.getElementById("quickActivateVoiceBtn").addEventListener("click", toggleClassroomVoice);
+    document.getElementById("raiseHandBtn").addEventListener("click", toggleRaiseHand);
+
+    document.getElementById("clearAllHandsBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost) return;
+      classroomState.raisedHands = {};
+      classroomState.allowedSpeakers = {};
+      classroomState.allowAllMic = false;
+      renderInteractionHands();
+      await saveClassroomState();
+    });
+
+    document.getElementById("allowAllStudentsMicBtn").addEventListener("click", async () => {
+      if (!classroomState.isHost) return;
+      classroomState.allowAllMic = !classroomState.allowAllMic;
+      renderInteractionHands();
+      await saveClassroomState();
+    });
+
+    document.getElementById("toggleMiniChatBtn").addEventListener("click", () => {
+      document.getElementById("classroomChatBox").classList.toggle("hidden");
+    });
+
+    document.getElementById("hideMiniChatBtn").addEventListener("click", () => {
+      document.getElementById("classroomChatBox").classList.add("hidden");
+    });
+
+    document.getElementById("classroomChatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("classroomChatInput");
+      const text = input.value.trim();
+      if (!text || !classroomState.roomKey) return;
+      classroomState.chatMessages = [...(classroomState.chatMessages || []), {
+        sender: getMyUserName(),
+        isHost: classroomState.isHost,
+        text,
+        at: Date.now()
+      }];
+      input.value = "";
+      renderClassroomChat();
+      await saveClassroomState();
+    });
 
     document.getElementById("toggleDrawModeBtn").addEventListener("click", () => {
       classroomState.drawEnabled = !classroomState.drawEnabled;
@@ -3399,83 +3877,12 @@
       await saveClassroomState();
     });
 
-    async function toggleClassroomVoice() {
-      const statusEl = document.getElementById("classroomAudioStatus");
-      const btnEl = document.getElementById("toggleAudioSessionBtn");
-      const quickBtn = document.getElementById("quickActivateVoiceBtn");
-
-      if (classroomState.voiceActive && classroomState.localMicStream) {
-        const audioTracks = classroomState.localMicStream.getAudioTracks();
-        if (audioTracks.length > 0) {
-          const nextEnabled = !audioTracks[0].enabled;
-          audioTracks.forEach(t => { t.enabled = nextEnabled; });
-          if (classroomState.isHost) {
-            if (statusEl) {
-              statusEl.textContent = nextEnabled
-                ? "ميكروفون المعلم نشط — صوتك يُبث للطلاب"
-                : "الميكروفون مكتوم مؤقتاً (Mute)";
-            }
-            if (btnEl) {
-              btnEl.textContent = nextEnabled ? "كتم الميكروفون (Mute)" : "إلغاء كتم الميكروفون";
-              btnEl.className = `btn btn-sm ${nextEnabled ? "btn-warning" : "btn-success"}`;
-            }
-          } else {
-            if (statusEl) {
-              statusEl.textContent = nextEnabled
-                ? "ميكروفون الطالب مفتوح للمشاركة"
-                : "الصوت نشط — تسمع شرح المعلم الآن";
-            }
-            if (btnEl) {
-              btnEl.textContent = nextEnabled ? "كتم الميكروفون" : "فتح الميكروفون للمشاركة";
-              btnEl.className = `btn btn-sm ${nextEnabled ? "btn-warning" : "btn-success"}`;
-            }
-          }
-          return;
-        }
-      }
-
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-            video: false
-          });
-          classroomState.localMicStream = stream;
-          if (!classroomState.isHost) {
-            stream.getAudioTracks().forEach(t => { t.enabled = false; });
-          }
-        }
-        classroomState.voiceActive = true;
-        const frame = document.getElementById("jitsiAudioFrame");
-        if (!classroomState.teacherCamVisible && frame) {
-          frame.style.opacity = "0.25";
-          frame.style.pointerEvents = "auto";
-        }
-        if (statusEl) {
-          statusEl.textContent = classroomState.isHost
-            ? "ميكروفون المعلم نشط — صوتك يُبث للطلاب"
-            : "الصوت نشط — تسمع شرح المعلم الآن";
-        }
-        if (btnEl) {
-          btnEl.textContent = classroomState.isHost ? "كتم الميكروفون (Mute)" : "فتح الميكروفون للمشاركة";
-          btnEl.className = `btn btn-sm ${classroomState.isHost ? "btn-warning" : "btn-success"}`;
-        }
-        if (quickBtn) {
-          quickBtn.classList.add("hidden");
-        }
-      } catch (err) {
-        if (statusEl) {
-          statusEl.textContent = "يرجى السماح بإذن الميكروفون من المتصفح";
-        }
-      }
-    }
-
-    document.getElementById("toggleAudioSessionBtn").addEventListener("click", toggleClassroomVoice);
-    document.getElementById("quickActivateVoiceBtn").addEventListener("click", toggleClassroomVoice);
-
     document.getElementById("toggleTeacherCamBtn").addEventListener("click", async () => {
       if (!classroomState.isHost) return;
       classroomState.teacherCamVisible = !classroomState.teacherCamVisible;
+      if (classroomState.jitsiApi) {
+        classroomState.jitsiApi.executeCommand("toggleVideo");
+      }
       syncTeacherVideoDisplay();
       await saveClassroomState();
     });
@@ -3763,7 +4170,6 @@
       const modal = document.getElementById("videoModal");
       const stage = document.getElementById("playerStage");
       const classroomStage = document.getElementById("interactiveClassroomStage");
-      const jitsiFrame = document.getElementById("jitsiAudioFrame");
 
       if (document.fullscreenElement) {
         document.exitFullscreen?.().catch(() => {});
@@ -3774,7 +4180,13 @@
         classroomState.unsubscribeRoom();
         classroomState.unsubscribeRoom = null;
       }
-      if (jitsiFrame) jitsiFrame.src = "";
+      if (classroomState.jitsiApi) {
+        try { classroomState.jitsiApi.dispose(); } catch (_) {}
+        classroomState.jitsiApi = null;
+      }
+      const jitsiContainer = document.getElementById("jitsiMeetContainer");
+      if (jitsiContainer) jitsiContainer.innerHTML = "";
+
       classroomState.drawEnabled = false;
       classroomStage.classList.add("hidden");
       stage.classList.remove("hidden");
