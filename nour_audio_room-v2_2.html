@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غرفة الصوت المباشر — منصة نور التعليمية</title>
+  <script src="https://meet.jit.si/external_api.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .controls {
+      background: #ffffff;
+      padding: 16px 20px;
+      margin: 16px auto;
+      width: 95%;
+      max-width: 900px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .controls input, .controls select {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-start { background: #16a34a; color: #fff; }
+    .btn-start:hover { background: #15803d; }
+    .btn-mute { background: #ea580c; color: #fff; }
+    .btn-mute:hover { background: #c2410c; }
+    .btn-leave { background: #dc2626; color: #fff; }
+    .btn-leave:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status-bar {
+      width: 95%;
+      max-width: 900px;
+      margin: 0 auto 12px auto;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    #audio-room-container {
+      width: 95%;
+      max-width: 900px;
+      height: 360px;
+      margin: 0 auto 20px auto;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>منصة نور التعليمية — غرفة التواصل الصوتي المباشر</h1>
+    <span id="connection-badge">غير متصل</span>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="roomName" value="NourPlat_Class_1" placeholder="اسم الغرفة (يجب أن يكون موحداً للمعلم والطالب)" />
+    <input type="text" id="userName" value="المعلم" placeholder="الاسم (المعلم أو اسم الطالب)" />
+    <select id="userRole">
+      <option value="teacher">معلم</option>
+      <option value="student">طالب</option>
+    </select>
+    <button class="btn btn-start" id="btnJoin" onclick="joinAudioRoom()">دخول الغرفة الصوتية</button>
+    <button class="btn btn-mute" id="btnMute" onclick="toggleMic()" disabled>كتم / فتح الميكروفون</button>
+    <button class="btn btn-leave" id="btnLeave" onclick="leaveAudioRoom()" disabled>إنهاء الاتصال</button>
+  </div>
+
+  <div class="status-bar" id="statusText">
+    أدخل نفس اسم الغرفة لدى المعلم والطالب ثم اضغط "دخول الغرفة الصوتية".
+  </div>
+
+  <div id="audio-room-container"></div>
+
+  <script>
+    let jitsiApi = null;
+    let isMuted = false;
+
+    function joinAudioRoom() {
+      const rawRoom = document.getElementById('roomName').value.trim();
+      const userName = document.getElementById('userName').value.trim() || 'مستخدم';
+      const role = document.getElementById('userRole').value;
+
+      if (!rawRoom) {
+        alert('يرجى كتابة اسم الغرفة أولاً.');
+        return;
+      }
+
+      const cleanRoom = rawRoom.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+      if (jitsiApi) {
+        jitsiApi.dispose();
+      }
+
+      document.getElementById('statusText').innerText = 'جاري الاتصال بالغرفة الصوتية... اسمح للمتصفح باستخدام الميكروفون.';
+
+      const domain = 'meet.jit.si';
+      const options = {
+        roomName: cleanRoom,
+        width: '100%',
+        height: '100%',
+        parentNode: document.querySelector('#audio-room-container'),
+        lang: 'ar',
+        userInfo: {
+          displayName: (role === 'teacher' ? 'أ/ ' : 'الطالب: ') + userName
+        },
+        configOverwrite: {
+          startWithAudioMuted: false,
+          startWithVideoMuted: true,
+          prejoinPageEnabled: false,
+          disableDeepLinking: true,
+          enableWelcomePage: false
+        },
+        interfaceConfigOverwrite: {
+          TOOLBAR_BUTTONS: ['microphone', 'hangup', 'settings', 'raisehand'],
+          SHOW_JITSI_WATERMARK: false,
+          SHOW_WATERMARK_FOR_GUESTS: false
+        }
+      };
+
+      jitsiApi = new JitsiMeetExternalAPI(domain, options);
+
+      jitsiApi.addEventListeners({
+        videoConferenceJoined: () => {
+          document.getElementById('connection-badge').innerText = 'متصل بالصوت';
+          document.getElementById('statusText').innerText = 'تم الاتصال بنجاح! تأكد أن الميكروفون مفتوح وتحدث الآن.';
+          document.getElementById('btnJoin').disabled = true;
+          document.getElementById('btnMute').disabled = false;
+          document.getElementById('btnLeave').disabled = false;
+        },
+        audioMuteStatusChanged: (data) => {
+          isMuted = data.muted;
+          document.getElementById('btnMute').innerText = isMuted ? 'فتح الميكروفون (مكتوم حالياً)' : 'كتم الميكروفون (مفتوح)';
+        },
+        videoConferenceLeft: () => {
+          resetUI();
+        }
+      });
+    }
+
+    function toggleMic() {
+      if (jitsiApi) {
+        jitsiApi.executeCommand('toggleAudio');
+      }
+    }
+
+    function leaveAudioRoom() {
+      if (jitsiApi) {
+        jitsiApi.executeCommand('hangup');
+        jitsiApi.dispose();
+        jitsiApi = null;
+      }
+      resetUI();
+    }
+
+    function resetUI() {
+      document.getElementById('connection-badge').innerText = 'غير متصل';
+      document.getElementById('statusText').innerText = 'تم إنهاء الاتصال الصوتي.';
+      document.getElementById('btnJoin').disabled = false;
+      document.getElementById('btnMute').disabled = true;
+      document.getElementById('btnLeave').disabled = true;
+      document.getElementById('btnMute').innerText = 'كتم / فتح الميكروفون';
+    }
+  </script>
+</body>
+</html>
