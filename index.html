@@ -206,13 +206,11 @@
     let peer = null;
     let isMuted = false;
 
-    // تخزين الاتصالات الصوتية والبيانات لتبادل قائمة المشاركين (Mesh)
     const activeCalls = new Map();
     const dataConnections = new Map();
 
     async function init() {
       try {
-        // 1. طلب الوصول للميكروفون
         localStream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: true,
@@ -225,21 +223,40 @@
         muteBtn.disabled = false;
         statusEl.textContent = "الميكروفون جاهز ✅ جاري إنشاء الكود...";
 
-        // 2. إنشاء اتصال PeerJS
-        peer = new Peer();
+        peer = new Peer({
+          config: {
+            iceServers: [
+              { urls: "stun:stun.l.google.com:19302" },
+              { urls: "stun:stun1.l.google.com:19302" },
+              {
+                urls: "turn:openrelay.metered.ca:80",
+                username: "openrelayproject",
+                password: "openrelayproject"
+              },
+              {
+                urls: "turn:openrelay.metered.ca:443",
+                username: "openrelayproject",
+                password: "openrelayproject"
+              },
+              {
+                urls: "turn:openrelay.metered.ca:443?transport=tcp",
+                username: "openrelayproject",
+                password: "openrelayproject"
+              }
+            ]
+          }
+        });
 
         peer.on("open", (id) => {
           myIdInput.value = id;
           statusEl.textContent = "متصل وجاهز لاستقبال أو إجراء المكالمات 🟢";
         });
 
-        // 3. استقبال مكالمة صوتية واردة
         peer.on("call", (call) => {
           call.answer(localStream);
           handleMediaCall(call);
         });
 
-        // 4. استقبال اتصال بيانات (لمشاركة أكواد باقي أعضاء الغرفة تلقائياً)
         peer.on("connection", (conn) => {
           setupDataConnection(conn);
         });
@@ -255,17 +272,14 @@
       }
     }
 
-    // الاتصال بشخص جديد (صوت + بيانات)
     function connectToPeer(targetId) {
       if (!targetId || targetId === peer.id || activeCalls.has(targetId)) return;
 
       statusEl.textContent = "جاري الاتصال بـ " + targetId + "...";
 
-      // اتصال صوتي
       const call = peer.call(targetId, localStream);
       if (call) handleMediaCall(call);
 
-      // اتصال بيانات لتبادل قائمة الأعضاء في الغرفة الجماعية
       const conn = peer.connect(targetId);
       if (conn) setupDataConnection(conn);
     }
@@ -291,7 +305,6 @@
       dataConnections.set(peerId, conn);
 
       conn.on("open", () => {
-        // إرسال قائمة المتصلين الحاليين للعضو الجديد ليتم ربط الجميع ببعض (Mesh)
         const peersList = Array.from(activeCalls.keys());
         conn.send({ type: "peers-list", peers: peersList });
       });
@@ -346,7 +359,6 @@
       });
     }
 
-    // أزرار التحكم
     copyBtn.addEventListener("click", () => {
       navigator.clipboard.writeText(myIdInput.value);
       copyBtn.textContent = "تم النسخ ✓";
