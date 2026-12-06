@@ -3,258 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>غرفة الصوت المباشر — منصة نور التعليمية</title>
-  <script src="https://meet.jit.si/external_api.js"></script>
+  <title>غرفة محادثة صوتية</title>
+  <!-- مكتبة PeerJS لتسهيل WebRTC -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body {
       margin: 0;
-      background: #0f172a;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       color: #f8fafc;
       display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    header {
+    .card {
+      width: 100%;
+      max-width: 480px;
       background: #1e293b;
-      color: #ffffff;
-      padding: 10px 14px;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus {
+      border-color: #38bdf8;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #0284c7;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: #fff;
+    }
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+    .btn-muted {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .controls button {
+      flex: 1;
+    }
+    .status {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #38bdf8;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .participants {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .participants li {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem;
     }
-    header h1 { margin: 0; font-size: 14px; font-weight: 700; }
     .badge {
-      font-size: 12px;
-      padding: 3px 10px;
+      font-size: 0.75rem;
+      background: #10b98133;
+      color: #34d399;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: #334155;
-      color: #e2e8f0;
-      font-weight: 700;
-    }
-    .badge.connected {
-      background: #16a34a;
-      color: #ffffff;
-    }
-    .controls {
-      background: #1e293b;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .controls input, .controls select {
-      padding: 7px 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #ffffff;
-      border-radius: 7px;
-      font-size: 13px;
-      flex: 1;
-      min-width: 130px;
-    }
-    .btn {
-      padding: 7px 14px;
-      border: none;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-start { background: #16a34a; color: #fff; }
-    .btn-start:hover:not(:disabled) { background: #15803d; }
-    .btn-mute { background: #ea580c; color: #fff; }
-    .btn-mute:hover:not(:disabled) { background: #c2410c; }
-    .btn-leave { background: #dc2626; color: #fff; }
-    .btn-leave:hover:not(:disabled) { background: #b91c1c; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .status-bar {
-      padding: 6px 14px;
-      background: #0c4a6e;
-      color: #e0f2fe;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    #audio-room-container {
-      flex: 1;
-      width: 100%;
-      min-height: 220px;
-      background: #020617;
-    }
-    body.embedded-mode .controls {
-      display: none;
-    }
-    body.embedded-mode header {
-      padding: 6px 12px;
-    }
-    body.embedded-mode header h1 {
-      font-size: 13px;
     }
   </style>
 </head>
 <body>
+  <div class="card">
+    <h1>🎙️ غرفة المحادثة الصوتية</h1>
+    <p class="subtitle">تواصل صوتي مباشر بين شخصين أو أكثر</p>
 
-  <header>
-    <h1>غرفة الصوت المتبادل — منصة نور التعليمية</h1>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-mute" id="btnMute" onclick="toggleMic()" disabled>كتم / فتح الميكروفون</button>
-      <button class="btn btn-start" id="btnRejoin" onclick="joinAudioRoom()" style="display:none;">إعادة الاتصال بالصوت</button>
-      <span class="badge" id="connection-badge">غير متصل</span>
+    <div class="status" id="status">جاري تجهيز الميكروفون والاتصال...</div>
+
+    <!-- كود المستخدم الحالي -->
+    <div class="box">
+      <label>كودك الخاص (شاركه مع أصدقائك لينضموا إليك):</label>
+      <div class="row">
+        <input type="text" id="myId" readonly value="جاري التوليد..." />
+        <button class="btn-secondary" id="copyBtn">نسخ</button>
+      </div>
     </div>
-  </header>
 
-  <div class="controls">
-    <input type="text" id="roomName" value="NoorPlat_Class_1" placeholder="اسم الغرفة" />
-    <input type="text" id="userName" value="المعلم" placeholder="الاسم" />
-    <select id="userRole">
-      <option value="teacher">معلم</option>
-      <option value="student">طالب</option>
-    </select>
-    <button class="btn btn-start" id="btnJoin" onclick="joinAudioRoom()">دخول الغرفة الصوتية</button>
-    <button class="btn btn-leave" id="btnLeave" onclick="leaveAudioRoom()" disabled>إنهاء الاتصال</button>
+    <!-- الانضمام لشخص آخر -->
+    <div class="box">
+      <label>أدخل كود شخص موجود في الغرفة للانضمام:</label>
+      <div class="row">
+        <input type="text" id="remoteIdInput" placeholder="اكتب الكود هنا..." />
+        <button class="btn-primary" id="callBtn">انضمام</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn-secondary" id="muteBtn" disabled>كتم الصوت 🎤</button>
+        <button class="btn-danger" id="leaveBtn" disabled>مغادرة الكل 📴</button>
+      </div>
+    </div>
+
+    <!-- قائمة المتصلين -->
+    <div class="box">
+      <label>المتصلون في الجلسة (<span id="count">0</span>):</label>
+      <ul class="participants" id="participantsList"></ul>
+    </div>
+
+    <!-- حاوية عناصر الصوت المخفية -->
+    <div id="audioContainer"></div>
   </div>
-
-  <div class="status-bar" id="statusText">
-    جاري تجهيز الاتصال الصوتي المتبادل... اسمح للمتصفح باستخدام الميكروفون.
-  </div>
-
-  <div id="audio-room-container"></div>
 
   <script>
-    let jitsiApi = null;
+    const statusEl = document.getElementById("status");
+    const myIdInput = document.getElementById("myId");
+    const copyBtn = document.getElementById("copyBtn");
+    const remoteIdInput = document.getElementById("remoteIdInput");
+    const callBtn = document.getElementById("callBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const leaveBtn = document.getElementById("leaveBtn");
+    const participantsList = document.getElementById("participantsList");
+    const countEl = document.getElementById("count");
+    const audioContainer = document.getElementById("audioContainer");
+
+    let localStream = null;
+    let peer = null;
     let isMuted = false;
 
-    function getQueryParams() {
-      const params = new URLSearchParams(window.location.search);
-      return {
-        room: (params.get('room') || '').trim(),
-        name: (params.get('name') || '').trim(),
-        role: (params.get('role') || '').trim(),
-        embed: params.get('embed') === '1'
-      };
+    // تخزين الاتصالات الصوتية والبيانات لتبادل قائمة المشاركين (Mesh)
+    const activeCalls = new Map();
+    const dataConnections = new Map();
+
+    async function init() {
+      try {
+        // 1. طلب الوصول للميكروفون
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          },
+          video: false
+        });
+
+        muteBtn.disabled = false;
+        statusEl.textContent = "الميكروفون جاهز ✅ جاري إنشاء الكود...";
+
+        // 2. إنشاء اتصال PeerJS
+        peer = new Peer();
+
+        peer.on("open", (id) => {
+          myIdInput.value = id;
+          statusEl.textContent = "متصل وجاهز لاستقبال أو إجراء المكالمات 🟢";
+        });
+
+        // 3. استقبال مكالمة صوتية واردة
+        peer.on("call", (call) => {
+          call.answer(localStream);
+          handleMediaCall(call);
+        });
+
+        // 4. استقبال اتصال بيانات (لمشاركة أكواد باقي أعضاء الغرفة تلقائياً)
+        peer.on("connection", (conn) => {
+          setupDataConnection(conn);
+        });
+
+        peer.on("error", (err) => {
+          console.error(err);
+          statusEl.textContent = "حدث خطأ: " + err.type;
+        });
+
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "❌ تعذر الوصول للميكروفون. تأكد من منح الإذن وتشغيل الصفحة عبر HTTPS أو localhost.";
+      }
     }
 
-    function joinAudioRoom() {
-      const rawRoom = document.getElementById('roomName').value.trim();
-      const userName = document.getElementById('userName').value.trim() || 'مستخدم';
-      const role = document.getElementById('userRole').value;
+    // الاتصال بشخص جديد (صوت + بيانات)
+    function connectToPeer(targetId) {
+      if (!targetId || targetId === peer.id || activeCalls.has(targetId)) return;
 
-      if (!rawRoom) {
-        document.getElementById('statusText').innerText = 'يرجى كتابة اسم الغرفة أولاً.';
-        return;
-      }
+      statusEl.textContent = "جاري الاتصال بـ " + targetId + "...";
 
-      const cleanRoom = rawRoom.replace(/[^a-zA-Z0-9_-]/g, '_');
+      // اتصال صوتي
+      const call = peer.call(targetId, localStream);
+      if (call) handleMediaCall(call);
 
-      if (jitsiApi) {
-        jitsiApi.dispose();
-        jitsiApi = null;
-      }
+      // اتصال بيانات لتبادل قائمة الأعضاء في الغرفة الجماعية
+      const conn = peer.connect(targetId);
+      if (conn) setupDataConnection(conn);
+    }
 
-      const badge = document.getElementById('connection-badge');
-      badge.classList.remove('connected');
-      badge.innerText = 'جاري الاتصال...';
-      document.getElementById('statusText').innerText = 'جاري الاتصال بالغرفة الصوتية... اضغط "سماح" للميكروفون ليتمكن المعلم والطالب من التحدث.';
+    function handleMediaCall(call) {
+      const peerId = call.peer;
 
-      const domain = 'meet.jit.si';
-      const options = {
-        roomName: cleanRoom,
-        width: '100%',
-        height: '100%',
-        parentNode: document.querySelector('#audio-room-container'),
-        lang: 'ar',
-        userInfo: {
-          displayName: (role === 'teacher' ? 'أ/ ' : 'الطالب: ') + userName
-        },
-        configOverwrite: {
-          startWithAudioMuted: false,
-          startWithVideoMuted: true,
-          prejoinPageEnabled: false,
-          disableDeepLinking: true,
-          enableWelcomePage: false
-        },
-        interfaceConfigOverwrite: {
-          TOOLBAR_BUTTONS: ['microphone', 'hangup', 'settings', 'raisehand'],
-          SHOW_JITSI_WATERMARK: false,
-          SHOW_WATERMARK_FOR_GUESTS: false
+      call.on("stream", (remoteStream) => {
+        if (!activeCalls.has(peerId)) {
+          activeCalls.set(peerId, call);
+          addAudioElement(peerId, remoteStream);
+          updateUI();
+          statusEl.textContent = "متصل في الغرفة الصوتية 🎧";
         }
-      };
+      });
 
-      jitsiApi = new JitsiMeetExternalAPI(domain, options);
+      call.on("close", () => removePeer(peerId));
+      call.on("error", () => removePeer(peerId));
+    }
 
-      jitsiApi.addEventListeners({
-        videoConferenceJoined: () => {
-          badge.classList.add('connected');
-          badge.innerText = 'متصل بالصوت';
-          document.getElementById('statusText').innerText = 'تم الاتصال بنجاح! الصوت مفتوح في الاتجاهين بين المعلم والطالب.';
-          document.getElementById('btnJoin').disabled = true;
-          document.getElementById('btnMute').disabled = false;
-          document.getElementById('btnLeave').disabled = false;
-          document.getElementById('btnRejoin').style.display = 'none';
-        },
-        audioMuteStatusChanged: (data) => {
-          isMuted = Boolean(data.muted);
-          document.getElementById('btnMute').innerText = isMuted
-            ? 'فتح الميكروفون (مكتوم حالياً)'
-            : 'كتم الميكروفون (ميكروفونك مفتوح)';
-        },
-        videoConferenceLeft: () => {
-          resetUI();
+    function setupDataConnection(conn) {
+      const peerId = conn.peer;
+      dataConnections.set(peerId, conn);
+
+      conn.on("open", () => {
+        // إرسال قائمة المتصلين الحاليين للعضو الجديد ليتم ربط الجميع ببعض (Mesh)
+        const peersList = Array.from(activeCalls.keys());
+        conn.send({ type: "peers-list", peers: peersList });
+      });
+
+      conn.on("data", (data) => {
+        if (data && data.type === "peers-list" && Array.isArray(data.peers)) {
+          data.peers.forEach((otherPeerId) => {
+            if (otherPeerId !== peer.id && !activeCalls.has(otherPeerId)) {
+              connectToPeer(otherPeerId);
+            }
+          });
         }
+      });
+
+      conn.on("close", () => {
+        dataConnections.delete(peerId);
       });
     }
 
-    function toggleMic() {
-      if (jitsiApi) {
-        jitsiApi.executeCommand('toggleAudio');
+    function addAudioElement(peerId, stream) {
+      if (document.getElementById("audio-" + peerId)) return;
+      const audio = document.createElement("audio");
+      audio.id = "audio-" + peerId;
+      audio.srcObject = stream;
+      audio.autoplay = true;
+      audioContainer.appendChild(audio);
+    }
+
+    function removePeer(peerId) {
+      activeCalls.delete(peerId);
+      dataConnections.delete(peerId);
+      const audio = document.getElementById("audio-" + peerId);
+      if (audio) audio.remove();
+      updateUI();
+      if (activeCalls.size === 0) {
+        statusEl.textContent = "تم إنهاء الاتصال. جاهز لمكالمة جديدة 🟢";
       }
     }
 
-    function leaveAudioRoom() {
-      if (jitsiApi) {
-        jitsiApi.executeCommand('hangup');
-        jitsiApi.dispose();
-        jitsiApi = null;
-      }
-      resetUI();
+    function updateUI() {
+      participantsList.innerHTML = "";
+      countEl.textContent = activeCalls.size;
+      leaveBtn.disabled = activeCalls.size === 0;
+
+      activeCalls.forEach((_, peerId) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>👤 ${peerId}</span>
+          <span class="badge">متصل بالصوت</span>
+        `;
+        participantsList.appendChild(li);
+      });
     }
 
-    function resetUI() {
-      const badge = document.getElementById('connection-badge');
-      badge.classList.remove('connected');
-      badge.innerText = 'غير متصل';
-      document.getElementById('statusText').innerText = 'تم إنهاء الاتصال الصوتي.';
-      document.getElementById('btnJoin').disabled = false;
-      document.getElementById('btnMute').disabled = true;
-      document.getElementById('btnLeave').disabled = true;
-      document.getElementById('btnRejoin').style.display = 'inline-block';
-      document.getElementById('btnMute').innerText = 'كتم / فتح الميكروفون';
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const q = getQueryParams();
-      if (q.embed) {
-        document.body.classList.add('embedded-mode');
-      }
-      if (q.room) {
-        document.getElementById('roomName').value = q.room;
-      }
-      if (q.name) {
-        document.getElementById('userName').value = q.name;
-      }
-      if (q.role === 'teacher' || q.role === 'student') {
-        document.getElementById('userRole').value = q.role;
-      }
-      if (q.room || q.embed) {
-        setTimeout(() => joinAudioRoom(), 250);
-      }
+    // أزرار التحكم
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(myIdInput.value);
+      copyBtn.textContent = "تم النسخ ✓";
+      setTimeout(() => (copyBtn.textContent = "نسخ"), 1500);
     });
+
+    callBtn.addEventListener("click", () => {
+      const targetId = remoteIdInput.value.trim();
+      connectToPeer(targetId);
+      remoteIdInput.value = "";
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (!localStream) return;
+      isMuted = !isMuted;
+      localStream.getAudioTracks().forEach((track) => (track.enabled = !isMuted));
+      muteBtn.textContent = isMuted ? "إلغاء الكتم 🔇" : "كتم الصوت 🎤";
+      muteBtn.className = isMuted ? "btn-muted" : "btn-secondary";
+    });
+
+    leaveBtn.addEventListener("click", () => {
+      activeCalls.forEach((call) => call.close());
+      dataConnections.forEach((conn) => conn.close());
+      activeCalls.clear();
+      dataConnections.clear();
+      audioContainer.innerHTML = "";
+      updateUI();
+      statusEl.textContent = "غادرت الغرفة الصوتية 📴";
+    });
+
+    init();
   </script>
 </body>
 </html>
