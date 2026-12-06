@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مركز اونلاين لخدمات الدفع والخدمات التعليمية - نظام أرباح المساهمين</title>
+  <title>مركز اونلاين لخدمات الدفع والخدمات التعليمية - بوابة المساهمين والاستثمار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -14,20 +14,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
           },
           colors: {
-            primary: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-            },
-            emerald: {
-              500: '#10b981',
-              600: '#059669',
+            brand: {
+              deep: '#0f2922',
+              forest: '#14532d',
+              teal: '#0d9488',
+              mint: '#10b981',
+              gold: '#d97706',
+              amber: '#f59e0b',
+              sand: '#f7f5f0',
+              cream: '#fffdf9'
             }
           }
         }
@@ -36,60 +34,62 @@
   </script>
   <style>
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f8fafc;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f7f5f0;
+      background-image: radial-gradient(circle at 10% 10%, rgba(13, 148, 136, 0.06) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 85%, rgba(217, 119, 6, 0.06) 0%, transparent 45%);
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(226, 232, 240, 0.8);
+    .luxury-card {
+      background: #fffdf9;
+      border: 1px solid #e7e2d8;
+      box-shadow: 0 10px 30px -10px rgba(15, 41, 34, 0.08);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
+    .animate-rise {
+      animation: riseIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col">
+<body class="min-h-screen text-stone-800 flex flex-col">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300">
-    <div id="toast-box" class="flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-lg text-white font-semibold text-sm">
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden">
+    <div id="toast-box" class="flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-white font-bold text-sm">
       <span id="toast-icon"></span>
       <span id="toast-msg"></span>
     </div>
   </div>
 
-  <!-- Top Navbar -->
-  <header class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-blue-900 text-white shadow-md">
+  <!-- Top Navigation Header (Warm Emerald & Gold Palette) -->
+  <header class="bg-gradient-to-l from-[#0f2922] via-[#134e4a] to-[#0f766e] text-white shadow-lg border-b-4 border-amber-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center border border-white/20 shadow-inner">
-          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 flex items-center justify-center border border-amber-300/40 shadow-inner">
+          <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">مركز اونلاين لخدمات الدفع والخدمات التعليمية</h1>
-          <p class="text-xs text-indigo-200 flex items-center gap-2">
-            <span>بوابة متابعة أرباح المساهمين</span>
-            <span id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">مركز اونلاين لخدمات الدفع والخدمات التعليمية</h1>
+          <p class="text-xs text-teal-100 flex items-center gap-2 mt-0.5">
+            <span>منظومة الاستثمار والأرباح للمساهمين</span>
+            <span id="sync-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
               متصل بالسحابة
             </span>
           </p>
         </div>
       </div>
 
-      <div id="nav-actions" class="hidden items-center gap-3">
-        <button onclick="syncFromCloud(true)" title="تحديث البيانات الآن" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
+      <div id="nav-actions" class="hidden items-center gap-2.5">
+        <button onclick="syncFromCloud(true)" title="تحديث البيانات من السحابة" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition border border-white/15">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
           تحديث
         </button>
-        <button onclick="logout()" class="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+        <button onclick="logout()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
           تسجيل الخروج
         </button>
@@ -97,35 +97,35 @@
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
     <!-- ==================== 1. LOGIN VIEW ==================== -->
-    <section id="login-view" class="max-w-md mx-auto mt-6 animate-fade-in">
-      <div class="glass-card rounded-2xl shadow-xl p-7 sm:p-8 border-t-4 border-indigo-600">
+    <section id="login-view" class="max-w-md mx-auto mt-6 animate-rise">
+      <div class="luxury-card rounded-3xl p-7 sm:p-8 border-t-4 border-teal-700">
         <div class="text-center mb-6">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 shadow-sm">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-center mb-3 shadow-sm">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
             </svg>
           </div>
-          <h2 class="text-2xl font-extrabold text-slate-800">تسجيل الدخول</h2>
-          <p class="text-sm text-slate-500 mt-1">أدخل اسم المستخدم وكلمة المرور للاطلاع على حسابك</p>
+          <h2 class="text-2xl font-black text-stone-900">تسجيل الدخول</h2>
+          <p class="text-sm text-stone-500 mt-1">أدخل بياناتك للاطلاع على استثمارك وأرباحك الخاصة</p>
         </div>
 
         <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">اسم المستخدم</label>
-            <input type="text" id="login-username" required autocomplete="username" placeholder="اكتب اسم المستخدم الخاص بك"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-slate-800 bg-white" />
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">اسم المستخدم</label>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="اكتب اسم المستخدم"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 outline-none transition text-stone-900 bg-white" />
           </div>
 
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">كلمة المرور</label>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">كلمة المرور</label>
             <div class="relative">
               <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-slate-800 bg-white" />
-              <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-semibold">
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 outline-none transition text-stone-900 bg-white" />
+              <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">
                 إظهار
               </button>
             </div>
@@ -133,101 +133,165 @@
 
           <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold text-center"></div>
 
-          <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-600/25 transition transform active:scale-[0.99]">
+          <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-base shadow-lg shadow-teal-700/20 transition transform active:scale-[0.99]">
             دخول إلى الحساب
           </button>
         </form>
 
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-400">نظام محمي — كل مساهم يطّلع على أرباحه الشخصية فقط</p>
+        <div class="mt-6 pt-5 border-t border-stone-200/80 text-center">
+          <p class="text-xs text-stone-400">خصوصية كاملة — كل مساهم يرى حسابه واستثماره وأرباحه فقط</p>
         </div>
       </div>
     </section>
 
     <!-- ==================== 2. SHAREHOLDER VIEW ==================== -->
-    <section id="shareholder-view" class="hidden space-y-6 animate-fade-in">
+    <section id="shareholder-view" class="hidden space-y-6 animate-rise">
       <!-- Welcome Banner -->
-      <div class="bg-gradient-to-l from-indigo-600 via-blue-600 to-indigo-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bg-gradient-to-l from-[#0f2922] via-[#115e59] to-[#0d9488] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-amber-400/30">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">حساب مساهم معتمد</span>
-            <h2 id="welcome-headline" class="text-2xl sm:text-3xl font-extrabold leading-snug">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold mb-2.5">
+              بوابة المساهم الخاصة
+            </span>
+            <h2 id="welcome-headline" class="text-2xl sm:text-3xl font-black leading-snug">
               أهلاً يا ... في مركز اونلاين لخدمات الدفع والخدمات التعليمية
             </h2>
-            <p class="text-indigo-100 text-sm mt-2">
-              نسبة مساهمتك المعتمدة: <strong id="sh-share-percent" class="text-amber-300 text-base">0%</strong>
-              <span class="mx-2 opacity-50">|</span>
-              تاريخ اليوم: <span id="sh-today-date"></span>
+            <p class="text-teal-100 text-sm mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>نسبة مساهمتك: <strong id="sh-share-percent" class="text-amber-300 text-base">0%</strong></span>
+              <span class="opacity-40">|</span>
+              <span>تاريخ اليوم: <strong id="sh-today-date"></strong></span>
             </p>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center min-w-[170px]">
-            <p class="text-xs text-indigo-100 mb-1">حالة الحساب</p>
-            <p class="text-lg font-extrabold text-emerald-300">نشط ومحدّث ✓</p>
+
+          <!-- Investment Request Trigger Card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:min-w-[260px]">
+            <p class="text-xs text-amber-200 font-bold mb-2">إدارة رأس المال المستثمر</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openInvestmentModal('increase')" class="px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-stone-950 font-extrabold text-xs shadow transition flex items-center justify-center gap-1">
+                <span>+</span>
+                <span>زيادة استثمار</span>
+              </button>
+              <button onclick="openInvestmentModal('decrease')" class="px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-stone-950 font-extrabold text-xs shadow transition flex items-center justify-center gap-1">
+                <span>−</span>
+                <span>خفض استثمار</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-emerald-500">
-          <p class="text-xs font-bold text-slate-500 mb-1">أرباح اليوم</p>
-          <p id="sh-today-profit" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0.00 ج.م</p>
-          <p class="text-[11px] text-slate-400 mt-1">المسجلة بتاريخ اليوم</p>
+      <!-- KPI Cards (Including Shareholder Investment Amount) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-amber-500">
+          <p class="text-xs font-bold text-stone-500 mb-1">مبلغ الاستثمار الحالي</p>
+          <p id="sh-investment-amount" class="text-2xl font-black text-amber-700">0.00 ج.م</p>
+          <p class="text-[11px] text-stone-400 mt-1">رأس المال المسجل باسمك</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-indigo-600">
-          <p class="text-xs font-bold text-slate-500 mb-1">إجمالي الأرباح الكلية</p>
-          <p id="sh-total-profit" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">0.00 ج.م</p>
-          <p class="text-[11px] text-slate-400 mt-1">مجموع كافة الأرباح المنزلة لك</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-emerald-600">
+          <p class="text-xs font-bold text-stone-500 mb-1">أرباح اليوم</p>
+          <p id="sh-today-profit" class="text-2xl font-black text-emerald-700">0.00 ج.م</p>
+          <p class="text-[11px] text-stone-400 mt-1">أرباح تاريخ اليوم</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-amber-500">
-          <p class="text-xs font-bold text-slate-500 mb-1">أرباح الشهر الحالي</p>
-          <p id="sh-month-profit" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0.00 ج.م</p>
-          <p class="text-[11px] text-slate-400 mt-1">إجمالي أرباح هذا الشهر</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-teal-700">
+          <p class="text-xs font-bold text-stone-500 mb-1">إجمالي الأرباح الكلية</p>
+          <p id="sh-total-profit" class="text-2xl font-black text-teal-800">0.00 ج.م</p>
+          <p class="text-[11px] text-stone-400 mt-1">مجموع كافة الأرباح المنزلة لك</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-sky-500">
-          <p class="text-xs font-bold text-slate-500 mb-1">عدد أيام / دفعات الربح</p>
-          <p id="sh-records-count" class="text-2xl sm:text-3xl font-extrabold text-sky-600">0</p>
-          <p class="text-[11px] text-slate-400 mt-1">إجمالي الحركات المسجلة</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-cyan-600">
+          <p class="text-xs font-bold text-stone-500 mb-1">أرباح الشهر الحالي</p>
+          <p id="sh-month-profit" class="text-2xl font-black text-cyan-800">0.00 ج.م</p>
+          <p class="text-[11px] text-stone-400 mt-1">إجمالي أرباح هذا الشهر</p>
         </div>
+
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-stone-600">
+          <p class="text-xs font-bold text-stone-500 mb-1">عدد دفعات الربح</p>
+          <p id="sh-records-count" class="text-2xl font-black text-stone-800">0</p>
+          <p class="text-[11px] text-stone-400 mt-1">إجمالي الحركات المسجلة</p>
+        </div>
+      </div>
+
+      <!-- Investment Change Request Box (Quick Direct Action + WhatsApp Sender) -->
+      <div id="investment-request-panel" class="luxury-card rounded-2xl p-6 border-t-4 border-amber-500">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-black text-stone-900">طلب زيادة أو خفض مبلغ الاستثمار عبر واتساب</h3>
+            <p class="text-xs text-stone-500 mt-0.5">
+              اختر نوع الطلب وحدد المبلغ المطلوب وسيتم توجيهك لإرسال رسالة جاهزة مباشرة إلى رقم الإدارة <strong dir="ltr" class="text-teal-800 font-mono">01003076076</strong>
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold self-start md:self-auto">
+            استثمارك الحالي: <strong id="sh-inv-inline">0.00 ج.م</strong>
+          </span>
+        </div>
+
+        <form id="inv-request-form" onsubmit="handleSendWhatsAppRequest(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 items-end">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">نوع الطلب</label>
+            <select id="inv-req-type" onchange="updateInvActionButtonLabel()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white font-bold text-sm">
+              <option value="increase">طلب زيادة مبلغ الاستثمار (+)</option>
+              <option value="decrease">طلب خفض مبلغ الاستثمار (−)</option>
+            </select>
+          </div>
+
+          <div>
+            <label id="inv-amount-label" class="block text-xs font-bold text-stone-700 mb-1.5">مبلغ الزيادة المطلوب (ج.م)</label>
+            <input type="number" step="0.01" min="1" id="inv-req-amount" required placeholder="مثال: 5000"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white text-sm font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="inv-req-note" placeholder="مثال: تحويل نقدي أو عبر فودافون كاش"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white text-sm" />
+          </div>
+
+          <div>
+            <button type="submit" id="inv-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 5.008L2 22l5.164-1.352a9.927 9.927 0 004.867 1.258h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.913 9.913 0 0012.031 2zm5.816 14.141c-.242.68-1.402 1.297-1.93 1.379-.492.078-1.133.113-1.832-.113-.422-.137-.969-.316-1.668-.617-2.934-1.266-4.852-4.219-4.996-4.414-.145-.195-1.188-1.582-1.188-3.016 0-1.434.75-2.141 1.016-2.434.266-.293.578-.367.77-.367.191 0 .383.004.551.012.176.008.414-.066.648.496.242.578.828 2.02.902 2.168.074.148.121.32.023.516-.098.195-.148.32-.293.492-.145.172-.305.387-.438.516-.145.145-.297.301-.129.59.168.289.75 1.238 1.609 2.004 1.105.984 2.039 1.289 2.328 1.434.289.145.457.121.625-.074.168-.195.723-.844.918-1.133.195-.289.387-.242.652-.145.266.098 1.688.797 1.977.941.289.145.48.219.551.34.074.121.074.699-.168 1.379z"/></svg>
+              <span>إرسال طلب زيادة الاستثمار واتساب</span>
+            </button>
+          </div>
+        </form>
       </div>
 
       <!-- Chart + Profit History Table -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Chart -->
-        <div class="glass-card rounded-2xl p-6 shadow-sm lg:col-span-1 flex flex-col justify-between">
+        <div class="luxury-card rounded-2xl p-6 lg:col-span-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-base font-extrabold text-slate-800 mb-1">مؤشر الأرباح اليومية</h3>
-            <p class="text-xs text-slate-500 mb-4">آخر 10 أيام مسجلة في حسابك</p>
+            <h3 class="text-base font-black text-stone-900 mb-1">مؤشر الأرباح اليومية</h3>
+            <p class="text-xs text-stone-500 mb-4">آخر 10 أيام مسجلة في حسابك</p>
           </div>
           <div class="relative h-64 w-full">
             <canvas id="shareholderChart"></canvas>
           </div>
         </div>
 
-        <!-- Table -->
-        <div class="glass-card rounded-2xl p-6 shadow-sm lg:col-span-2">
+        <!-- Profit History Table -->
+        <div class="luxury-card rounded-2xl p-6 lg:col-span-2">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-800">سجل أرباحك اليومية التفصيلي</h3>
-              <p class="text-xs text-slate-500">تظهر هنا أرباحك الخاصة فقط مرتبة من الأحدث للأقدم</p>
+              <h3 class="text-base font-black text-stone-900">سجل أرباحك اليومية التفصيلي</h3>
+              <p class="text-xs text-stone-500">يحتوي هذا الجدول على أرباحك أنت فقط</p>
             </div>
             <input type="month" id="sh-filter-month" onchange="renderShareholderDashboard()"
-              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 bg-white" />
+              class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 bg-white" />
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
             <table class="w-full text-right text-sm">
-              <thead class="bg-slate-100 text-slate-700 font-bold text-xs">
+              <thead class="bg-stone-100 text-stone-700 font-bold text-xs">
                 <tr>
                   <th class="py-3 px-4">التاريخ</th>
                   <th class="py-3 px-4">قيمة الربح</th>
                   <th class="py-3 px-4">البيان / الملاحظات</th>
                 </tr>
               </thead>
-              <tbody id="sh-profits-tbody" class="divide-y divide-slate-100 bg-white">
+              <tbody id="sh-profits-tbody" class="divide-y divide-stone-100 bg-white">
               </tbody>
             </table>
           </div>
@@ -236,127 +300,131 @@
     </section>
 
     <!-- ==================== 3. ADMIN DASHBOARD VIEW ==================== -->
-    <section id="admin-view" class="hidden space-y-6 animate-fade-in">
-      <!-- Admin Header Banner -->
-      <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+    <section id="admin-view" class="hidden space-y-6 animate-rise">
+      <!-- Admin Header -->
+      <div class="bg-gradient-to-l from-stone-900 via-[#0f2922] to-[#115e59] text-white rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl border border-amber-400/30">
         <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-2">لوحة تحكم الإدارة العليا</span>
-          <h2 class="text-2xl font-extrabold">إدارة المساهمين والأرباح اليومية</h2>
-          <p class="text-slate-300 text-sm mt-1">أضف المساهمين، وزّع الأرباح اليومية بضغطة زر، وتابع الإجماليات عن بُعد</p>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-2">لوحة تحكم الإدارة</span>
+          <h2 class="text-2xl font-black">إدارة المساهمين والاستثمار والأرباح اليومية</h2>
+          <p class="text-teal-100 text-sm mt-1">تحكم في رؤوس الأموال المستثمرة، النسب، والأرباح اليومية عن بُعد</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="switchAdminTab('profits')" id="tab-btn-profits" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition">
+          <button onclick="switchAdminTab('profits')" id="tab-btn-profits" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-stone-950 shadow transition">
             إضافة وتوزيع الأرباح
           </button>
-          <button onclick="switchAdminTab('shareholders')" id="tab-btn-shareholders" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
-            المساهمون وكلمات المرور
+          <button onclick="switchAdminTab('shareholders')" id="tab-btn-shareholders" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+            المساهمون والاستثمارات
           </button>
-          <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
+          <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
             إعدادات الإدارة والسحابة
           </button>
         </div>
       </div>
 
       <!-- Admin Overview Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-indigo-600">
-          <p class="text-xs font-bold text-slate-500 mb-1">عدد المساهمين</p>
-          <p id="adm-total-sh" class="text-2xl font-extrabold text-slate-800">0</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-teal-700">
+          <p class="text-xs font-bold text-stone-500 mb-1">عدد المساهمين</p>
+          <p id="adm-total-sh" class="text-2xl font-black text-stone-900">0</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-emerald-500">
-          <p class="text-xs font-bold text-slate-500 mb-1">إجمالي أرباح اليوم (لكل المساهمين)</p>
-          <p id="adm-today-total" class="text-2xl font-extrabold text-emerald-600">0.00 ج.م</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-amber-500">
+          <p class="text-xs font-bold text-stone-500 mb-1">إجمالي الاستثمارات</p>
+          <p id="adm-total-investment" class="text-2xl font-black text-amber-700">0.00 ج.م</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-blue-600">
-          <p class="text-xs font-bold text-slate-500 mb-1">إجمالي الأرباح التراكمية</p>
-          <p id="adm-all-total" class="text-2xl font-extrabold text-blue-700">0.00 ج.م</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-emerald-600">
+          <p class="text-xs font-bold text-stone-500 mb-1">أرباح اليوم الكلية</p>
+          <p id="adm-today-total" class="text-2xl font-black text-emerald-700">0.00 ج.م</p>
         </div>
-        <div class="glass-card rounded-2xl p-5 shadow-sm border-r-4 border-amber-500">
-          <p class="text-xs font-bold text-slate-500 mb-1">مجموع نسب المساهمة</p>
-          <p id="adm-total-percent" class="text-2xl font-extrabold text-amber-600">0%</p>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-cyan-700">
+          <p class="text-xs font-bold text-stone-500 mb-1">إجمالي الأرباح التراكمية</p>
+          <p id="adm-all-total" class="text-2xl font-black text-cyan-800">0.00 ج.م</p>
+        </div>
+        <div class="luxury-card rounded-2xl p-5 border-r-4 border-stone-700">
+          <p class="text-xs font-bold text-stone-500 mb-1">مجموع نسب المساهمة</p>
+          <p id="adm-total-percent" class="text-2xl font-black text-stone-800">0%</p>
         </div>
       </div>
 
       <!-- TAB 1: PROFITS MANAGEMENT -->
       <div id="admin-tab-profits" class="space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Bulk Distribute Profit by Percentage -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-emerald-500">
-            <h3 class="text-lg font-extrabold text-slate-800 mb-1">1. التوزيع الجماعي التلقائي حسب النسبة</h3>
-            <p class="text-xs text-slate-500 mb-4">أدخل إجمالي ربح المركز لليوم وسيتم تقسيمه تلقائياً على جميع المساهمين حسب نسبة كل واحد</p>
+          <!-- Bulk Distribute Profit -->
+          <div class="luxury-card rounded-2xl p-6 border-t-4 border-emerald-600">
+            <h3 class="text-lg font-black text-stone-900 mb-1">1. التوزيع الجماعي التلقائي حسب النسبة</h3>
+            <p class="text-xs text-stone-500 mb-4">أدخل إجمالي ربح اليوم وسيتم احتساب حصة كل مساهم تلقائياً حسب نسبته</p>
             <form onsubmit="handleBulkDistribute(event)" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">إجمالي ربح اليوم (ج.م)</label>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">إجمالي ربح اليوم (ج.م)</label>
                   <input type="number" step="0.01" min="0.01" id="bulk-amount" required placeholder="مثال: 2000"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-600 outline-none bg-white" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">التاريخ</label>
                   <input type="date" id="bulk-date" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-600 outline-none bg-white" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">البيان / ملاحظة (تظهر للمساهمين)</label>
-                <input type="text" id="bulk-note" placeholder="مثال: أرباح خدمات الدفع والمنصة التعليمية"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+                <label class="block text-xs font-bold text-stone-700 mb-1">البيان / ملاحظة</label>
+                <input type="text" id="bulk-note" placeholder="مثال: أرباح خدمات الدفع والخدمات التعليمية"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-600 outline-none bg-white" />
               </div>
-              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
                 توزيع الأرباح على جميع المساهمين وحفظها
               </button>
             </form>
           </div>
 
           <!-- Individual Profit Entry -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-indigo-600">
-            <h3 class="text-lg font-extrabold text-slate-800 mb-1">2. إضافة ربح لمساهم محدد</h3>
-            <p class="text-xs text-slate-500 mb-4">أضف مبلغاً مخصصاً لمساهم بعينه في أي تاريخ</p>
+          <div class="luxury-card rounded-2xl p-6 border-t-4 border-teal-700">
+            <h3 class="text-lg font-black text-stone-900 mb-1">2. إضافة ربح لمساهم محدد</h3>
+            <p class="text-xs text-stone-500 mb-4">أضف مبلغ ربح مخصص لمساهم معين في أي تاريخ</p>
             <form onsubmit="handleSingleProfit(event)" class="space-y-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">اختر المساهم</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اختر المساهم</label>
                 <select id="single-sh-select" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white">
                 </select>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">مبلغ الربح (ج.م)</label>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">مبلغ الربح (ج.م)</label>
                   <input type="number" step="0.01" min="0.01" id="single-amount" required placeholder="مثال: 500"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">التاريخ</label>
                   <input type="date" id="single-date" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">البيان / ملاحظة</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">البيان / ملاحظة</label>
                 <input type="text" id="single-note" placeholder="مثال: تسوية أرباح اليوم"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
               </div>
-              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+              <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm shadow transition">
                 إضافة الربح للمساهم
               </button>
             </form>
           </div>
         </div>
 
-        <!-- Recent Profits Log (Admin) -->
-        <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <!-- Recent Profits Log -->
+        <div class="luxury-card rounded-2xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-800">سجل جميع الأرباح المنزلة</h3>
-              <p class="text-xs text-slate-500">يمكنك مراجعة أو حذف أي حركة ربح خاطئة</p>
+              <h3 class="text-base font-black text-stone-900">سجل جميع الأرباح المنزلة</h3>
+              <p class="text-xs text-stone-500">مراجعة أو حذف أي حركة ربح</p>
             </div>
-            <select id="adm-filter-sh" onchange="renderAdminProfitsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <select id="adm-filter-sh" onchange="renderAdminProfitsTable()" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white">
               <option value="all">جميع المساهمين</option>
             </select>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
             <table class="w-full text-right text-sm">
-              <thead class="bg-slate-100 text-slate-700 font-bold text-xs">
+              <thead class="bg-stone-100 text-stone-700 font-bold text-xs">
                 <tr>
                   <th class="py-3 px-4">التاريخ</th>
                   <th class="py-3 px-4">اسم المساهم</th>
@@ -365,72 +433,79 @@
                   <th class="py-3 px-4 text-center">إجراء</th>
                 </tr>
               </thead>
-              <tbody id="adm-profits-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+              <tbody id="adm-profits-tbody" class="divide-y divide-stone-100 bg-white"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: SHAREHOLDERS MANAGEMENT -->
+      <!-- TAB 2: SHAREHOLDERS & INVESTMENTS MANAGEMENT -->
       <div id="admin-tab-shareholders" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <!-- Add / Edit Shareholder Form -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-indigo-600 lg:col-span-1">
-            <h3 id="sh-form-title" class="text-lg font-extrabold text-slate-800 mb-1">إضافة مساهم جديد</h3>
-            <p class="text-xs text-slate-500 mb-4">حدد الاسم الذي سيظهر في رسالة الترحيب واسم الدخول وكلمة السر</p>
+          <div class="luxury-card rounded-2xl p-6 border-t-4 border-amber-500 lg:col-span-1">
+            <h3 id="sh-form-title" class="text-lg font-black text-stone-900 mb-1">إضافة مساهم جديد</h3>
+            <p class="text-xs text-stone-500 mb-4">حدد الاسم، بيانات الدخول، مبلغ الاستثمار، ونسبة المساهمة</p>
 
             <form onsubmit="handleSaveShareholder(event)" class="space-y-3.5">
               <input type="hidden" id="edit-sh-id" />
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل (يظهر في الترحيب)</label>
-                <input type="text" id="sh-name" required placeholder="مثال: أحمد محمد"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <label class="block text-xs font-bold text-stone-700 mb-1">الاسم الكامل (يظهر في الترحيب)</label>
+                <input type="text" id="sh-name" required placeholder="مثال: أحمد محمود"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم للدخول</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اسم المستخدم للدخول</label>
                 <input type="text" id="sh-username" required placeholder="مثال: ahmed"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">كلمة المرور</label>
                 <input type="text" id="sh-password" required placeholder="مثال: 123456"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">نسبة المساهمة (%)</label>
-                <input type="number" step="0.01" min="0" max="100" id="sh-percent" required placeholder="مثال: 25"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" />
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">مبلغ الاستثمار (ج.م)</label>
+                  <input type="number" step="0.01" min="0" id="sh-investment" required placeholder="مثال: 50000"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">نسبة المساهمة (%)</label>
+                  <input type="number" step="0.01" min="0" max="100" id="sh-percent" required placeholder="مثال: 25"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none bg-white" />
+                </div>
               </div>
 
               <div class="flex gap-2 pt-2">
-                <button type="submit" id="sh-save-btn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+                <button type="submit" id="sh-save-btn" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm shadow transition">
                   حفظ المساهم
                 </button>
-                <button type="button" id="sh-cancel-edit" onclick="resetShareholderForm()" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+                <button type="button" id="sh-cancel-edit" onclick="resetShareholderForm()" class="hidden px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-sm transition">
                   إلغاء
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Shareholders List -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm lg:col-span-2">
-            <h3 class="text-base font-extrabold text-slate-800 mb-1">قائمة المساهمين المسجلين</h3>
-            <p class="text-xs text-slate-500 mb-4">بيانات الدخول ونسب وأرباح كل مساهم</p>
+          <!-- Shareholders Table -->
+          <div class="luxury-card rounded-2xl p-6 lg:col-span-2">
+            <h3 class="text-base font-black text-stone-900 mb-1">قائمة المساهمين واستثماراتهم</h3>
+            <p class="text-xs text-stone-500 mb-4">مبالغ الاستثمار، النسب، بيانات الدخول، وإجمالي الأرباح</p>
 
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <div class="overflow-x-auto rounded-xl border border-stone-200">
               <table class="w-full text-right text-sm">
-                <thead class="bg-slate-100 text-slate-700 font-bold text-xs">
+                <thead class="bg-stone-100 text-stone-700 font-bold text-xs">
                   <tr>
-                    <th class="py-3 px-4">الاسم</th>
-                    <th class="py-3 px-4">اسم المستخدم</th>
-                    <th class="py-3 px-4">كلمة المرور</th>
-                    <th class="py-3 px-4">النسبة</th>
-                    <th class="py-3 px-4">إجمالي أرباحه</th>
-                    <th class="py-3 px-4 text-center">التحكم</th>
+                    <th class="py-3 px-3">الاسم</th>
+                    <th class="py-3 px-3">الدخول</th>
+                    <th class="py-3 px-3">مبلغ الاستثمار</th>
+                    <th class="py-3 px-3">النسبة</th>
+                    <th class="py-3 px-3">إجمالي الأرباح</th>
+                    <th class="py-3 px-3 text-center">التحكم</th>
                   </tr>
                 </thead>
-                <tbody id="adm-sh-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                <tbody id="adm-sh-tbody" class="divide-y divide-stone-100 bg-white"></tbody>
               </table>
             </div>
           </div>
@@ -440,43 +515,41 @@
       <!-- TAB 3: SETTINGS & FIREBASE -->
       <div id="admin-tab-settings" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Cloud Database Settings -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-sky-500">
-            <h3 class="text-lg font-extrabold text-slate-800 mb-1">ربط قاعدة البيانات السحابية (Firebase)</h3>
-            <p class="text-xs text-slate-500 mb-4">مربوط حالياً بقاعدة البيانات الخاصة بك ليعمل الموقع عن بُعد لجميع المساهمين</p>
+          <div class="luxury-card rounded-2xl p-6 border-t-4 border-teal-700">
+            <h3 class="text-lg font-black text-stone-900 mb-1">ربط قاعدة البيانات السحابية (Firebase)</h3>
+            <p class="text-xs text-stone-500 mb-4">الرابط الحالي مفعل ليعمل عن بُعد على جميع الأجهزة</p>
             <div class="space-y-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">رابط قاعدة البيانات (Realtime Database URL)</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">رابط قاعدة البيانات (Realtime Database URL)</label>
                 <input type="url" id="firebase-url-input" dir="ltr"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-left text-xs font-mono bg-slate-50" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-left text-xs font-mono bg-stone-50" />
               </div>
               <div class="flex flex-wrap gap-2">
-                <button onclick="saveFirebaseUrl()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
-                  حفظ وتحديث الاتصال السحابي
+                <button onclick="saveFirebaseUrl()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
+                  حفظ وتحديث الاتصال
                 </button>
                 <button onclick="pushAllToCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                  رفع البيانات الحالية للسحابة الآن
+                  رفع البيانات للسحابة الآن
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Admin Credentials -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-amber-500">
-            <h3 class="text-lg font-extrabold text-slate-800 mb-1">تغيير بيانات دخول الإدارة</h3>
-            <p class="text-xs text-slate-500 mb-4">قم بتغيير اسم المستخدم وكلمة المرور الافتراضية للوحة التحكم لحماية حسابك</p>
+          <div class="luxury-card rounded-2xl p-6 border-t-4 border-amber-500">
+            <h3 class="text-lg font-black text-stone-900 mb-1">تغيير بيانات دخول الإدارة</h3>
+            <p class="text-xs text-stone-500 mb-4">حدّث اسم المستخدم وكلمة المرور للوحة التحكم</p>
             <form onsubmit="handleUpdateAdminCreds(event)" class="space-y-3.5">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">اسم مستخدم الإدارة الجديد</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اسم مستخدم الإدارة</label>
                 <input type="text" id="new-admin-user" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">كلمة مرور الإدارة الجديدة</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">كلمة مرور الإدارة</label>
                 <input type="text" id="new-admin-pass" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white" />
               </div>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow transition">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow transition">
                 حفظ بيانات الإدارة الجديدة
               </button>
             </form>
@@ -488,25 +561,25 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+  <footer class="bg-[#0f2922] text-teal-100 py-4 text-center text-xs border-t-2 border-amber-500/60">
     مركز اونلاين لخدمات الدفع والخدمات التعليمية &copy; <span id="year-span"></span> — جميع الحقوق محفوظة
   </footer>
 
   <script>
     // =========================================================================
-    // 1. CLOUD CONFIGURATION (PRE-CONFIGURED WITH YOUR FIREBASE DATABASE URL)
+    // 1. CONFIGURATION & WHATSAPP NUMBER
     // =========================================================================
     const DEFAULT_FIREBASE_URL = "https://shareholder-48f1e-default-rtdb.europe-west1.firebasedatabase.app/";
-    const STORAGE_KEY = "online_center_data_v1";
+    const WHATSAPP_ADMIN_PHONE = "201003076076"; // Egypt country code + 01003076076
+    const STORAGE_KEY = "online_center_data_v2";
     const URL_STORAGE_KEY = "online_center_firebase_url";
-    const SESSION_KEY = "online_center_session";
+    const SESSION_KEY = "online_center_session_v2";
 
-    // Application State
     let appData = {
       admin: { username: "admin", password: "1234" },
       shareholders: [
-        { id: "sh_1", name: "أحمد محمود", username: "ahmed", password: "123", percent: 50 },
-        { id: "sh_2", name: "محمد علي", username: "mohamed", password: "123", percent: 50 }
+        { id: "sh_1", name: "أحمد محمود", username: "ahmed", password: "123", investment: 50000, percent: 50 },
+        { id: "sh_2", name: "محمد علي", username: "mohamed", password: "123", investment: 50000, percent: 50 }
       ],
       profits: []
     };
@@ -523,19 +596,16 @@
       document.getElementById("bulk-date").value = todayStr;
       document.getElementById("single-date").value = todayStr;
       document.getElementById("sh-today-date").textContent = formatArabicDate(todayStr);
+      updateInvActionButtonLabel();
 
-      // Load local cache first for instant render
       const savedLocal = localStorage.getItem(STORAGE_KEY);
       if (savedLocal) {
         try { appData = JSON.parse(savedLocal); } catch (e) {}
       }
 
       document.getElementById("firebase-url-input").value = getFirebaseUrl();
-
-      // Sync from Firebase cloud automatically
       await syncFromCloud(false);
 
-      // Restore session if already logged in
       const savedSession = sessionStorage.getItem(SESSION_KEY);
       if (savedSession) {
         try {
@@ -560,16 +630,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const cloudData = await res.json();
         if (cloudData && typeof cloudData === "object") {
+          const rawSh = Array.isArray(cloudData.shareholders) ? cloudData.shareholders : Object.values(cloudData.shareholders || {});
           appData = {
             admin: cloudData.admin || appData.admin,
-            shareholders: Array.isArray(cloudData.shareholders) ? cloudData.shareholders : Object.values(cloudData.shareholders || {}),
+            shareholders: rawSh.map(s => ({ ...s, investment: Number(s.investment || 0), percent: Number(s.percent || 0) })),
             profits: Array.isArray(cloudData.profits) ? cloudData.profits : Object.values(cloudData.profits || {})
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
           if (currentSession) routeUser();
           if (showNotification) showToast("تم تحديث البيانات من السحابة بنجاح", "success");
         } else {
-          // Initialize cloud with current structure if empty
           await pushAllToCloud(false);
         }
         updateSyncBadge("connected");
@@ -597,20 +667,20 @@
       } catch (err) {
         console.error("Cloud push error:", err);
         updateSyncBadge("offline");
-        if (showNotification) showToast("تم الحفظ محلياً ولكن تعذر الرفع للسحابة — تأكد من إعدادات Rules في Firebase", "error");
+        if (showNotification) showToast("تم الحفظ محلياً؛ راجع قواعد Rules في Firebase", "error");
       }
     }
 
     function updateSyncBadge(status) {
       const badge = document.getElementById("sync-badge");
       if (status === "connected") {
-        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متصل بالسحابة';
+        badge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30";
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل بالسحابة';
       } else if (status === "syncing") {
-        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-amber-500/20 text-amber-200 border border-amber-400/30";
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> جاري المزامنة...';
+        badge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] bg-amber-400/20 text-amber-200 border border-amber-300/30";
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span> جاري المزامنة...';
       } else {
-        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-rose-500/20 text-rose-200 border border-rose-400/30";
+        badge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/20 text-rose-200 border border-rose-400/30";
         badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> وضع محلي';
       }
     }
@@ -628,15 +698,11 @@
       const password = document.getElementById("login-password").value.trim();
 
       btn.disabled = true;
-      btn.textContent = "جاري التحقق من البيانات...";
-
-      // Always fetch latest data from cloud on login
+      btn.textContent = "جاري التحقق...";
       await syncFromCloud(false);
-
       btn.disabled = false;
       btn.textContent = "دخول إلى الحساب";
 
-      // Check Admin
       if (username === appData.admin.username && password === appData.admin.password) {
         currentSession = { role: "admin" };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
@@ -645,7 +711,6 @@
         return;
       }
 
-      // Check Shareholder
       const found = appData.shareholders.find(
         s => s.username.toLowerCase() === username.toLowerCase() && s.password === password
       );
@@ -657,7 +722,7 @@
         return;
       }
 
-      errBox.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.";
+      errBox.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
       errBox.classList.remove("hidden");
     }
 
@@ -685,10 +750,7 @@
         renderAdminDashboard();
       } else {
         const sh = appData.shareholders.find(s => s.id === currentSession.id);
-        if (!sh) {
-          logout();
-          return;
-        }
+        if (!sh) { logout(); return; }
         document.getElementById("admin-view").classList.add("hidden");
         document.getElementById("shareholder-view").classList.remove("hidden");
         renderShareholderDashboard();
@@ -696,18 +758,20 @@
     }
 
     // =========================================================================
-    // 4. SHAREHOLDER DASHBOARD (STRICTLY ISOLATED DATA)
+    // 4. SHAREHOLDER DASHBOARD & WHATSAPP INVESTMENT REQUESTS
     // =========================================================================
     function renderShareholderDashboard() {
       const sh = appData.shareholders.find(s => s.id === currentSession.id);
       if (!sh) return;
 
-      // Exact requested welcome greeting
       document.getElementById("welcome-headline").textContent =
         `أهلاً يا ${sh.name} في مركز اونلاين لخدمات الدفع والخدمات التعليمية`;
       document.getElementById("sh-share-percent").textContent = `${sh.percent}%`;
 
-      // Filter ONLY this shareholder's profits
+      const invFormatted = formatCurrency(sh.investment || 0);
+      document.getElementById("sh-investment-amount").textContent = invFormatted;
+      document.getElementById("sh-inv-inline").textContent = invFormatted;
+
       const myProfits = (appData.profits || [])
         .filter(p => p.shareholderId === sh.id)
         .sort((a, b) => b.date.localeCompare(a.date));
@@ -715,37 +779,27 @@
       const todayStr = getTodayISO();
       const currentMonthPrefix = todayStr.slice(0, 7);
 
-      const todayTotal = myProfits
-        .filter(p => p.date === todayStr)
-        .reduce((sum, p) => sum + Number(p.amount), 0);
-
-      const allTotal = myProfits
-        .reduce((sum, p) => sum + Number(p.amount), 0);
-
-      const monthTotal = myProfits
-        .filter(p => p.date.startsWith(currentMonthPrefix))
-        .reduce((sum, p) => sum + Number(p.amount), 0);
+      const todayTotal = myProfits.filter(p => p.date === todayStr).reduce((s, p) => s + Number(p.amount), 0);
+      const allTotal = myProfits.reduce((s, p) => s + Number(p.amount), 0);
+      const monthTotal = myProfits.filter(p => p.date.startsWith(currentMonthPrefix)).reduce((s, p) => s + Number(p.amount), 0);
 
       document.getElementById("sh-today-profit").textContent = formatCurrency(todayTotal);
       document.getElementById("sh-total-profit").textContent = formatCurrency(allTotal);
       document.getElementById("sh-month-profit").textContent = formatCurrency(monthTotal);
       document.getElementById("sh-records-count").textContent = myProfits.length;
 
-      // Table with optional month filter
       const monthFilter = document.getElementById("sh-filter-month").value;
-      const filteredProfits = monthFilter
-        ? myProfits.filter(p => p.date.startsWith(monthFilter))
-        : myProfits;
+      const filteredProfits = monthFilter ? myProfits.filter(p => p.date.startsWith(monthFilter)) : myProfits;
 
       const tbody = document.getElementById("sh-profits-tbody");
       if (filteredProfits.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400 font-semibold">لا توجد أرباح مسجلة في هذه الفترة حتى الآن</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-stone-400 font-semibold">لا توجد أرباح مسجلة في هذه الفترة حتى الآن</td></tr>`;
       } else {
         tbody.innerHTML = filteredProfits.map(p => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-3.5 px-4 font-bold text-slate-700">${formatArabicDate(p.date)} <span class="text-[11px] text-slate-400 block">${p.date}</span></td>
-            <td class="py-3.5 px-4 font-extrabold text-emerald-600 text-base">+ ${formatCurrency(p.amount)}</td>
-            <td class="py-3.5 px-4 text-slate-600">${escapeHtml(p.note || "أرباح يومية")}</td>
+          <tr class="hover:bg-stone-50 transition">
+            <td class="py-3.5 px-4 font-bold text-stone-700">${formatArabicDate(p.date)} <span class="text-[11px] text-stone-400 block">${p.date}</span></td>
+            <td class="py-3.5 px-4 font-extrabold text-emerald-700 text-base">+ ${formatCurrency(p.amount)}</td>
+            <td class="py-3.5 px-4 text-stone-600">${escapeHtml(p.note || "أرباح يومية")}</td>
           </tr>
         `).join("");
       }
@@ -753,9 +807,63 @@
       renderShareholderChart(myProfits);
     }
 
+    function openInvestmentModal(type) {
+      const select = document.getElementById("inv-req-type");
+      select.value = type;
+      updateInvActionButtonLabel();
+      const panel = document.getElementById("investment-request-panel");
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("inv-req-amount").focus();
+    }
+
+    function updateInvActionButtonLabel() {
+      const type = document.getElementById("inv-req-type").value;
+      const label = document.getElementById("inv-amount-label");
+      const btn = document.getElementById("inv-submit-btn");
+
+      if (type === "increase") {
+        label.textContent = "مبلغ الزيادة المطلوب (ج.م)";
+        btn.className = "w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2";
+        btn.querySelector("span:last-child").textContent = "إرسال طلب زيادة الاستثمار واتساب";
+      } else {
+        label.textContent = "مبلغ الخفض المطلوب (ج.م)";
+        btn.className = "w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2";
+        btn.querySelector("span:last-child").textContent = "إرسال طلب خفض الاستثمار واتساب";
+      }
+    }
+
+    function handleSendWhatsAppRequest(e) {
+      e.preventDefault();
+      const sh = appData.shareholders.find(s => s.id === currentSession.id);
+      if (!sh) return;
+
+      const type = document.getElementById("inv-req-type").value;
+      const amount = parseFloat(document.getElementById("inv-req-amount").value);
+      const note = document.getElementById("inv-req-note").value.trim();
+
+      const actionText = type === "increase" ? "زيادة مبلغ الاستثمار" : "خفض مبلغ الاستثمار";
+      const currentInv = Number(sh.investment || 0);
+      const projectedInv = type === "increase" ? currentInv + amount : Math.max(0, currentInv - amount);
+
+      const message =
+`السلام عليكم ورحمة الله وبركاته
+طلب بخصوص الاستثمار في *مركز اونلاين لخدمات الدفع والخدمات التعليمية*:
+
+• اسم المساهم: *${sh.name}*
+• اسم المستخدم: ${sh.username}
+• نوع الطلب: *${actionText}*
+• المبلغ المطلوب (${type === "increase" ? "زيادة" : "خفض"}): *${formatCurrency(amount)}*
+• مبلغ الاستثمار الحالي: ${formatCurrency(currentInv)}
+• الاستثمار المتوقع بعد التعديل: ${formatCurrency(projectedInv)}
+${note ? `• ملاحظات: ${note}` : ""}`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_ADMIN_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast("تم تجهيز رسالة الطلب وتوجيهك إلى واتساب (01003076076)", "success");
+    }
+
     function renderShareholderChart(myProfits) {
       const ctx = document.getElementById("shareholderChart").getContext("2d");
-      // Group by date ascending (last 10 days)
       const grouped = {};
       myProfits.forEach(p => {
         grouped[p.date] = (grouped[p.date] || 0) + Number(p.amount);
@@ -771,7 +879,7 @@
           datasets: [{
             label: "الربح اليومي (ج.م)",
             data: values,
-            backgroundColor: "#4f46e5",
+            backgroundColor: "#0d9488",
             borderRadius: 8,
             barThickness: 22
           }]
@@ -779,11 +887,9 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
+          plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
+            y: { beginAtZero: true, grid: { color: "#f5f5f4" } },
             x: { grid: { display: false } }
           }
         }
@@ -797,11 +903,11 @@
       ["profits", "shareholders", "settings"].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.add("hidden");
         const btn = document.getElementById(`tab-btn-${t}`);
-        btn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition";
+        btn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition";
       });
       document.getElementById(`admin-tab-${tabName}`).classList.remove("hidden");
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition";
+      activeBtn.className = "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-stone-950 shadow transition";
     }
 
     function renderAdminDashboard() {
@@ -809,19 +915,17 @@
       const shareholders = appData.shareholders || [];
       const profits = appData.profits || [];
 
-      const todayTotal = profits
-        .filter(p => p.date === todayStr)
-        .reduce((s, p) => s + Number(p.amount), 0);
-
+      const totalInvestment = shareholders.reduce((s, sh) => s + Number(sh.investment || 0), 0);
+      const todayTotal = profits.filter(p => p.date === todayStr).reduce((s, p) => s + Number(p.amount), 0);
       const allTotal = profits.reduce((s, p) => s + Number(p.amount), 0);
       const totalPercent = shareholders.reduce((s, sh) => s + Number(sh.percent || 0), 0);
 
       document.getElementById("adm-total-sh").textContent = shareholders.length;
+      document.getElementById("adm-total-investment").textContent = formatCurrency(totalInvestment);
       document.getElementById("adm-today-total").textContent = formatCurrency(todayTotal);
       document.getElementById("adm-all-total").textContent = formatCurrency(allTotal);
       document.getElementById("adm-total-percent").textContent = `${totalPercent}%`;
 
-      // Populate selects
       const singleSelect = document.getElementById("single-sh-select");
       const filterSelect = document.getElementById("adm-filter-sh");
       const currentFilter = filterSelect.value;
@@ -835,7 +939,6 @@
       ).join("");
       filterSelect.value = currentFilter || "all";
 
-      // Admin settings inputs
       document.getElementById("new-admin-user").value = appData.admin.username;
       document.getElementById("new-admin-pass").value = appData.admin.password;
 
@@ -849,24 +952,21 @@
       const profits = appData.profits || [];
 
       if (shareholders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا يوجد مساهمون مضافون بعد</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-stone-400">لا يوجد مساهمون مضافون بعد</td></tr>`;
         return;
       }
 
       tbody.innerHTML = shareholders.map(sh => {
-        const shTotal = profits
-          .filter(p => p.shareholderId === sh.id)
-          .reduce((s, p) => s + Number(p.amount), 0);
-
+        const shTotal = profits.filter(p => p.shareholderId === sh.id).reduce((s, p) => s + Number(p.amount), 0);
         return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(sh.name)}</td>
-            <td class="py-3 px-4 font-mono text-indigo-700 font-semibold">${escapeHtml(sh.username)}</td>
-            <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(sh.password)}</td>
-            <td class="py-3 px-4 font-bold text-amber-600">${sh.percent}%</td>
-            <td class="py-3 px-4 font-extrabold text-emerald-600">${formatCurrency(shTotal)}</td>
-            <td class="py-3 px-4 text-center space-x-1 space-x-reverse">
-              <button onclick="editShareholder('${sh.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">تعديل</button>
+          <tr class="hover:bg-stone-50">
+            <td class="py-3 px-3 font-bold text-stone-900">${escapeHtml(sh.name)}</td>
+            <td class="py-3 px-3 font-mono text-xs text-teal-800">${escapeHtml(sh.username)} <span class="text-stone-400">/ ${escapeHtml(sh.password)}</span></td>
+            <td class="py-3 px-3 font-extrabold text-amber-700">${formatCurrency(sh.investment || 0)}</td>
+            <td class="py-3 px-3 font-bold text-stone-700">${sh.percent}%</td>
+            <td class="py-3 px-3 font-extrabold text-emerald-700">${formatCurrency(shTotal)}</td>
+            <td class="py-3 px-3 text-center space-x-1 space-x-reverse">
+              <button onclick="editShareholder('${sh.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 text-xs font-bold">تعديل</button>
               <button onclick="deleteShareholder('${sh.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">حذف</button>
             </td>
           </tr>
@@ -886,16 +986,16 @@
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">لا توجد سجلات أرباح مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-stone-400">لا توجد سجلات أرباح مطابقة</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list.map(p => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-semibold text-slate-700">${p.date}</td>
-          <td class="py-3 px-4 font-bold text-indigo-700">${escapeHtml(shMap[p.shareholderId] || "مساهم محذوف")}</td>
-          <td class="py-3 px-4 font-extrabold text-emerald-600">${formatCurrency(p.amount)}</td>
-          <td class="py-3 px-4 text-slate-600">${escapeHtml(p.note || "-")}</td>
+        <tr class="hover:bg-stone-50">
+          <td class="py-3 px-4 font-semibold text-stone-700">${p.date}</td>
+          <td class="py-3 px-4 font-bold text-teal-800">${escapeHtml(shMap[p.shareholderId] || "مساهم محذوف")}</td>
+          <td class="py-3 px-4 font-extrabold text-emerald-700">${formatCurrency(p.amount)}</td>
+          <td class="py-3 px-4 text-stone-600">${escapeHtml(p.note || "-")}</td>
           <td class="py-3 px-4 text-center">
             <button onclick="deleteProfit('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">حذف</button>
           </td>
@@ -903,14 +1003,14 @@
       `).join("");
     }
 
-    // Add / Edit Shareholder
     async function handleSaveShareholder(e) {
       e.preventDefault();
       const editId = document.getElementById("edit-sh-id").value;
       const name = document.getElementById("sh-name").value.trim();
       const username = document.getElementById("sh-username").value.trim();
       const password = document.getElementById("sh-password").value.trim();
-      const percent = parseFloat(document.getElementById("sh-percent").value);
+      const investment = parseFloat(document.getElementById("sh-investment").value) || 0;
+      const percent = parseFloat(document.getElementById("sh-percent").value) || 0;
 
       if (username.toLowerCase() === appData.admin.username.toLowerCase()) {
         showToast("لا يمكن استخدام اسم مستخدم الإدارة لمساهم", "error");
@@ -928,15 +1028,16 @@
       if (editId) {
         const idx = appData.shareholders.findIndex(s => s.id === editId);
         if (idx !== -1) {
-          appData.shareholders[idx] = { id: editId, name, username, password, percent };
+          appData.shareholders[idx] = { id: editId, name, username, password, investment, percent };
         }
-        showToast("تم تعديل بيانات المساهم بنجاح", "success");
+        showToast("تم تعديل بيانات المساهم واستثماره بنجاح", "success");
       } else {
         appData.shareholders.push({
           id: "sh_" + Date.now(),
           name,
           username,
           password,
+          investment,
           percent
         });
         showToast("تمت إضافة المساهم الجديد بنجاح", "success");
@@ -954,7 +1055,8 @@
       document.getElementById("sh-name").value = sh.name;
       document.getElementById("sh-username").value = sh.username;
       document.getElementById("sh-password").value = sh.password;
-      document.getElementById("sh-percent").value = sh.percent;
+      document.getElementById("sh-investment").value = sh.investment || 0;
+      document.getElementById("sh-percent").value = sh.percent || 0;
 
       document.getElementById("sh-form-title").textContent = "تعديل بيانات المساهم";
       document.getElementById("sh-save-btn").textContent = "حفظ التعديلات";
@@ -966,6 +1068,7 @@
       document.getElementById("sh-name").value = "";
       document.getElementById("sh-username").value = "";
       document.getElementById("sh-password").value = "";
+      document.getElementById("sh-investment").value = "";
       document.getElementById("sh-percent").value = "";
 
       document.getElementById("sh-form-title").textContent = "إضافة مساهم جديد";
@@ -980,7 +1083,6 @@
       await pushAllToCloud(true);
     }
 
-    // Add Profits
     async function handleBulkDistribute(e) {
       e.preventDefault();
       const totalAmount = parseFloat(document.getElementById("bulk-amount").value);
@@ -1038,7 +1140,6 @@
       await pushAllToCloud(true);
     }
 
-    // Settings
     async function saveFirebaseUrl() {
       const val = document.getElementById("firebase-url-input").value.trim();
       if (val) {
@@ -1099,7 +1200,7 @@
       const msgEl = document.getElementById("toast-msg");
       const iconEl = document.getElementById("toast-icon");
 
-      box.className = `flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-lg text-white font-semibold text-sm ${
+      box.className = `flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-white font-bold text-sm ${
         type === "success" ? "bg-emerald-600" : "bg-rose-600"
       }`;
       iconEl.textContent = type === "success" ? "✓" : "!";
