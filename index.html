@@ -1,395 +1,725 @@
+```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>غرفة محادثة صوتية</title>
-  <!-- مكتبة PeerJS لتسهيل WebRTC -->
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مركز أونلاين | خدمات الدفع الإلكتروني والخدمات التعليمية والمكتبية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B1E3B',
+              dark: '#061224',
+              blue: '#1E40AF',
+              teal: '#0D9488',
+              orange: '#F97316',
+              orangeHover: '#EA580C',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    /* Custom Styles & Smooth Animations */
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
     }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #061224 0%, #0B1E3B 55%, #13315C 100%);
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.4rem;
-      text-align: center;
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .subtitle {
-      margin: 0 0 20px;
-      font-size: 0.9rem;
-      color: #94a3b8;
-      text-align: center;
+
+    .service-card {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(11, 30, 59, 0.1), 0 8px 10px -6px rgba(11, 30, 59, 0.06);
     }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+
+    /* Reveal Animation on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s ease-out;
     }
-    .row {
-      display: flex;
-      gap: 8px;
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
+
+    /* Floating WhatsApp Pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(1.3); opacity: 0; }
     }
-    input:focus {
-      border-color: #38bdf8;
-    }
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    .btn-primary {
-      background: #0ea5e9;
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: #0284c7;
-    }
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-    }
-    .btn-secondary:hover {
-      background: #475569;
-    }
-    .btn-danger {
-      background: #ef4444;
-      color: #fff;
-    }
-    .btn-danger:hover {
-      background: #dc2626;
-    }
-    .btn-muted {
-      background: #f59e0b;
-      color: #0f172a;
-    }
-    .controls {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .controls button {
-      flex: 1;
-    }
-    .status {
-      font-size: 0.85rem;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #0f172a;
-      color: #38bdf8;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-    .participants {
-      list-style: none;
-      padding: 0;
-      margin: 8px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .participants li {
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 10px 12px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-    }
-    .badge {
-      font-size: 0.75rem;
-      background: #10b98133;
-      color: #34d399;
-      padding: 3px 8px;
-      border-radius: 999px;
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: pulse-ring 2s infinite;
     }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>🎙️ غرفة المحادثة الصوتية</h1>
-    <p class="subtitle">تواصل صوتي مباشر بين شخصين أو أكثر</p>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
 
-    <div class="status" id="status">جاري تجهيز الميكروفون والاتصال...</div>
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-brand-navy/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Brand Name -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-orange to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+            <!-- Lightning / Digital Payment Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl sm:text-2xl font-extrabold text-white tracking-tight block leading-none">مركز أونلاين</span>
+            <span class="text-[11px] text-teal-300 font-semibold tracking-wide">للدفع الإلكتروني والخدمات التعليمية</span>
+          </div>
+        </a>
 
-    <!-- كود المستخدم الحالي -->
-    <div class="box">
-      <label>كودك الخاص (شاركه مع أصدقائك لينضموا إليك):</label>
-      <div class="row">
-        <input type="text" id="myId" readonly value="جاري التوليد..." />
-        <button class="btn-secondary" id="copyBtn">نسخ</button>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-slate-200 hover:text-brand-orange font-semibold text-sm transition-colors">الرئيسية</a>
+          <a href="#services" class="text-slate-200 hover:text-brand-orange font-semibold text-sm transition-colors">خدماتنا</a>
+          <a href="#quick-order" class="text-slate-200 hover:text-brand-orange font-semibold text-sm transition-colors">اطلب خدمة / حاسبة سريعة</a>
+          <a href="#features" class="text-slate-200 hover:text-brand-orange font-semibold text-sm transition-colors">لماذا نحن؟</a>
+          <a href="#contact" class="text-slate-200 hover:text-brand-orange font-semibold text-sm transition-colors">تواصل معنا</a>
+        </nav>
+
+        <!-- Action Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/201003076076" target="_blank" rel="noopener" id="nav-whatsapp-btn"
+             class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md shadow-emerald-900/30 transition-all">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>واتساب مباشر</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- الانضمام لشخص آخر -->
-    <div class="box">
-      <label>أدخل كود شخص موجود في الغرفة للانضمام:</label>
-      <div class="row">
-        <input type="text" id="remoteIdInput" placeholder="اكتب الكود هنا..." />
-        <button class="btn-primary" id="callBtn">انضمام</button>
-      </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-brand-orange font-semibold">الرئيسية</a>
+      <a href="#services" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-brand-orange font-semibold">خدماتنا المتكاملة</a>
+      <a href="#quick-order" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-brand-orange font-semibold">اطلب خدمة / حاسبة سريعة</a>
+      <a href="#features" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-brand-orange font-semibold">لماذا مركز أونلاين؟</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-brand-orange font-semibold">تواصل معنا ومواعيد العمل</a>
+    </div>
+  </header>
 
-      <div class="controls">
-        <button class="btn-secondary" id="muteBtn" disabled>كتم الصوت 🎤</button>
-        <button class="btn-danger" id="leaveBtn" disabled>مغادرة الكل 📴</button>
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="hero-gradient relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <!-- Decorative Background Blobs -->
+    <div class="absolute top-20 right-10 w-72 h-72 bg-brand-teal/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-10 w-80 h-80 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-teal-300 text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+            <span>خدمة فورية • دقة وأمان • جميع خدمات الدفع والطلاب في مكان واحد</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            مركز أونلاين.. بوابتك الشاملة <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-orange to-amber-400">للدفع الإلكتروني</span> والخدمات التعليمية والمكتبية
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            نوفر لك تجربة سريعة وآمنة لإنجاز كافة معاملاتك المالية، سداد الفواتير، تحويلات المحافظ الذكية، بالإضافة إلى خدمات الطباعة والتغليف وتجهيز الأبحاث والمذكرات الطلابية بأعلى جودة وأفضل سعر.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-orange-600/30 transition-all transform hover:-translate-y-0.5">
+              <span>استكشف خدماتنا</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+
+            <a href="https://wa.me/201003076076?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9" target="_blank" rel="noopener"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-7 py-4 rounded-2xl transition-all">
+              <svg class="w-5 h-5 text-emerald-400 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>تواصل معنا عبر واتساب</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-brand-orange">فوري</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">سرعة في تنفيذ المعاملات</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-teal-400">100%</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">أمان وموثوقية تامة</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">+50</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium">خدمة مالية وتعليمية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 relative">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-bold text-teal-300 bg-teal-500/10 px-3 py-1 rounded-full">خدمات متاحة الآن</span>
+            </div>
+
+            <!-- Interactive Quick Preview Items -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-bold text-sm">فودافون كاش والمحافظ الذكية</h3>
+                    <p class="text-slate-400 text-xs">سحب • إيداع • تحويل فوري</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-400">متاح</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-bold text-sm">سداد الفواتير والمصروفات</h3>
+                    <p class="text-slate-400 text-xs">كهرباء • مياه • غاز • إنترنت • جامعات</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-400">متاح</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-bold text-sm">طباعة وتصوير وتغليف</h3>
+                    <p class="text-slate-400 text-xs">أبحاث • مذكرات • تكعيب • خدمات طلابية</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-400">متاح</span>
+              </div>
+            </div>
+
+            <a href="#quick-order" class="block w-full text-center bg-brand-teal hover:bg-teal-500 text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-teal-900/40 text-sm">
+              جهّز طلبك الآن في ثوانٍ ←
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
+  </section>
 
-    <!-- قائمة المتصلين -->
-    <div class="box">
-      <label>المتصلون في الجلسة (<span id="count">0</span>):</label>
-      <ul class="participants" id="participantsList"></ul>
+  <!-- ==================== 3. SERVICES GRID ==================== -->
+  <section id="services" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-brand-orange font-extrabold text-sm tracking-wider uppercase bg-orange-100 px-4 py-1.5 rounded-full">خدماتنا المتكاملة</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-brand-navy mt-4 mb-4">كل ما تحتاجه تحت سقف واحد</h2>
+        <p class="text-slate-600 text-base sm:text-lg">نجمع بين الحلول المالية الرقمية السريعة والخدمات الطلابية والمكتبية المتكاملة لتوفير وقتك ومجهودك.</p>
+      </div>
+
+      <!-- 3 Main Service Pillars -->
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Card 1: E-Payment & Smart Wallets -->
+        <div class="service-card bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm reveal">
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">خدمات الدفع الإلكتروني والمحافظ الذكية</h3>
+          <p class="text-slate-500 text-sm mb-6 leading-relaxed">إنجاز فوري لكافة المعاملات المالية الرقمية وسداد الالتزامات الشهرية بإيصالات معتمدة.</p>
+          
+          <ul class="space-y-3 text-sm font-semibold text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>فودافون كاش وجميع المحافظ الإلكترونية (سحب، إيداع، تحويل).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>شحن الرصيد وتجديد الباقات لجميع الشبكات في مصر.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>سداد فواتير الكهرباء والمياه والغاز والإنترنت الأرضي.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>دفع المصروفات الدراسية والجامعية ورسوم التقديمات.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Educational & Student Services -->
+        <div class="service-card bg-white rounded-3xl p-8 border-2 border-brand-orange/30 shadow-md relative reveal">
+          <span class="absolute top-6 left-6 bg-orange-100 text-brand-orange text-xs font-extrabold px-3 py-1 rounded-full">الأكثر طلباً</span>
+          <div class="w-14 h-14 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">الخدمات التعليمية والطلابية</h3>
+          <p class="text-slate-500 text-sm mb-6 leading-relaxed">دعم متكامل للطلاب والباحثين والمعلمين في كافة المراحل الدراسية والجامعية.</p>
+          
+          <ul class="space-y-3 text-sm font-semibold text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>طباعة وتصوير المستندات والأبحاث (أبيض وأسود / ألوان).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>تغليف حراري وتكعيب سلك وبلاستيك بأعلى جودة ومتانة.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>تحميل وتنسيق المذكرات الدراسية والملخصات والكتب.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>التسجيل في المنصات والمواقع التعليمية والتنسيق الإلكتروني.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Stationery & Mobile Accessories -->
+        <div class="service-card bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm reveal">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 text-brand-teal flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">الأدوات المكتبية وإكسسوارات الموبايل</h3>
+          <p class="text-slate-500 text-sm mb-6 leading-relaxed">تشكيلة مختارة بعناية من المستلزمات الدراسية وإكسسوارات الهواتف الذكية الأصلية.</p>
+          
+          <ul class="space-y-3 text-sm font-semibold text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>تشكيلة متنوعة من الأدوات المدرسية والمكتبية والكشاكيل.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>شواحن سريعة وكابلات أصلية لمختلف أنواع الهواتف.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>سماعات سلكية ولاسلكية (AirPods) بجودة صوت نقية.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>جرابات عصرية واسكرينات حماية ضد الكسر لجميع الموديلات.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <!-- حاوية عناصر الصوت المخفية -->
-    <div id="audioContainer"></div>
-  </div>
+  <!-- ==================== 4. INTERACTIVE QUICK ORDER / COMMISSION CALCULATOR ==================== -->
+  <section id="quick-order" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="bg-gradient-to-br from-brand-navy to-brand-dark rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl text-white relative overflow-hidden">
+        
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
 
+        <div class="text-center max-w-2xl mx-auto mb-10 relative z-10">
+          <span class="inline-block bg-brand-teal/20 text-teal-300 text-xs font-extrabold px-4 py-1.5 rounded-full mb-3">أداة الطلب والاستعلام السريع</span>
+          <h2 class="text-2xl sm:text-3xl font-black mb-2">جهّز طلبك أو احسب تكلفة خدمتك فوراً</h2>
+          <p class="text-slate-300 text-sm sm:text-base">اختر نوع الخدمة وأدخل التفاصيل البسيطة ليقوم النظام بتجهيز رسالة جاهزة للإرسال مباشرة على واتساب المركز.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start relative z-10">
+          
+          <!-- Form Controls -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Service Type -->
+            <div>
+              <label for="service-type" class="block text-sm font-bold text-slate-200 mb-2">1. اختر نوع الخدمة المطلوبة:</label>
+              <select id="service-type" class="w-full bg-white/10 border border-white/20 text-white rounded-xl px-4 py-3.5 text-sm font-semibold focus:outline-none focus:border-brand-orange transition">
+                <option value="تحويل / سحب محفظة إلكترونية" class="text-slate-900">تحويل / سحب محفظة إلكترونية (فودافون كاش وغيرها)</option>
+                <option value="دفع فاتورة أو مصروفات" class="text-slate-900">دفع فاتورة (كهرباء / مياه / غاز / إنترنت / مصروفات)</option>
+                <option value="طباعة وتصوير وتغليف" class="text-slate-900">طباعة وتصوير وتغليف مذكرات أو أبحاث</option>
+                <option value="خدمات طلابية وتسجيل منصات" class="text-slate-900">خدمات طلابية وتسجيل في المنصات التعليمية</option>
+                <option value="أدوات مكتبية أو إكسسوارات موبايل" class="text-slate-900">استفسار عن أدوات مكتبية أو إكسسوارات موبايل</option>
+              </select>
+            </div>
+
+            <!-- Dynamic Input 1: Amount or Page Count -->
+            <div id="amount-wrapper">
+              <label id="amount-label" for="service-amount" class="block text-sm font-bold text-slate-200 mb-2">2. المبلغ التقريبي (بالجنيه المصري):</label>
+              <input type="number" id="service-amount" min="1" placeholder="مثال: 1000"
+                     class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-400 rounded-xl px-4 py-3.5 text-sm font-semibold focus:outline-none focus:border-brand-orange transition">
+              <p id="fee-estimate" class="text-xs text-teal-300 mt-2 font-semibold">أدخل المبلغ لمعرفة تقدير رسوم التحويل/السحب التقريبية.</p>
+            </div>
+
+            <!-- Customer Name & Notes -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="customer-name" class="block text-sm font-bold text-slate-200 mb-2">الاسم (اختياري):</label>
+                <input type="text" id="customer-name" placeholder="اكتب اسمك هنا"
+                       class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange transition">
+              </div>
+              <div>
+                <label for="service-notes" class="block text-sm font-bold text-slate-200 mb-2">تفاصيل إضافية (اختياري):</label>
+                <input type="text" id="service-notes" placeholder="مثال: طباعة ألوان، فاتورة نت..."
+                       class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange transition">
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Message Preview & Send Button -->
+          <div class="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-brand-orange uppercase">معاينة رسالة الطلب</span>
+                <span class="text-[11px] text-slate-400">تُحدّث تلقائياً</span>
+              </div>
+              <div id="message-preview" class="bg-brand-dark/70 border border-white/10 rounded-xl p-4 text-sm text-slate-200 leading-relaxed min-h-[120px] whitespace-pre-line">
+                السلام عليكم مركز أونلاين،
+                أرغب في طلب خدمة: تحويل / سحب محفظة إلكترونية.
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <button id="send-whatsapp-order" type="button"
+                      class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-900/40 transition transform active:scale-95">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>إرسال الطلب عبر واتساب</span>
+              </button>
+
+              <button id="copy-order-btn" type="button"
+                      class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-slate-200 font-bold py-2.5 px-4 rounded-xl text-xs transition">
+                <span>نسخ نص الطلب</span>
+              </button>
+              <p id="copy-feedback" class="text-center text-xs text-teal-300 font-bold hidden">تم نسخ نص الطلب بنجاح!</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. WHY CHOOSE US (FEATURES) ==================== -->
+  <section id="features" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-brand-teal font-extrabold text-sm tracking-wider uppercase bg-teal-100 px-4 py-1.5 rounded-full">مميزاتنا</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-brand-navy mt-4 mb-4">لماذا تختار مركز أونلاين؟</h2>
+        <p class="text-slate-600 text-base sm:text-lg">نلتزم بأعلى معايير الدقة والأمانة لنكون شريكك الموثوق في إنجاز أعمالك اليومية والدراسية.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm text-center reveal">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-navy text-brand-orange flex items-center justify-center mb-6 shadow-md">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">سرعة وأمان في المعاملات المالية</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">نضمن لك تنفيذ كافة التحويلات وسداد الفواتير بدقة متناهية وسرية تامة مع تسليم إيصال تأكيد فوري لكل عملية.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm text-center reveal">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-navy text-teal-400 flex items-center justify-center mb-6 shadow-md">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">جودة طباعة عالية وأسعار تنافسية</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">نستخدم أحدث طابعات الليزر والألوان مع خامات ورق وتغليف ممتازة بأسعار اقتصادية تناسب الطلاب والكميات الكبيرة.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm text-center reveal">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-navy text-amber-400 flex items-center justify-center mb-6 shadow-md">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-navy mb-3">دعم ومساعدة مستمرة للطلاب والعملاء</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">فريق متعاون جاهز لمساعدتك في التسجيل على المنصات التعليمية، تنسيق الملفات، وإرسالها لنا عبر واتساب لتستلمها جاهزة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CONTACT & FOOTER ==================== -->
+  <footer id="contact" class="bg-brand-dark text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <span class="text-2xl font-black">مركز أونلاين</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            وجهتك الأولى لخدمات الدفع الإلكتروني، شحن المحافظ، سداد الفواتير، والخدمات الطلابية والمكتبية بأعلى درجات السرعة والأمان.
+          </p>
+        </div>
+
+        <!-- Contact Details (Easy to customize in JS config below) -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-white border-r-4 border-brand-orange pr-3">بيانات التواصل والعنوان</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span id="display-address">جرجا - سوهاج (بجوار المدارس والمنطقة التعليمية)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a id="display-phone" href="tel:+201003076076" dir="ltr" class="hover:text-brand-orange transition font-bold">0100 307 6076</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-white border-r-4 border-brand-teal pr-3">مواعيد العمل اليومية</h3>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300">السبت – الخميس:</span>
+              <span id="display-hours-weekdays" class="font-bold text-teal-300">9:00 صباحاً – 11:00 مساءً</span>
+            </div>
+            <div class="flex justify-between items-center border-t border-white/10 pt-2">
+              <span class="text-slate-300">الجمعة:</span>
+              <span id="display-hours-friday" class="font-bold text-brand-orange">2:00 ظهراً – 11:00 مساءً</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <p>© <span id="current-year">2026</span> مركز أونلاين لخدمات الدفع الإلكتروني والخدمات التعليمية. جميع الحقوق محفوظة.</p>
+        <div class="flex gap-6">
+          <a href="#home" class="hover:text-white transition">الرئيسية</a>
+          <a href="#services" class="hover:text-white transition">الخدمات</a>
+          <a href="#quick-order" class="hover:text-white transition">اطلب خدمة</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floating-whatsapp" href="https://wa.me/201003076076" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"
+     class="whatsapp-pulse fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110">
+    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </a>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    const statusEl = document.getElementById("status");
-    const myIdInput = document.getElementById("myId");
-    const copyBtn = document.getElementById("copyBtn");
-    const remoteIdInput = document.getElementById("remoteIdInput");
-    const callBtn = document.getElementById("callBtn");
-    const muteBtn = document.getElementById("muteBtn");
-    const leaveBtn = document.getElementById("leaveBtn");
-    const participantsList = document.getElementById("participantsList");
-    const countEl = document.getElementById("count");
-    const audioContainer = document.getElementById("audioContainer");
+    /**
+     * إعدادات بيانات المركز (يمكنك تعديلها بسهولة من هنا وستتحدث في الصفحة بالكامل)
+     */
+    const CENTER_CONFIG = {
+      whatsappNumber: "201003076076", // رقم الواتساب بصيغة دولية بدون +
+      displayPhone: "0100 307 6076",
+      address: "جرجا - سوهاج (بجوار المدارس والمنطقة التعليمية)",
+      weekdaysHours: "9:00 صباحاً – 11:00 مساءً",
+      fridayHours: "2:00 ظهراً – 11:00 مساءً"
+    };
 
-    let localStream = null;
-    let peer = null;
-    let isMuted = false;
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Apply Center Configuration
+      document.getElementById("display-address").textContent = CENTER_CONFIG.address;
+      const phoneEl = document.getElementById("display-phone");
+      phoneEl.textContent = CENTER_CONFIG.displayPhone;
+      phoneEl.href = `tel:+${CENTER_CONFIG.whatsappNumber}`;
+      document.getElementById("display-hours-weekdays").textContent = CENTER_CONFIG.weekdaysHours;
+      document.getElementById("display-hours-friday").textContent = CENTER_CONFIG.fridayHours;
+      document.getElementById("current-year").textContent = new Date().getFullYear();
 
-    const activeCalls = new Map();
-    const dataConnections = new Map();
+      const baseWaUrl = `https://wa.me/${CENTER_CONFIG.whatsappNumber}`;
+      document.getElementById("nav-whatsapp-btn").href = baseWaUrl;
+      document.getElementById("floating-whatsapp").href = baseWaUrl;
 
-    async function init() {
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          },
-          video: false
-        });
+      // 2. Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
 
-        muteBtn.disabled = false;
-        statusEl.textContent = "الميكروفون جاهز ✅ جاري إنشاء الكود...";
+      // Close mobile menu when clicking a link
+      mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
 
-        peer = new Peer({
-          config: {
-            iceServers: [
-              { urls: "stun:stun.l.google.com:19302" },
-              { urls: "stun:stun1.l.google.com:19302" },
-              {
-                urls: "turn:openrelay.metered.ca:80",
-                username: "openrelayproject",
-                password: "openrelayproject"
-              },
-              {
-                urls: "turn:openrelay.metered.ca:443",
-                username: "openrelayproject",
-                password: "openrelayproject"
-              },
-              {
-                urls: "turn:openrelay.metered.ca:443?transport=tcp",
-                username: "openrelayproject",
-                password: "openrelayproject"
-              }
-            ]
+      // 3. Interactive Quick Order & Fee Calculator
+      const serviceTypeEl = document.getElementById("service-type");
+      const amountWrapper = document.getElementById("amount-wrapper");
+      const amountLabel = document.getElementById("amount-label");
+      const amountInput = document.getElementById("service-amount");
+      const feeEstimateEl = document.getElementById("fee-estimate");
+      const customerNameEl = document.getElementById("customer-name");
+      const notesEl = document.getElementById("service-notes");
+      const previewEl = document.getElementById("message-preview");
+      const sendWaBtn = document.getElementById("send-whatsapp-order");
+      const copyBtn = document.getElementById("copy-order-btn");
+      const copyFeedback = document.getElementById("copy-feedback");
+
+      function updateFormAndPreview() {
+        const type = serviceTypeEl.value;
+        const amount = parseFloat(amountInput.value);
+        const name = customerNameEl.value.trim();
+        const notes = notesEl.value.trim();
+
+        // Adjust input label & helper text based on selected service
+        if (type.includes("محفظة")) {
+          amountWrapper.classList.remove("hidden");
+          amountLabel.textContent = "2. المبلغ المراد تحويله أو سحبه (بالجنيه):";
+          amountInput.placeholder = "مثال: 1000";
+          if (!isNaN(amount) && amount > 0) {
+            const estFee = Math.max(5, Math.ceil(amount * 0.01));
+            feeEstimateEl.textContent = `تقدير الرسوم التقريبية: حوالي ${estFee} جنيه (تُؤكد بدقة عند التنفيذ).`;
+          } else {
+            feeEstimateEl.textContent = "أدخل المبلغ لمعرفة تقدير رسوم التحويل/السحب التقريبية.";
+          }
+        } else if (type.includes("فاتورة")) {
+          amountWrapper.classList.remove("hidden");
+          amountLabel.textContent = "2. قيمة الفاتورة التقريبية (إن وجدت):";
+          amountInput.placeholder = "مثال: 250";
+          feeEstimateEl.textContent = "يرجى تجهيز رقم الحساب أو كود الدفع الإلكتروني.";
+        } else if (type.includes("طباعة")) {
+          amountWrapper.classList.remove("hidden");
+          amountLabel.textContent = "2. عدد الصفحات أو النسخ التقريبي:";
+          amountInput.placeholder = "مثال: 50";
+          feeEstimateEl.textContent = "يمكنك إرسال ملفات PDF أو Word مباشرة بعد فتح المحادثة.";
+        } else {
+          amountWrapper.classList.add("hidden");
+        }
+
+        // Build formatted WhatsApp message
+        let msg = `السلام عليكم مركز أونلاين،\n`;
+        if (name) msg += `معكم: ${name}\n`;
+        msg += `أرغب في طلب خدمة: *${type}*\n`;
+
+        if (!amountWrapper.classList.contains("hidden") && !isNaN(amount) && amount > 0) {
+          const unit = type.includes("طباعة") ? "صفحة/نسخة" : "جنيه";
+          msg += `الكمية / المبلغ: ${amount} ${unit}\n`;
+        }
+        if (notes) {
+          msg += `تفاصيل إضافية: ${notes}\n`;
+        }
+        msg += `برجاء الإفـادة بالتفاصيل.`;
+
+        previewEl.textContent = msg;
+      }
+
+      [serviceTypeEl, amountInput, customerNameEl, notesEl].forEach(el => {
+        el.addEventListener("input", updateFormAndPreview);
+        el.addEventListener("change", updateFormAndPreview);
+      });
+
+      // Initialize preview
+      updateFormAndPreview();
+
+      // Send via WhatsApp
+      sendWaBtn.addEventListener("click", () => {
+        const text = encodeURIComponent(previewEl.textContent);
+        const url = `https://wa.me/${CENTER_CONFIG.whatsappNumber}?text=${text}`;
+        window.open(url, "_blank", "noopener");
+      });
+
+      // Copy message to clipboard (compatible with iframe restrictions)
+      copyBtn.addEventListener("click", () => {
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = previewEl.textContent;
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempTextarea);
+
+        copyFeedback.classList.remove("hidden");
+        setTimeout(() => copyFeedback.classList.add("hidden"), 2500);
+      });
+
+      // 4. Smooth Scroll Reveal Observer
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
           }
         });
+      }, { threshold: 0.12 });
 
-        peer.on("open", (id) => {
-          myIdInput.value = id;
-          statusEl.textContent = "متصل وجاهز لاستقبال أو إجراء المكالمات 🟢";
-        });
-
-        peer.on("call", (call) => {
-          call.answer(localStream);
-          handleMediaCall(call);
-        });
-
-        peer.on("connection", (conn) => {
-          setupDataConnection(conn);
-        });
-
-        peer.on("error", (err) => {
-          console.error(err);
-          statusEl.textContent = "حدث خطأ: " + err.type;
-        });
-
-      } catch (err) {
-        console.error(err);
-        statusEl.textContent = "❌ تعذر الوصول للميكروفون. تأكد من منح الإذن وتشغيل الصفحة عبر HTTPS أو localhost.";
-      }
-    }
-
-    function connectToPeer(targetId) {
-      if (!targetId || targetId === peer.id || activeCalls.has(targetId)) return;
-
-      statusEl.textContent = "جاري الاتصال بـ " + targetId + "...";
-
-      const call = peer.call(targetId, localStream);
-      if (call) handleMediaCall(call);
-
-      const conn = peer.connect(targetId);
-      if (conn) setupDataConnection(conn);
-    }
-
-    function handleMediaCall(call) {
-      const peerId = call.peer;
-
-      call.on("stream", (remoteStream) => {
-        if (!activeCalls.has(peerId)) {
-          activeCalls.set(peerId, call);
-          addAudioElement(peerId, remoteStream);
-          updateUI();
-          statusEl.textContent = "متصل في الغرفة الصوتية 🎧";
-        }
-      });
-
-      call.on("close", () => removePeer(peerId));
-      call.on("error", () => removePeer(peerId));
-    }
-
-    function setupDataConnection(conn) {
-      const peerId = conn.peer;
-      dataConnections.set(peerId, conn);
-
-      conn.on("open", () => {
-        const peersList = Array.from(activeCalls.keys());
-        conn.send({ type: "peers-list", peers: peersList });
-      });
-
-      conn.on("data", (data) => {
-        if (data && data.type === "peers-list" && Array.isArray(data.peers)) {
-          data.peers.forEach((otherPeerId) => {
-            if (otherPeerId !== peer.id && !activeCalls.has(otherPeerId)) {
-              connectToPeer(otherPeerId);
-            }
-          });
-        }
-      });
-
-      conn.on("close", () => {
-        dataConnections.delete(peerId);
-      });
-    }
-
-    function addAudioElement(peerId, stream) {
-      if (document.getElementById("audio-" + peerId)) return;
-      const audio = document.createElement("audio");
-      audio.id = "audio-" + peerId;
-      audio.srcObject = stream;
-      audio.autoplay = true;
-      audioContainer.appendChild(audio);
-    }
-
-    function removePeer(peerId) {
-      activeCalls.delete(peerId);
-      dataConnections.delete(peerId);
-      const audio = document.getElementById("audio-" + peerId);
-      if (audio) audio.remove();
-      updateUI();
-      if (activeCalls.size === 0) {
-        statusEl.textContent = "تم إنهاء الاتصال. جاهز لمكالمة جديدة 🟢";
-      }
-    }
-
-    function updateUI() {
-      participantsList.innerHTML = "";
-      countEl.textContent = activeCalls.size;
-      leaveBtn.disabled = activeCalls.size === 0;
-
-      activeCalls.forEach((_, peerId) => {
-        const li = document.createElement("li");
-        li.innerHTML = `
-          <span>👤 ${peerId}</span>
-          <span class="badge">متصل بالصوت</span>
-        `;
-        participantsList.appendChild(li);
-      });
-    }
-
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText(myIdInput.value);
-      copyBtn.textContent = "تم النسخ ✓";
-      setTimeout(() => (copyBtn.textContent = "نسخ"), 1500);
+      revealElements.forEach(el => observer.observe(el));
     });
-
-    callBtn.addEventListener("click", () => {
-      const targetId = remoteIdInput.value.trim();
-      connectToPeer(targetId);
-      remoteIdInput.value = "";
-    });
-
-    muteBtn.addEventListener("click", () => {
-      if (!localStream) return;
-      isMuted = !isMuted;
-      localStream.getAudioTracks().forEach((track) => (track.enabled = !isMuted));
-      muteBtn.textContent = isMuted ? "إلغاء الكتم 🔇" : "كتم الصوت 🎤";
-      muteBtn.className = isMuted ? "btn-muted" : "btn-secondary";
-    });
-
-    leaveBtn.addEventListener("click", () => {
-      activeCalls.forEach((call) => call.close());
-      dataConnections.forEach((conn) => conn.close());
-      activeCalls.clear();
-      dataConnections.clear();
-      audioContainer.innerHTML = "";
-      updateUI();
-      statusEl.textContent = "غادرت الغرفة الصوتية 📴";
-    });
-
-    init();
   </script>
 </body>
 </html>
+```
