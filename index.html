@@ -4,13 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مركز اونلاين لخدمات الدفع والخدمات التعليمية - بوابة الطباعة الذكية</title>
-  <!-- خطوط عربية احترافية من Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* لوحة ألوان تجارية فاخرة ومريحة للعين */
       --navy-950: #090d16;
       --navy-900: #0f172a;
       --navy-800: #1e293b;
@@ -58,7 +56,6 @@
       line-height: 1.6;
     }
 
-    /* الشريط العلوي الفاخر */
     .topbar {
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, #172554 100%);
       color: var(--white);
@@ -71,7 +68,7 @@
     }
 
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -122,7 +119,6 @@
       gap: 10px;
     }
 
-    /* الأزرار الاحترافية */
     .btn {
       border: none;
       border-radius: var(--radius-md);
@@ -218,7 +214,6 @@
       border-radius: 11px;
     }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 650px;
       margin: 32px auto 0;
@@ -283,7 +278,6 @@
       font-weight: 500;
     }
 
-    /* منطقة رفع الملفات */
     .upload-box {
       border: 2px dashed #93c5fd;
       background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
@@ -347,7 +341,6 @@
       font-weight: 500;
     }
 
-    /* قائمة الملفات المحددة */
     .file-list {
       display: flex;
       flex-direction: column;
@@ -364,11 +357,6 @@
       border: 1.5px solid var(--slate-200);
       border-radius: 15px;
       padding: 10px 14px;
-      transition: border-color 0.2s;
-    }
-
-    .file-item:hover {
-      border-color: #93c5fd;
     }
 
     .file-item-info {
@@ -423,7 +411,6 @@
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.15s;
     }
 
     .remove-file-btn:hover {
@@ -431,7 +418,6 @@
       color: var(--white);
     }
 
-    /* عناصر النموذج */
     .form-group {
       margin-bottom: 22px;
     }
@@ -464,7 +450,6 @@
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
 
-    /* عداد النسخ */
     .stepper {
       display: flex;
       align-items: center;
@@ -506,7 +491,6 @@
       border-color: var(--royal-600);
     }
 
-    /* بطاقات اختيار لون الطباعة */
     .color-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -631,7 +615,18 @@
       cursor: not-allowed;
     }
 
-    /* شاشة نجاح الإرسال */
+    .error-banner {
+      background: var(--rose-50);
+      color: var(--rose-600);
+      border: 1.5px solid #fecdd3;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
+    }
+
     .success-card {
       text-align: center;
       padding: 38px 24px;
@@ -662,10 +657,8 @@
       font-weight: 900;
       margin: 14px 0 18px;
       letter-spacing: 2px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
     }
 
-    /* لوحة الإدارة */
     .hidden {
       display: none !important;
     }
@@ -746,7 +739,6 @@
     .order-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-soft);
-      border-color: #cbd5e1;
     }
 
     .order-card-top {
@@ -851,7 +843,6 @@
       gap: 7px;
     }
 
-    /* النوافذ المنبثقة */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -868,7 +859,7 @@
       background: var(--white);
       border-radius: 22px;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       padding: 28px 24px;
       box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.35);
       text-align: center;
@@ -921,7 +912,6 @@
       border-radius: 10px;
     }
 
-    /* الإشعار العائم */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -960,7 +950,6 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -977,7 +966,6 @@
     </div>
   </header>
 
-  <!-- واجهة العميل -->
   <main id="clientView" class="container">
     <div id="orderFormCard" class="card">
       <div class="card-header">
@@ -987,7 +975,6 @@
       </div>
 
       <form id="printOrderForm">
-        <!-- منطقة الرفع -->
         <div id="dropZone" class="upload-box">
           <input id="fileInput" type="file" multiple accept="image/*,.pdf,.doc,.docx" class="hidden" />
           <div class="upload-icon-circle">📂</div>
@@ -997,10 +984,8 @@
           <div class="upload-hint">يدعم جميع الصور (JPG, PNG) وملفات PDF و Word</div>
         </div>
 
-        <!-- قائمة الملفات المختارة -->
         <div id="selectedFilesList" class="file-list hidden"></div>
 
-        <!-- اسم العميل -->
         <div class="form-group">
           <label class="form-label" for="customerName">👤 اسم العميل</label>
           <input
@@ -1012,7 +997,6 @@
           />
         </div>
 
-        <!-- عدد النسخ -->
         <div class="form-group">
           <label class="form-label" for="copiesCount">🔢 عدد النسخ المطلوبة</label>
           <div class="stepper">
@@ -1022,7 +1006,6 @@
           </div>
         </div>
 
-        <!-- اختيار لون الطباعة -->
         <div class="form-group">
           <label class="form-label">🎨 نوع ولون الطباعة</label>
           <div class="color-grid">
@@ -1056,10 +1039,10 @@
         <button id="submitOrderBtn" type="submit" class="btn btn-primary submit-btn">
           🚀 إرسال الملفات للطباعة الآن
         </button>
+        <div id="clientErrorBanner" class="error-banner hidden"></div>
       </form>
     </div>
 
-    <!-- بطاقة تأكيد الإرسال -->
     <div id="orderSuccessCard" class="card success-card hidden">
       <div class="success-icon">✓</div>
       <h2 style="font-size: 1.5rem; font-weight: 900;">تم استلام طلبك بنجاح!</h2>
@@ -1072,7 +1055,6 @@
     </div>
   </main>
 
-  <!-- لوحة الإدارة -->
   <section id="adminView" class="container admin-wide hidden">
     <div class="admin-toolbar">
       <div class="admin-stats">
@@ -1080,12 +1062,15 @@
         <div class="stat-pill" id="liveStatusPill" style="color: var(--emerald-600);">🟢 متصل مباشرة</div>
       </div>
       <div class="admin-actions">
+        <button id="openPinSettingsBtn" type="button" class="btn btn-outline btn-sm">🔑 تغيير رمز الإدارة</button>
         <button id="testSoundBtn" type="button" class="btn btn-outline btn-sm">🔊 تجربة الصوت</button>
         <button id="refreshOrdersBtn" type="button" class="btn btn-outline btn-sm">🔄 تحديث الآن</button>
         <button id="qrPosterBtn" type="button" class="btn btn-success btn-sm">📱 باركود المحل</button>
         <button id="deleteAllOrdersBtn" type="button" class="btn btn-danger btn-sm">🗑️ مسح الكل</button>
       </div>
     </div>
+
+    <div id="adminErrorBanner" class="error-banner hidden" style="margin-bottom: 18px;"></div>
 
     <div id="ordersEmptyState" class="card" style="text-align: center; padding: 54px 20px;">
       <div style="font-size: 50px; margin-bottom: 12px;">📭</div>
@@ -1114,6 +1099,42 @@
       <div style="display: flex; gap: 10px;">
         <button id="cancelLoginBtn" type="button" class="btn btn-outline" style="flex: 1;">إلغاء</button>
         <button id="confirmLoginBtn" type="button" class="btn btn-primary" style="flex: 1;">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير كلمة سر الإدارة -->
+  <div id="pinSettingsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="font-size: 38px; margin-bottom: 8px;">🔑</div>
+      <div class="modal-title">تغيير رمز سر الإدارة</div>
+      <div class="modal-desc">سيتم حفظ الرمز الجديد على هذا الجهاز وفي قاعدة البيانات</div>
+      <div class="form-group" style="text-align: right; margin-bottom: 12px;">
+        <label class="form-label" for="newAdminPinInput">الرمز الجديد (4 أرقام أو أكثر)</label>
+        <input
+          id="newAdminPinInput"
+          type="password"
+          inputmode="numeric"
+          class="form-input"
+          style="text-align: center; font-size: 1.2rem; letter-spacing: 4px;"
+          placeholder="أدخل الرمز الجديد"
+        />
+      </div>
+      <div class="form-group" style="text-align: right; margin-bottom: 14px;">
+        <label class="form-label" for="confirmAdminPinInput">تأكيد الرمز الجديد</label>
+        <input
+          id="confirmAdminPinInput"
+          type="password"
+          inputmode="numeric"
+          class="form-input"
+          style="text-align: center; font-size: 1.2rem; letter-spacing: 4px;"
+          placeholder="أعد كتابة الرمز الجديد"
+        />
+      </div>
+      <div id="pinSettingsMsg" style="font-size: 0.86rem; font-weight: 700; margin-bottom: 12px; min-height: 20px;"></div>
+      <div style="display: flex; gap: 10px;">
+        <button id="cancelPinSettingsBtn" type="button" class="btn btn-outline" style="flex: 1;">إلغاء</button>
+        <button id="savePinSettingsBtn" type="button" class="btn btn-primary" style="flex: 1;">حفظ الرمز</button>
       </div>
     </div>
   </div>
@@ -1148,14 +1169,17 @@
     </div>
   </div>
 
-  <!-- الإشعار -->
   <div id="toast" class="toast"></div>
 
   <script>
     (function () {
-      const DB_BASE = "https://shareholder-48f1e-default-rtdb.europe-west1.firebasedatabase.app/print_orders";
-      const ADMIN_PASS = "1234";
+      const DB_ROOT = "https://shareholder-48f1e-default-rtdb.europe-west1.firebasedatabase.app";
+      const ORDERS_URL = `${DB_ROOT}/print_orders`;
+      const ADMIN_CONFIG_URL = `${DB_ROOT}/print_shop_config/adminPin.json`;
+      const DEFAULT_PIN = "1234";
+      const LOCAL_PIN_KEY = "print_shop_admin_pin_v1";
 
+      let currentAdminPin = localStorage.getItem(LOCAL_PIN_KEY) || DEFAULT_PIN;
       let selectedFiles = [];
       let selectedColorMode = "bw";
       let isAdminAuthenticated = false;
@@ -1184,6 +1208,7 @@
       const optColor = document.getElementById("optColor");
       const colorSummaryPill = document.getElementById("colorSummaryPill");
       const submitOrderBtn = document.getElementById("submitOrderBtn");
+      const clientErrorBanner = document.getElementById("clientErrorBanner");
 
       const orderFormCard = document.getElementById("orderFormCard");
       const orderSuccessCard = document.getElementById("orderSuccessCard");
@@ -1197,8 +1222,17 @@
       const cancelLoginBtn = document.getElementById("cancelLoginBtn");
       const confirmLoginBtn = document.getElementById("confirmLoginBtn");
 
+      const openPinSettingsBtn = document.getElementById("openPinSettingsBtn");
+      const pinSettingsModal = document.getElementById("pinSettingsModal");
+      const newAdminPinInput = document.getElementById("newAdminPinInput");
+      const confirmAdminPinInput = document.getElementById("confirmAdminPinInput");
+      const pinSettingsMsg = document.getElementById("pinSettingsMsg");
+      const cancelPinSettingsBtn = document.getElementById("cancelPinSettingsBtn");
+      const savePinSettingsBtn = document.getElementById("savePinSettingsBtn");
+
       const totalOrdersCount = document.getElementById("totalOrdersCount");
       const liveStatusPill = document.getElementById("liveStatusPill");
+      const adminErrorBanner = document.getElementById("adminErrorBanner");
       const ordersGrid = document.getElementById("ordersGrid");
       const ordersEmptyState = document.getElementById("ordersEmptyState");
       const testSoundBtn = document.getElementById("testSoundBtn");
@@ -1226,10 +1260,35 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastEl._timer);
-        toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+        toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 3400);
       }
 
-      // Web Audio API Notification Sound
+      function setErrorBanner(el, msg) {
+        if (!msg) {
+          el.textContent = "";
+          el.classList.add("hidden");
+        } else {
+          el.textContent = msg;
+          el.classList.remove("hidden");
+        }
+      }
+
+      // Sync Admin PIN from Firebase if configured
+      async function syncAdminPinFromCloud() {
+        try {
+          const res = await fetch(ADMIN_CONFIG_URL);
+          if (res.ok) {
+            const remotePin = await res.json();
+            if (typeof remotePin === "string" && remotePin.trim().length >= 4) {
+              currentAdminPin = remotePin.trim();
+              localStorage.setItem(LOCAL_PIN_KEY, currentAdminPin);
+            }
+          }
+        } catch (e) {}
+      }
+      syncAdminPinFromCloud();
+
+      // Web Audio API Sound
       let audioCtx = null;
       function unlockAudio() {
         try {
@@ -1264,7 +1323,7 @@
         } catch (e) {}
       }
 
-      // Color selection
+      // Color mode selector
       function setColorMode(mode) {
         selectedColorMode = mode;
         if (mode === "bw") {
@@ -1281,7 +1340,7 @@
       optBW.addEventListener("click", () => setColorMode("bw"));
       optColor.addEventListener("click", () => setColorMode("color"));
 
-      // Stepper
+      // Copies stepper
       decCopiesBtn.addEventListener("click", () => {
         const val = Math.max(1, (parseInt(copiesCountInput.value, 10) || 1) - 1);
         copiesCountInput.value = val;
@@ -1291,7 +1350,7 @@
         copiesCountInput.value = val;
       });
 
-      // Upload & Compression
+      // File upload & compression
       triggerUploadBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         fileInput.click();
@@ -1329,7 +1388,7 @@
           reader.onload = function (ev) {
             const img = new Image();
             img.onload = function () {
-              const MAX_DIM = 2000;
+              const MAX_DIM = 1600;
               let w = img.width;
               let h = img.height;
               if (w > MAX_DIM || h > MAX_DIM) {
@@ -1346,7 +1405,7 @@
               canvas.height = h;
               const ctx = canvas.getContext("2d");
               ctx.drawImage(img, 0, 0, w, h);
-              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.84);
+              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
               resolve({
                 name: file.name,
                 type: "image/jpeg",
@@ -1384,14 +1443,16 @@
       }
 
       async function handleIncomingFiles(fileListObj) {
+        setErrorBanner(clientErrorBanner, "");
         const filesArr = Array.from(fileListObj);
         for (const f of filesArr) {
-          if (f.type && f.type.startsWith("image/")) {
+          const isImage = (f.type && f.type.startsWith("image/")) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+          if (isImage) {
             const processed = await compressImageFile(f);
             selectedFiles.push(processed);
           } else {
-            if (f.size > 7 * 1024 * 1024) {
-              showToast("⚠️ حجم الملف كبير جداً (الحد الأقصى 7 ميجابايت)");
+            if (f.size > 6 * 1024 * 1024) {
+              showToast("⚠️ حجم الملف كبير جداً (الحد الأقصى 6 ميجابايت)");
               continue;
             }
             const raw = await readRawFile(f);
@@ -1444,9 +1505,11 @@
         });
       }
 
-      // Submit order
+      // Submit order with clear diagnostics if Firebase rejects write
       printOrderForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        setErrorBanner(clientErrorBanner, "");
+
         if (selectedFiles.length === 0) {
           showToast("⚠️ من فضلك اختر صورة أو مستنداً أولاً");
           return;
@@ -1473,14 +1536,22 @@
         submitOrderBtn.textContent = "⏳ جاري الإرسال...";
 
         try {
-          const res = await fetch(`${DB_BASE}.json`, {
+          const res = await fetch(`${ORDERS_URL}.json`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
 
           if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
+            let errDetail = "";
+            try {
+              const errJson = await res.json();
+              errDetail = errJson && errJson.error ? errJson.error : "";
+            } catch (_) {}
+            if (res.status === 401 || res.status === 403 || /permission/i.test(errDetail)) {
+              throw new Error("تم رفض الإرسال من قاعدة البيانات (Permission Denied). تأكد من ضبط قواعد Firebase لتسمح بالكتابة على print_orders.");
+            }
+            throw new Error(`تعذر الإرسال (${res.status}) ${errDetail}`);
           }
 
           generatedOrderCode.textContent = `#${orderCode}`;
@@ -1495,7 +1566,8 @@
           copiesCountInput.value = 1;
           setColorMode("bw");
         } catch (err) {
-          alert("حدث خطأ أثناء الإرسال: " + err.message);
+          setErrorBanner(clientErrorBanner, "❌ " + err.message);
+          showToast("❌ تعذر إرسال الطلب");
         } finally {
           submitOrderBtn.disabled = false;
           submitOrderBtn.textContent = "🚀 إرسال الملفات للطباعة الآن";
@@ -1503,6 +1575,7 @@
       });
 
       sendAnotherBtn.addEventListener("click", () => {
+        setErrorBanner(clientErrorBanner, "");
         orderSuccessCard.classList.add("hidden");
         orderFormCard.classList.remove("hidden");
       });
@@ -1510,6 +1583,7 @@
       // Admin Auth & Navigation
       function openLoginModal() {
         unlockAudio();
+        syncAdminPinFromCloud();
         loginErrorMsg.textContent = "";
         adminPinInput.value = "";
         loginModal.classList.remove("hidden");
@@ -1552,7 +1626,7 @@
       function attemptAdminLogin() {
         unlockAudio();
         const entered = adminPinInput.value.trim();
-        if (entered === ADMIN_PASS) {
+        if (entered === currentAdminPin) {
           enterAdminDashboard();
         } else {
           loginErrorMsg.textContent = "الرمز غير صحيح، حاول مرة أخرى";
@@ -1569,14 +1643,70 @@
         }
       });
 
+      // Change Admin PIN Modal
+      openPinSettingsBtn.addEventListener("click", () => {
+        newAdminPinInput.value = "";
+        confirmAdminPinInput.value = "";
+        pinSettingsMsg.textContent = "";
+        pinSettingsMsg.style.color = "var(--rose-600)";
+        pinSettingsModal.classList.remove("hidden");
+        setTimeout(() => newAdminPinInput.focus(), 60);
+      });
+
+      cancelPinSettingsBtn.addEventListener("click", () => {
+        pinSettingsModal.classList.add("hidden");
+      });
+
+      savePinSettingsBtn.addEventListener("click", async () => {
+        const p1 = newAdminPinInput.value.trim();
+        const p2 = confirmAdminPinInput.value.trim();
+
+        if (p1.length < 4) {
+          pinSettingsMsg.style.color = "var(--rose-600)";
+          pinSettingsMsg.textContent = "يجب أن يتكون الرمز من 4 أحرف أو أرقام على الأقل";
+          return;
+        }
+        if (p1 !== p2) {
+          pinSettingsMsg.style.color = "var(--rose-600)";
+          pinSettingsMsg.textContent = "الرمزان غير متطابقين";
+          return;
+        }
+
+        currentAdminPin = p1;
+        localStorage.setItem(LOCAL_PIN_KEY, p1);
+
+        try {
+          await fetch(ADMIN_CONFIG_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(p1)
+          });
+        } catch (_) {}
+
+        pinSettingsMsg.style.color = "var(--emerald-600)";
+        pinSettingsMsg.textContent = "✓ تم حفظ رمز الإدارة الجديد بنجاح";
+        showToast("🔑 تم تغيير رمز سر الإدارة");
+        setTimeout(() => {
+          pinSettingsModal.classList.add("hidden");
+        }, 900);
+      });
+
       // Fetch & Render Orders
       async function fetchOrders() {
         try {
-          const res = await fetch(`${DB_BASE}.json`);
-          if (!res.ok) throw new Error("فشل الاتصال");
+          const res = await fetch(`${ORDERS_URL}.json`);
+          if (!res.ok) {
+            let errDetail = "";
+            try {
+              const j = await res.json();
+              errDetail = j && j.error ? j.error : "";
+            } catch (_) {}
+            throw new Error(errDetail || `HTTP ${res.status}`);
+          }
           const data = await res.json();
           liveStatusPill.textContent = "🟢 متصل مباشرة";
           liveStatusPill.style.color = "var(--emerald-600)";
+          setErrorBanner(adminErrorBanner, "");
 
           currentOrdersMap = data && typeof data === "object" ? data : {};
           const keys = Object.keys(currentOrdersMap);
@@ -1601,6 +1731,10 @@
         } catch (err) {
           liveStatusPill.textContent = "🔴 غير متصل";
           liveStatusPill.style.color = "var(--rose-600)";
+          setErrorBanner(
+            adminErrorBanner,
+            "⚠️ تعذر قراءة الطلبات من قاعدة البيانات: " + err.message + " (تأكد من صلاحيات القراءة والكتابة في Firebase Realtime Database)"
+          );
         }
       }
 
@@ -1634,10 +1768,17 @@
 
             const filesHtml = (order.files || [])
               .map((file, fIdx) => {
+                const isImg = file.type && file.type.startsWith("image/");
+                const miniThumb = isImg
+                  ? `<img src="${file.dataUrl}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;border:1px solid #cbd5e1;" />`
+                  : `<span style="font-size:18px;">📄</span>`;
                 return `
                   <div class="order-file-row">
                     <div class="order-file-header">
-                      <span class="order-file-title" title="${escapeHtml(file.name)}">📎 ${escapeHtml(file.name)}</span>
+                      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                        ${miniThumb}
+                        <span class="order-file-title" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
+                      </div>
                       <span style="font-size: 0.76rem; color: var(--slate-500);">${formatBytes(file.size)}</span>
                     </div>
                     <div class="order-file-btns">
@@ -1676,7 +1817,6 @@
           .join("");
       }
 
-      // Event delegation for order cards
       ordersGrid.addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -1689,7 +1829,7 @@
         if (action === "delete-one") {
           if (!confirm(`هل تريد حذف طلب "${order.customerName}"؟`)) return;
           try {
-            await fetch(`${DB_BASE}/${id}.json`, { method: "DELETE" });
+            await fetch(`${ORDERS_URL}/${id}.json`, { method: "DELETE" });
             delete currentOrdersMap[id];
             knownOrderIds.delete(id);
             renderOrders(currentOrdersMap);
@@ -1713,7 +1853,6 @@
         }
       });
 
-      // Delete All Orders
       deleteAllOrdersBtn.addEventListener("click", async () => {
         const count = Object.keys(currentOrdersMap).length;
         if (count === 0) {
@@ -1723,7 +1862,7 @@
         if (!confirm(`هل أنت متأكد من مسح جميع الطلبات (${count} طلب) نهائياً؟`)) return;
 
         try {
-          await fetch(`${DB_BASE}.json`, { method: "DELETE" });
+          await fetch(`${ORDERS_URL}.json`, { method: "DELETE" });
           currentOrdersMap = {};
           knownOrderIds.clear();
           renderOrders(currentOrdersMap);
@@ -1743,7 +1882,6 @@
         showToast("🔊 الصوت يعمل بنجاح!");
       });
 
-      // File Helpers
       function dataUrlToBlobUrl(dataUrl) {
         const parts = dataUrl.split(",");
         const mime = parts[0].match(/:(.*?);/)[1];
@@ -1857,7 +1995,6 @@
         if (activePreviewFile) printFileObject(activePreviewFile);
       });
 
-      // QR Poster
       qrPosterBtn.addEventListener("click", () => {
         const cleanUrl = window.location.href.split("?")[0];
         const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(cleanUrl)}`;
