@@ -3,1758 +3,1749 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مركز اونلاين لخدمات الدفع والخدمات التعليمية - بوابة الطباعة</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- خط القاهرة العربي من جوجل -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- مكتبة توليد باركود QR للعملاء -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <title>مركز اونلاين لخدمات الدفع والخدمات التعليمية - إرسال ملفات الطباعة</title>
   <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
     body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #f3e8ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
     }
-    /* تخصيص شريط التمرير */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+
+    /* Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 20px;
     }
-    ::-webkit-scrollbar-track {
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1.5px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1.5px solid #a7f3d0;
+    }
+
+    .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 640px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    .container.admin-wide {
+      max-width: 1120px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 26px 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Upload Zone */
+    .upload-box {
+      border: 2.5px dashed #818cf8;
+      background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--primary);
+      background: #e0e7ff;
+      transform: translateY(-2px);
+    }
+
+    .upload-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 15px 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);
+      margin-bottom: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .upload-box:hover .upload-cta-btn {
+      transform: scale(1.03);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.45);
+    }
+
+    .upload-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Selected Files Preview */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .file-item-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .file-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .file-meta {
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .remove-file-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Copies Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stepper-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stepper-btn:hover {
+      background: #eef2ff;
+      border-color: var(--primary);
+    }
+
+    .stepper-input {
+      flex: 1;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 11px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+    }
+
+    /* Color Choice Cards */
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .color-option {
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      cursor: pointer;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .color-option:hover {
+      border-color: #94a3b8;
+    }
+
+    .color-option.active-bw {
+      border-color: #1e293b;
       background: #f1f5f9;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+
+    .color-option.active-color {
+      border-color: #7c3aed;
+      background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+
+    .color-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
+
+    .swatch-bw {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f172a 50%, #cbd5e1 50%);
+      border: 2px solid #475569;
+      flex-shrink: 0;
+    }
+
+    .swatch-color {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    .color-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .color-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .check-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .color-option.active-bw .check-badge {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .color-option.active-color .check-badge {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    .selected-summary-pill {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.08rem;
+      border-radius: 16px;
+      margin-top: 6px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Success Box */
+    .success-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .order-code-box {
+      display: inline-block;
+      background: #eef2ff;
+      color: var(--primary);
+      border: 2px dashed #818cf8;
+      padding: 10px 24px;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 12px 0 18px;
+      letter-spacing: 1px;
+    }
+
+    /* Admin Dashboard */
+    .hidden {
+      display: none !important;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .admin-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .order-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s;
+    }
+
+    .order-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .order-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .customer-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .order-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge-bw {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .badge-color {
+      background: linear-gradient(135deg, #ede9fe, #fce7f3);
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .badge-copies {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .order-files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-file-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .order-file-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-file-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .order-file-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal-box.preview-box {
+      max-width: 820px;
+      text-align: right;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .preview-area {
+      width: 100%;
+      max-height: 68vh;
+      overflow: auto;
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .preview-area img {
+      max-width: 100%;
+      max-height: 62vh;
+      border-radius: 8px;
+    }
+
+    .preview-area iframe {
+      width: 100%;
+      height: 60vh;
+      border: none;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 520px) {
+      .color-grid {
+        grid-template-columns: 1fr;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      .order-file-btns {
+        grid-template-columns: 1fr 1fr;
       }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- الشريط العلوي للتطبيق -->
-  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="bg-amber-500 text-slate-950 p-2.5 rounded-2xl shadow-md">
-          <!-- أيقونة الطابعة -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-        </div>
-        <div>
-          <h1 id="shopTitleDisplay" class="text-base sm:text-xl font-extrabold tracking-tight text-white">
-            مركز اونلاين لخدمات الدفع والخدمات التعليمية
-          </h1>
-          <p class="text-xs text-slate-300 flex items-center gap-1.5">
-            <span id="connectionDot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-            <span id="connectionLabel">متصل أونلاين بقاعدة بيانات المركز</span>
-          </p>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🖨️</div>
+        <div class="brand-title">
+          <h1>مركز اونلاين لخدمات الدفع والخدمات التعليمية</h1>
+          <p>إرسال واستقبال ملفات والصور للطباعة الفورية</p>
         </div>
       </div>
-
-      <!-- أزرار التبديل بين واجهة العميل ولوحة الإدارة -->
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="btnCustomerView"
-          onclick="switchView('customer')"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow cursor-pointer"
-        >
-          إرسال ملف للطباعة
-        </button>
-        <button
-          type="button"
-          id="btnAdminView"
-          onclick="requestAdminView()"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>لوحة الكمبيوتر (الإدارة)</span>
-          <span id="newOrdersBadge" class="hidden bg-rose-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
-        </button>
+      <div class="nav-actions">
+        <button id="switchToClientBtn" class="btn btn-outline hidden" type="button">📤 صفحة العميل</button>
+        <button id="openAdminBtn" class="btn btn-primary" type="button">🔐 لوحة الإدارة</button>
       </div>
     </div>
   </header>
 
-  <!-- حاوية التنبيهات العائمة -->
-  <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- ==================== 1. واجهة العميل لإرسال الملفات ==================== -->
-    <section id="customerView" class="animate-fade-in max-w-2xl mx-auto">
-
-      <!-- بطاقة الترحيب -->
-      <div class="bg-gradient-to-l from-slate-900 to-slate-800 text-white rounded-2xl p-5 mb-6 shadow-md border border-slate-700">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-amber-400 mb-1">أرسل صورك ومستنداتك للطباعة فوراً</h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              اختر الصور أو ملفات PDF أو Word من هاتفك، حدد مواصفات الطباعة، وسنستقبلها مباشرة على جهاز الكمبيوتر في المركز مع إصدار رقم طلب فوري.
-            </p>
-          </div>
-          <div class="hidden sm:flex bg-slate-700/70 p-3 rounded-2xl text-amber-400 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-        </div>
+  <!-- Client View -->
+  <main id="clientView" class="container">
+    <div id="orderFormCard" class="card">
+      <div class="card-header">
+        <span class="hero-badge">⚡ إرسال سريع ومباشر للطباعة</span>
+        <h2>ارفع ملفاتك أو صورك للطباعة</h2>
+        <p>اختر الملفات، اكتب اسمك، حدد عدد النسخ ولون الطباعة</p>
       </div>
 
-      <!-- نموذج إرسال طلب الطباعة -->
-      <form id="uploadForm" onsubmit="handleOrderSubmit(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
-
-        <!-- بيانات العميل -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="customerName" class="block text-sm font-bold text-slate-700 mb-1.5">
-              اسم العميل <span class="text-slate-400 font-normal">(اختياري)</span>
-            </label>
-            <input
-              type="text"
-              id="customerName"
-              placeholder="مثال: محمود حسن"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition text-sm"
-            />
-          </div>
-          <div>
-            <label for="customerPhone" class="block text-sm font-bold text-slate-700 mb-1.5">
-              رقم الموبايل / واتساب <span class="text-slate-400 font-normal">(اختياري)</span>
-            </label>
-            <input
-              type="tel"
-              id="customerPhone"
-              placeholder="مثال: 01012345678"
-              dir="ltr"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition text-sm text-left"
-            />
-          </div>
-        </div>
-
-        <!-- منطقة رفع الملفات -->
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">
-            الملفات أو الصور المطلوب طباعتها <span class="text-rose-500">*</span>
-          </label>
-          <div
-            id="dropZone"
-            onclick="document.getElementById('fileInput').click()"
-            class="border-2 border-dashed border-slate-300 hover:border-amber-500 bg-slate-50 hover:bg-amber-50/40 rounded-2xl p-6 text-center cursor-pointer transition group"
-          >
-            <input
-              type="file"
-              id="fileInput"
-              multiple
-              accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"
-              class="hidden"
-              onchange="handleFilesSelected(this.files)"
-            />
-            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-            </div>
-            <p class="font-bold text-slate-800 text-base mb-1">اضغط هنا لاختيار الصور أو المستندات</p>
-            <p class="text-xs text-slate-500">
-              يدعم الصور (JPG, PNG, WEBP) وملفات PDF و Word وغيرها (الحد الأقصى 8 ميجابايت قبل الضغط التلقائي)
-            </p>
-          </div>
-
-          <!-- قائمة الملفات المختارة -->
-          <div id="selectedFilesList" class="mt-3 space-y-2"></div>
-        </div>
-
-        <!-- إعدادات الطباعة -->
-        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-4">
-          <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-            </svg>
-            <span>إعدادات الطباعة</span>
-          </h3>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div>
-              <label for="printColor" class="block text-xs font-bold text-slate-600 mb-1">لون الطباعة</label>
-              <select
-                id="printColor"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-amber-500 outline-none"
-              >
-                <option value="أبيض وأسود">أبيض وأسود</option>
-                <option value="ألوان">ألوان</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="paperSize" class="block text-xs font-bold text-slate-600 mb-1">مقاس الورق</label>
-              <select
-                id="paperSize"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-amber-500 outline-none"
-              >
-                <option value="A4">A4</option>
-                <option value="A3">A3</option>
-                <option value="صورة شخصية">صورة شخصية (Photo)</option>
-                <option value="A5">A5</option>
-                <option value="ورق كوشيه / مقوى">ورق كوشيه / مقوى</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="printSides" class="block text-xs font-bold text-slate-600 mb-1">طريقة الطباعة</label>
-              <select
-                id="printSides"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-amber-500 outline-none"
-              >
-                <option value="وجه واحد">وجه واحد</option>
-                <option value="وجهين">وجهين</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="copiesCount" class="block text-xs font-bold text-slate-600 mb-1">عدد النسخ</label>
-              <input
-                type="number"
-                id="copiesCount"
-                min="1"
-                max="500"
-                value="1"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center focus:border-amber-500 outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="printNotes" class="block text-xs font-bold text-slate-600 mb-1">ملاحظات إضافية (اختياري)</label>
-            <input
-              type="text"
-              id="printNotes"
-              placeholder="مثال: تغليف حراري، تكعيب سلك، طباعة صفحات محددة..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 outline-none"
-            />
-          </div>
-        </div>
-
-        <!-- زر إرسال الطلب -->
-        <button
-          type="submit"
-          id="submitBtn"
-          class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 font-extrabold text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-          <span id="submitBtnText">إرسال الملفات للطباعة الآن</span>
-        </button>
-      </form>
-
-      <!-- بطاقة تأكيد نجاح الإرسال -->
-      <div id="orderSuccessCard" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-500 p-6 sm:p-8 text-center space-y-4 animate-fade-in">
-        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h3 class="text-xl font-extrabold text-slate-900">تم إرسال ملفاتك بنجاح!</h3>
-        <p class="text-sm text-slate-600">
-          وصل طلبك إلى جهاز الكمبيوتر في المركز. احتفظ برقم الطلب التالي وأخبر به الموظف:
-        </p>
-        <div class="bg-slate-100 rounded-2xl py-3 px-6 inline-block border border-slate-200">
-          <span class="text-xs text-slate-500 block">رقم الطلب</span>
-          <span id="confirmedOrderCode" class="text-3xl font-black text-amber-600 tracking-wider">#1000</span>
-        </div>
-        <div class="pt-2">
-          <button
-            type="button"
-            onclick="resetCustomerForm()"
-            class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer"
-          >
-            إرسال ملفات أخرى
+      <form id="printOrderForm">
+        <!-- Upload Area -->
+        <div id="dropZone" class="upload-box">
+          <input id="fileInput" type="file" multiple accept="image/*,.pdf,.doc,.docx" class="hidden" />
+          <button type="button" id="triggerUploadBtn" class="upload-cta-btn">
+            <span>📁</span>
+            <span>اضغط هنا لاختيار الصور أو المستندات</span>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. لوحة تحكم المركز (الكمبيوتر) ==================== -->
-    <section id="adminView" class="hidden animate-fade-in space-y-6">
-
-      <!-- شريط أدوات الإدارة -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <span>الطلبات الواردة للطباعة</span>
-            <span id="totalOrdersCount" class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full font-bold">0 طلب</span>
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">يتم التحديث تلقائياً كل 4 ثوانٍ مع تنبيه صوتي عند وصول طلب جديد</p>
+          <div class="upload-hint">يدعم الصور (JPG, PNG) وملفات PDF و Word</div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- زر فحص الاتصال بقاعدة البيانات -->
-          <button
-            type="button"
-            id="btnTestConnection"
-            onclick="testDatabaseConnection()"
-            class="px-3.5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>🔌 فحص الاتصال</span>
-          </button>
+        <!-- Selected Files List -->
+        <div id="selectedFilesList" class="file-list hidden"></div>
 
-          <!-- زر باركود QR للعملاء -->
-          <button
-            type="button"
-            onclick="openQrModal()"
-            class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-            </svg>
-            <span>باركود QR</span>
-          </button>
-
-          <!-- زر تفعيل أو كتم التنبيه الصوتي -->
-          <button
-            type="button"
-            id="soundToggleBtn"
-            onclick="toggleNotificationSound()"
-            class="px-3.5 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span id="soundIcon">🔔</span>
-            <span id="soundText">الصوت مفعّل</span>
-          </button>
-
-          <!-- زر الإعدادات -->
-          <button
-            type="button"
-            onclick="openSettingsModal()"
-            class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>الإعدادات</span>
-          </button>
-
-          <!-- زر تحديث يدوي -->
-          <button
-            type="button"
-            onclick="loadOrders()"
-            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
-            title="تحديث القائمة الآن"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- بطاقة حالة الاتصال بقاعدة البيانات -->
-      <div id="storageModeBanner" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm">
-        <div class="flex items-start gap-2.5">
-          <span class="text-emerald-600 mt-0.5 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-          <div>
-            <p id="storageBannerTitle" class="font-bold text-emerald-900">متصل بقاعدة بيانات Firebase Realtime Database</p>
-            <p id="storageBannerDesc" class="text-xs text-emerald-800 mt-0.5">
-              المسار النشط: /print_orders.json — يتم ضغط الصور تلقائياً حتى 2000px للحفاظ على جودة الطباعة وسرعة الإرسال.
-            </p>
-          </div>
-        </div>
-        <span id="lastSyncTime" class="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full shrink-0">
-          بانتظار المزامنة...
-        </span>
-      </div>
-
-      <!-- شريط البحث والتصفية -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <input
-          type="text"
-          id="adminSearchInput"
-          oninput="renderAdminOrders()"
-          placeholder="ابحث باسم العميل أو رقم الطلب (#1234) أو رقم الهاتف..."
-          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 outline-none"
-        />
-
-        <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shrink-0 overflow-x-auto">
-          <button type="button" onclick="setAdminFilter('all')" id="filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition shrink-0 cursor-pointer">الكل</button>
-          <button type="button" onclick="setAdminFilter('new')" id="filter-new" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition shrink-0 cursor-pointer">جديد</button>
-          <button type="button" onclick="setAdminFilter('printing')" id="filter-printing" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition shrink-0 cursor-pointer">جاري الطباعة</button>
-          <button type="button" onclick="setAdminFilter('printed')" id="filter-printed" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition shrink-0 cursor-pointer">تم التسليم</button>
-        </div>
-      </div>
-
-      <!-- حاوية الطلبات -->
-      <div id="ordersContainer" class="grid grid-cols-1 gap-4"></div>
-    </section>
-  </main>
-
-  <!-- ==================== نافذة المعاينة الفورية للملفات ==================== -->
-  <div id="previewModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl animate-fade-in overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white shrink-0 gap-2">
-        <h3 id="previewModalTitle" class="font-bold text-sm truncate max-w-md">معاينة الملف</h3>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="previewPrintBtn"
-            class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>🖨️ طباعة مباشرة</span>
-          </button>
-          <button
-            type="button"
-            id="previewStandaloneBtn"
-            class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>↗️ فتح في نافذة مستقلة</span>
-          </button>
-          <button
-            type="button"
-            id="previewDownloadBtn"
-            class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>⬇️ تحميل</span>
-          </button>
-          <button type="button" onclick="closePreviewModal()" class="text-slate-300 hover:text-white p-1.5 text-lg font-bold cursor-pointer">✕</button>
-        </div>
-      </div>
-      <div id="previewModalBody" class="flex-1 bg-slate-100 flex items-center justify-center overflow-auto p-4"></div>
-    </div>
-  </div>
-
-  <!-- ==================== نافذة رمز الدخول للوحة الإدارة (PIN) ==================== -->
-  <div id="pinModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">دخول لوحة الكمبيوتر</h3>
-        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">✕</button>
-      </div>
-      <p class="text-xs text-slate-500">
-        أدخل الرمز السري للوصول إلى ملفات العملاء وطباعتها (الرمز الافتراضي: <strong class="text-slate-800">1234</strong>)
-      </p>
-      <input
-        type="password"
-        id="pinInput"
-        maxlength="12"
-        placeholder="أدخل الرمز السري..."
-        onkeydown="if(event.key==='Enter') verifyPin()"
-        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold tracking-widest focus:border-amber-500 outline-none"
-      />
-      <div class="flex gap-2">
-        <button type="button" onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">دخول</button>
-        <button type="button" onclick="closePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== نافذة باركود QR للعملاء ==================== -->
-  <div id="qrModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in text-center space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">باركود QR للعملاء</h3>
-        <button type="button" onclick="document.getElementById('qrModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">✕</button>
-      </div>
-      <p class="text-xs text-slate-600">
-        اطبع هذه البطاقة وعلقها أمام العملاء؛ عند مسح الكود بكاميرا الهاتف ستفتح صفحة إرسال الملفات للطباعة فوراً:
-      </p>
-
-      <div id="printableQrArea" class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-6 flex flex-col items-center justify-center space-y-3">
-        <p class="font-extrabold text-base text-slate-900" id="qrShopName">مركز اونلاين لخدمات الدفع والخدمات التعليمية</p>
-        <div id="qrcodeBox" class="bg-white p-3 rounded-xl shadow-sm"></div>
-        <p class="text-xs font-bold text-amber-700">امسح الكود بكاميرا الهاتف لإرسال ملفاتك للطباعة</p>
-        <p id="qrUrlText" class="text-[11px] text-slate-400 break-all max-w-xs" dir="ltr"></p>
-      </div>
-
-      <div class="flex gap-2 justify-center pt-1">
-        <button type="button" onclick="copyShopLink()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer">نسخ الرابط</button>
-        <button type="button" onclick="printQrPoster()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition cursor-pointer">طباعة الملصق</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== نافذة الإعدادات ==================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl animate-fade-in space-y-5 my-8">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-extrabold text-lg text-slate-900">إعدادات المركز وقاعدة البيانات</h3>
-        <button type="button" onclick="document.getElementById('settingsModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">✕</button>
-      </div>
-
-      <div class="space-y-4 text-sm">
-        <div>
-          <label for="settingShopName" class="block font-bold text-slate-700 mb-1">اسم المركز</label>
-          <input type="text" id="settingShopName" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 outline-none" />
-        </div>
-
-        <div>
-          <label for="settingAdminPin" class="block font-bold text-slate-700 mb-1">الرمز السري للوحة الإدارة (PIN)</label>
-          <input type="text" id="settingAdminPin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 outline-none" />
-        </div>
-
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-          <label for="settingFirebaseUrl" class="block font-bold text-slate-800">رابط قاعدة بيانات Firebase Realtime Database</label>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            الرابط الأساسي المربوط بالنظام:
-          </p>
+        <!-- Customer Name -->
+        <div class="form-group">
+          <label class="form-label" for="customerName">👤 اسم العميل</label>
           <input
-            type="url"
-            id="settingFirebaseUrl"
-            dir="ltr"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono focus:border-amber-500 outline-none"
+            id="customerName"
+            type="text"
+            class="form-input"
+            placeholder="اكتب اسمك هنا..."
+            required
           />
         </div>
-      </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-        <button type="button" onclick="document.getElementById('settingsModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
-        <button type="button" onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm cursor-pointer">حفظ الإعدادات</button>
+        <!-- Copies Count -->
+        <div class="form-group">
+          <label class="form-label" for="copiesCount">🔢 عدد النسخ</label>
+          <div class="stepper">
+            <button type="button" id="decCopiesBtn" class="stepper-btn">−</button>
+            <input id="copiesCount" type="number" class="stepper-input" value="1" min="1" max="500" required />
+            <button type="button" id="incCopiesBtn" class="stepper-btn">+</button>
+          </div>
+        </div>
+
+        <!-- Print Color Mode -->
+        <div class="form-group">
+          <label class="form-label">🎨 لون الطباعة</label>
+          <div class="color-grid">
+            <div id="optBW" class="color-option active-bw" role="button" tabindex="0">
+              <div class="color-option-left">
+                <div class="swatch-bw"></div>
+                <div>
+                  <div class="color-title">أبيض وأسود</div>
+                  <div class="color-sub">طباعة عادية</div>
+                </div>
+              </div>
+              <div class="check-badge">✓</div>
+            </div>
+
+            <div id="optColor" class="color-option" role="button" tabindex="0">
+              <div class="color-option-left">
+                <div class="swatch-color"></div>
+                <div>
+                  <div class="color-title">ألوان</div>
+                  <div class="color-sub">طباعة ملونة</div>
+                </div>
+              </div>
+              <div class="check-badge">✓</div>
+            </div>
+          </div>
+          <div id="colorSummaryPill" class="selected-summary-pill">
+            الاختيار الحالي: ⬛ أبيض وأسود
+          </div>
+        </div>
+
+        <button id="submitOrderBtn" type="submit" class="btn btn-primary submit-btn">
+          🚀 إرسال للطباعة الآن
+        </button>
+      </form>
+    </div>
+
+    <!-- Success View -->
+    <div id="orderSuccessCard" class="card success-card hidden">
+      <div class="success-icon">✓</div>
+      <h2>تم إرسال ملفاتك بنجاح!</h2>
+      <p style="color: var(--muted); margin-top: 6px;">توجه للكاشير للاستلام برقم الطلب أو باسمك</p>
+      <div id="generatedOrderCode" class="order-code-box">#0000</div>
+      <div id="successDetails" style="font-size: 0.92rem; color: var(--text); margin-bottom: 22px; font-weight: 700;"></div>
+      <button id="sendAnotherBtn" type="button" class="btn btn-primary" style="width: 100%; padding: 14px;">
+        ➕ إرسال ملفات جديدة
+      </button>
+    </div>
+  </main>
+
+  <!-- Admin View -->
+  <section id="adminView" class="container admin-wide hidden">
+    <div class="admin-toolbar">
+      <div class="admin-stats">
+        <div class="stat-pill">📋 إجمالي الطلبات: <span id="totalOrdersCount">0</span></div>
+        <div class="stat-pill" id="liveStatusPill" style="color: #059669;">🟢 متصل</div>
+      </div>
+      <div class="admin-actions">
+        <button id="testSoundBtn" type="button" class="btn btn-outline btn-sm">🔊 تجربة الصوت</button>
+        <button id="refreshOrdersBtn" type="button" class="btn btn-outline btn-sm">🔄 تحديث الآن</button>
+        <button id="qrPosterBtn" type="button" class="btn btn-success btn-sm">📱 باركود المحل</button>
+        <button id="deleteAllOrdersBtn" type="button" class="btn btn-danger btn-sm">🗑️ مسح الكل</button>
+      </div>
+    </div>
+
+    <div id="ordersEmptyState" class="card" style="text-align: center; padding: 48px 20px;">
+      <div style="font-size: 46px; margin-bottom: 10px;">📭</div>
+      <h3>لا توجد طلبات طباعة حالياً</h3>
+      <p style="color: var(--muted); margin-top: 6px;">سيظهر أي طلب جديد هنا تلقائياً مع تنبيه صوتي فور إرساله</p>
+    </div>
+
+    <div id="ordersGrid" class="orders-grid"></div>
+  </section>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="font-size: 38px; margin-bottom: 8px;">🔐</div>
+      <div class="modal-title">دخول لوحة الإدارة</div>
+      <div class="modal-desc">أدخل رمز الدخول الخاص بالإدارة</div>
+      <input
+        id="adminPinInput"
+        type="password"
+        inputmode="numeric"
+        class="form-input"
+        style="text-align: center; font-size: 1.3rem; letter-spacing: 6px; margin-bottom: 12px;"
+        placeholder="••••"
+      />
+      <div id="loginErrorMsg" style="color: var(--danger); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; min-height: 20px;"></div>
+      <div style="display: flex; gap: 10px;">
+        <button id="cancelLoginBtn" type="button" class="btn btn-outline" style="flex: 1;">إلغاء</button>
+        <button id="confirmLoginBtn" type="button" class="btn btn-primary" style="flex: 1;">دخول</button>
       </div>
     </div>
   </div>
 
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-box preview-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <div id="previewFileTitle" class="modal-title" style="margin: 0;">معاينة الملف</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="previewOpenTabBtn" type="button" class="btn btn-outline btn-sm">↗️ نافذة مستقلة</button>
+          <button id="previewDownloadBtn" type="button" class="btn btn-success btn-sm">⬇️ تحميل</button>
+          <button id="previewPrintBtn" type="button" class="btn btn-primary btn-sm">🖨️ طباعة</button>
+          <button id="closePreviewBtn" type="button" class="btn btn-danger btn-sm">✕ إغلاق</button>
+        </div>
+      </div>
+      <div id="previewContentArea" class="preview-area"></div>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">📱 باركود إرسال الملفات للعملاء</div>
+      <div class="modal-desc">اطبع هذا الباركود وعلّقه في المحل ليمسحه العميل بكاميرا الموبايل</div>
+      <div id="qrImageWrap" style="margin: 14px auto; padding: 14px; background: #f8fafc; border-radius: 16px; display: inline-block;"></div>
+      <div id="qrUrlText" style="font-size: 0.78rem; color: var(--muted); word-break: break-all; margin-bottom: 16px;"></div>
+      <div style="display: flex; gap: 10px;">
+        <button id="closeQrBtn" type="button" class="btn btn-outline" style="flex: 1;">إغلاق</button>
+        <button id="printQrBtn" type="button" class="btn btn-primary" style="flex: 1;">🖨️ طباعة البوستر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
   <script>
-    // ==================== الثوابت والإعدادات ====================
-    const DEFAULT_FIREBASE_URL = 'https://shareholder-48f1e-default-rtdb.europe-west1.firebasedatabase.app';
-    const APP_CONFIG_KEY = 'print_shop_online_config_v3';
-    const LOCAL_ORDERS_KEY = 'print_shop_online_local_orders_v3';
-    const MAX_FILE_BYTES_BEFORE_COMPRESSION = 8 * 1024 * 1024; // 8 MB حد أقصى قبل المعالجة
-    const MAX_IMAGE_DIMENSION = 2000; // أقصى بعد للصورة (2000px) للحفاظ على جودة الطباعة العالية
+    (function () {
+      const DB_BASE = "https://shareholder-48f1e-default-rtdb.europe-west1.firebasedatabase.app/print_orders";
+      const ADMIN_PASS = "1234";
 
-    let appConfig = {
-      shopName: 'مركز اونلاين لخدمات الدفع والخدمات التعليمية',
-      adminPin: '1234',
-      firebaseUrl: DEFAULT_FIREBASE_URL
-    };
+      let selectedFiles = [];
+      let selectedColorMode = "bw"; // "bw" or "color"
+      let isAdminAuthenticated = false;
+      let pollTimer = null;
+      let knownOrderIds = new Set();
+      let isFirstAdminLoad = true;
+      let currentOrdersMap = {};
+      let activePreviewFile = null;
 
-    let selectedFiles = [];
-    let allOrders = [];
-    let currentFilter = 'all';
-    let isAdminUnlocked = false;
-    let pollTimer = null;
-    let knownOrderIds = new Set();
-    let isFirstLoad = true;
-    let soundEnabled = true;
+      // DOM Elements
+      const clientView = document.getElementById("clientView");
+      const adminView = document.getElementById("adminView");
+      const openAdminBtn = document.getElementById("openAdminBtn");
+      const switchToClientBtn = document.getElementById("switchToClientBtn");
 
-    // ==================== تهيئة التطبيق عند التحميل ====================
-    function initApp() {
-      try {
-        const savedConfig = localStorage.getItem(APP_CONFIG_KEY);
-        if (savedConfig) {
-          const parsed = JSON.parse(savedConfig);
-          appConfig = {
-            shopName: parsed.shopName || appConfig.shopName,
-            adminPin: parsed.adminPin || appConfig.adminPin,
-            firebaseUrl: parsed.firebaseUrl || DEFAULT_FIREBASE_URL
-          };
-        }
-      } catch (err) {
-        console.error('فشل تحميل الإعدادات المحلية:', err);
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("fileInput");
+      const triggerUploadBtn = document.getElementById("triggerUploadBtn");
+      const selectedFilesList = document.getElementById("selectedFilesList");
+      const printOrderForm = document.getElementById("printOrderForm");
+      const customerNameInput = document.getElementById("customerName");
+      const copiesCountInput = document.getElementById("copiesCount");
+      const decCopiesBtn = document.getElementById("decCopiesBtn");
+      const incCopiesBtn = document.getElementById("incCopiesBtn");
+      const optBW = document.getElementById("optBW");
+      const optColor = document.getElementById("optColor");
+      const colorSummaryPill = document.getElementById("colorSummaryPill");
+      const submitOrderBtn = document.getElementById("submitOrderBtn");
+
+      const orderFormCard = document.getElementById("orderFormCard");
+      const orderSuccessCard = document.getElementById("orderSuccessCard");
+      const generatedOrderCode = document.getElementById("generatedOrderCode");
+      const successDetails = document.getElementById("successDetails");
+      const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+
+      const loginModal = document.getElementById("loginModal");
+      const adminPinInput = document.getElementById("adminPinInput");
+      const loginErrorMsg = document.getElementById("loginErrorMsg");
+      const cancelLoginBtn = document.getElementById("cancelLoginBtn");
+      const confirmLoginBtn = document.getElementById("confirmLoginBtn");
+
+      const totalOrdersCount = document.getElementById("totalOrdersCount");
+      const liveStatusPill = document.getElementById("liveStatusPill");
+      const ordersGrid = document.getElementById("ordersGrid");
+      const ordersEmptyState = document.getElementById("ordersEmptyState");
+      const testSoundBtn = document.getElementById("testSoundBtn");
+      const refreshOrdersBtn = document.getElementById("refreshOrdersBtn");
+      const qrPosterBtn = document.getElementById("qrPosterBtn");
+      const deleteAllOrdersBtn = document.getElementById("deleteAllOrdersBtn");
+
+      const previewModal = document.getElementById("previewModal");
+      const previewFileTitle = document.getElementById("previewFileTitle");
+      const previewContentArea = document.getElementById("previewContentArea");
+      const previewOpenTabBtn = document.getElementById("previewOpenTabBtn");
+      const previewDownloadBtn = document.getElementById("previewDownloadBtn");
+      const previewPrintBtn = document.getElementById("previewPrintBtn");
+      const closePreviewBtn = document.getElementById("closePreviewBtn");
+
+      const qrModal = document.getElementById("qrModal");
+      const qrImageWrap = document.getElementById("qrImageWrap");
+      const qrUrlText = document.getElementById("qrUrlText");
+      const closeQrBtn = document.getElementById("closeQrBtn");
+      const printQrBtn = document.getElementById("printQrBtn");
+
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 3200);
       }
 
-      document.getElementById('shopTitleDisplay').textContent = appConfig.shopName;
-      updateConnectionStatusUI(true);
-      setupDragAndDrop();
-
-      // دعم الدخول المباشر للوحة الإدارة عبر ?admin=1
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('admin') === '1') {
-        requestAdminView();
-      }
-    }
-
-    function getCleanFirebaseBase() {
-      const url = (appConfig.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
-      return url;
-    }
-
-    function updateConnectionStatusUI(isOnline, customMessage = '') {
-      const dot = document.getElementById('connectionDot');
-      const label = document.getElementById('connectionLabel');
-      const banner = document.getElementById('storageModeBanner');
-      const bannerTitle = document.getElementById('storageBannerTitle');
-      const bannerDesc = document.getElementById('storageBannerDesc');
-
-      if (isOnline) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse';
-        label.textContent = customMessage || 'متصل أونلاين بقاعدة بيانات المركز';
-        banner.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm';
-        bannerTitle.className = 'font-bold text-emerald-900';
-        bannerTitle.textContent = customMessage || 'متصل بقاعدة بيانات Firebase Realtime Database';
-        bannerDesc.className = 'text-xs text-emerald-800 mt-0.5';
-        bannerDesc.textContent = 'المسار النشط: /print_orders.json — يتم ضغط الصور تلقائياً حتى 2000px مع الحفاظ على جودة الطباعة.';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400 inline-block';
-        label.textContent = customMessage || 'تنبيه في الاتصال بقاعدة البيانات';
-        banner.className = 'bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm';
-        bannerTitle.className = 'font-bold text-rose-900';
-        bannerTitle.textContent = customMessage || 'تعذر الاتصال أو الكتابة في قاعدة البيانات';
-        bannerDesc.className = 'text-xs text-rose-800 mt-0.5';
-        bannerDesc.textContent = 'تأكد من صلاحيات القراءة والكتابة (.read / .write) في Firebase Rules لمسار print_orders أو اضغط "فحص الاتصال".';
-      }
-    }
-
-    // ==================== التنبيهات العائمة والصوت ====================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const palette = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 text-white'
-      };
-      toast.className = `${palette[type] || palette.info} px-4 py-3 rounded-xl shadow-lg text-sm font-bold flex items-center justify-between gap-3 pointer-events-auto animate-fade-in`;
-      toast.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" onclick="this.parentElement.remove()" class="text-white/80 hover:text-white cursor-pointer">✕</button>`;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        if (toast.parentElement) toast.remove();
-      }, 5000);
-    }
-
-    function playNotificationSound() {
-      if (!soundEnabled) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        const ctx = new AudioContextClass();
-        const now = ctx.currentTime;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(659.25, now); // E5
-        osc.frequency.setValueAtTime(987.77, now + 0.13); // B5
-
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.42);
-      } catch (err) {
-        console.warn('تعذر تشغيل الصوت تلقائياً:', err);
-      }
-    }
-
-    function toggleNotificationSound() {
-      soundEnabled = !soundEnabled;
-      const btn = document.getElementById('soundToggleBtn');
-      const icon = document.getElementById('soundIcon');
-      const text = document.getElementById('soundText');
-
-      if (soundEnabled) {
-        btn.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer';
-        icon.textContent = '🔔';
-        text.textContent = 'الصوت مفعّل';
-        playNotificationSound();
-      } else {
-        btn.className = 'px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer';
-        icon.textContent = '🔕';
-        text.textContent = 'الصوت مكتوم';
-      }
-    }
-
-    // ==================== التنقل والتحقق من رمز الدخول ====================
-    function switchView(viewName) {
-      const customerView = document.getElementById('customerView');
-      const adminView = document.getElementById('adminView');
-      const btnCustomer = document.getElementById('btnCustomerView');
-      const btnAdmin = document.getElementById('btnAdminView');
-
-      if (viewName === 'customer') {
-        customerView.classList.remove('hidden');
-        adminView.classList.add('hidden');
-        btnCustomer.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow cursor-pointer';
-        btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer';
-        if (pollTimer) {
-          clearInterval(pollTimer);
-          pollTimer = null;
-        }
-      } else {
-        customerView.classList.add('hidden');
-        adminView.classList.remove('hidden');
-        btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow flex items-center gap-1.5 cursor-pointer';
-        btnCustomer.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer';
-
-        isFirstLoad = true;
-        loadOrders();
-        if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(loadOrders, 4000);
-      }
-    }
-
-    function requestAdminView() {
-      if (isAdminUnlocked || !appConfig.adminPin) {
-        switchView('admin');
-      } else {
-        document.getElementById('pinInput').value = '';
-        document.getElementById('pinModal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('pinInput').focus(), 100);
-      }
-    }
-
-    function closePinModal() {
-      document.getElementById('pinModal').classList.add('hidden');
-    }
-
-    function verifyPin() {
-      const enteredPin = document.getElementById('pinInput').value.trim();
-      if (enteredPin === appConfig.adminPin) {
-        isAdminUnlocked = true;
-        closePinModal();
-        switchView('admin');
-      } else {
-        showToast('الرمز السري غير صحيح. الرمز الافتراضي هو 1234', 'error');
-      }
-    }
-
-    // ==================== السحب والإفلات وضغط الصور الذكي ====================
-    function setupDragAndDrop() {
-      const dropZone = document.getElementById('dropZone');
-      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, e => {
-          e.preventDefault();
-          e.stopPropagation();
-        });
-      });
-
-      dropZone.addEventListener('dragover', () => {
-        dropZone.classList.add('border-amber-500', 'bg-amber-50');
-      });
-
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-amber-500', 'bg-amber-50');
-      });
-
-      dropZone.addEventListener('drop', e => {
-        dropZone.classList.remove('border-amber-500', 'bg-amber-50');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          handleFilesSelected(e.dataTransfer.files);
-        }
-      });
-    }
-
-    async function handleFilesSelected(fileList) {
-      const files = Array.from(fileList || []);
-      for (const file of files) {
-        if (file.size > MAX_FILE_BYTES_BEFORE_COMPRESSION) {
-          showToast(`الملف "${file.name}" أكبر من 8 ميجابايت. يرجى اختيار ملف أصغر.`, 'error');
-          continue;
-        }
+      // Web Audio API Notification Sound (No external audio file required)
+      let audioCtx = null;
+      function unlockAudio() {
         try {
-          const processedFile = await compressAndPrepareFile(file);
-          selectedFiles.push(processedFile);
-        } catch (err) {
-          console.error('خطأ أثناء معالجة الملف:', err);
-          showToast(`تعذر قراءة الملف "${file.name}"`, 'error');
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch (e) {}
+      }
+
+      function playNotificationSound() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+
+          // Two-tone pleasant chime
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.16 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      // Color selection logic
+      function setColorMode(mode) {
+        selectedColorMode = mode;
+        if (mode === "bw") {
+          optBW.classList.add("active-bw");
+          optColor.classList.remove("active-color");
+          colorSummaryPill.innerHTML = "الاختيار الحالي: ⬛ <strong>أبيض وأسود</strong>";
+        } else {
+          optColor.classList.add("active-color");
+          optBW.classList.remove("active-bw");
+          colorSummaryPill.innerHTML = "الاختيار الحالي: 🌈 <strong>ألوان</strong>";
         }
       }
-      document.getElementById('fileInput').value = '';
-      renderSelectedFiles();
-    }
 
-    /**
-     * ضغط الصور تلقائياً حتى أقصى بعد 2000px مع الحفاظ على جودة طباعة ممتازة وتقليل حجم البيانات
-     */
-    function compressAndPrepareFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('فشل قراءة الملف من الجهاز'));
-        reader.onload = () => {
-          const rawDataUrl = reader.result;
-          const isImage = file.type.startsWith('image/') && !file.type.includes('gif') && !file.type.includes('svg');
+      optBW.addEventListener("click", () => setColorMode("bw"));
+      optColor.addEventListener("click", () => setColorMode("color"));
 
-          if (!isImage) {
-            resolve({
-              id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-              name: file.name,
-              type: file.type || 'application/octet-stream',
-              size: file.size,
-              dataUrl: rawDataUrl
-            });
-            return;
-          }
+      // Copies stepper
+      decCopiesBtn.addEventListener("click", () => {
+        const val = Math.max(1, (parseInt(copiesCountInput.value, 10) || 1) - 1);
+        copiesCountInput.value = val;
+      });
+      incCopiesBtn.addEventListener("click", () => {
+        const val = Math.min(500, (parseInt(copiesCountInput.value, 10) || 1) + 1);
+        copiesCountInput.value = val;
+      });
 
-          const img = new Image();
-          img.onload = () => {
-            try {
-              let width = img.width;
-              let height = img.height;
+      // File upload & compression
+      triggerUploadBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
 
-              if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
-                if (width >= height) {
-                  height = Math.round((height * MAX_IMAGE_DIMENSION) / width);
-                  width = MAX_IMAGE_DIMENSION;
+      dropZone.addEventListener("click", () => fileInput.click());
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("dragover");
+      });
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleIncomingFiles(e.dataTransfer.files);
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files.length) {
+          handleIncomingFiles(e.target.files);
+          fileInput.value = "";
+        }
+      });
+
+      function compressImageFile(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const MAX_DIM = 2000;
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_DIM || h > MAX_DIM) {
+                if (w > h) {
+                  h = Math.round((h * MAX_DIM) / w);
+                  w = MAX_DIM;
                 } else {
-                  width = Math.round((width * MAX_IMAGE_DIMENSION) / height);
-                  height = MAX_IMAGE_DIMENSION;
+                  w = Math.round((w * MAX_DIM) / h);
+                  h = MAX_DIM;
                 }
               }
-
-              const canvas = document.createElement('canvas');
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext('2d');
-              ctx.imageSmoothingEnabled = true;
-              ctx.imageSmoothingQuality = 'high';
-              ctx.drawImage(img, 0, 0, width, height);
-
-              // جودة 0.85 توفر وضوحاً عالياً للطباعة مع تقليل حجم Base64 بشكل كبير
-              const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-              const approxBytes = Math.round((compressedDataUrl.length * 3) / 4);
-
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.84);
               resolve({
-                id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-                name: file.name.replace(/\.(png|webp|heic|heif)$/i, '.jpg'),
-                type: 'image/jpeg',
-                size: approxBytes,
+                name: file.name,
+                type: "image/jpeg",
+                size: Math.round((compressedDataUrl.length * 3) / 4),
                 dataUrl: compressedDataUrl
               });
-            } catch (canvasErr) {
-              console.warn('استخدام الصورة الأصلية لعدم دعم الكانفاس:', canvasErr);
+            };
+            img.onerror = function () {
               resolve({
-                id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
                 name: file.name,
-                type: file.type,
+                type: file.type || "application/octet-stream",
                 size: file.size,
-                dataUrl: rawDataUrl
+                dataUrl: ev.target.result
               });
-            }
+            };
+            img.src = ev.target.result;
           };
+          reader.readAsDataURL(file);
+        });
+      }
 
-          img.onerror = () => {
+      function readRawFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () =>
             resolve({
-              id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
               name: file.name,
-              type: file.type,
+              type: file.type || "application/octet-stream",
               size: file.size,
-              dataUrl: rawDataUrl
+              dataUrl: reader.result
             });
-          };
-
-          img.src = rawDataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderSelectedFiles() {
-      const container = document.getElementById('selectedFilesList');
-      container.innerHTML = '';
-
-      selectedFiles.forEach((file, index) => {
-        const isImg = file.type && file.type.startsWith('image/');
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5 animate-fade-in';
-        row.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            ${isImg
-              ? `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="w-11 h-11 rounded-lg object-cover border border-slate-300 shrink-0" />`
-              : `<div class="w-11 h-11 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-xs shrink-0">${getFileExt(file.name)}</div>`
-            }
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(file.name)}</p>
-              <p class="text-xs text-slate-500">${formatFileSize(file.size)}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onclick="removeSelectedFile(${index})"
-            class="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer"
-            title="حذف الملف"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </button>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function removeSelectedFile(index) {
-      selectedFiles.splice(index, 1);
-      renderSelectedFiles();
-    }
-
-    // ==================== إرسال الطلب إلى قاعدة البيانات ====================
-    async function handleOrderSubmit(event) {
-      event.preventDefault();
-
-      if (selectedFiles.length === 0) {
-        showToast('يرجى اختيار صورة أو ملف واحد على الأقل قبل الإرسال', 'error');
-        return;
-      }
-
-      const rawName = document.getElementById('customerName').value.trim();
-      const phone = document.getElementById('customerPhone').value.trim();
-      const customerName = rawName || (phone ? `عميل (${phone})` : 'عميل المركز');
-      const orderCode = '#' + Math.floor(1000 + Math.random() * 9000);
-
-      const orderPayload = {
-        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        code: orderCode,
-        customerName,
-        customerPhone: phone,
-        printColor: document.getElementById('printColor').value,
-        paperSize: document.getElementById('paperSize').value,
-        printSides: document.getElementById('printSides').value,
-        copiesCount: Math.max(1, parseInt(document.getElementById('copiesCount').value, 10) || 1),
-        notes: document.getElementById('printNotes').value.trim(),
-        status: 'new',
-        createdAt: new Date().toISOString(),
-        files: selectedFiles
-      };
-
-      const submitBtn = document.getElementById('submitBtn');
-      const submitBtnText = document.getElementById('submitBtnText');
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-      submitBtnText.textContent = 'جاري إرسال الطلب...';
-
-      try {
-        await saveOrder(orderPayload);
-        document.getElementById('uploadForm').classList.add('hidden');
-        document.getElementById('confirmedOrderCode').textContent = orderCode;
-        document.getElementById('orderSuccessCard').classList.remove('hidden');
-        showToast('تم إرسال طلب الطباعة بنجاح!', 'success');
-      } catch (err) {
-        console.error('فشل إرسال الطلب:', err);
-        showToast(err.message || 'تعذر إرسال الطلب إلى قاعدة البيانات', 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-        submitBtnText.textContent = 'إرسال الملفات للطباعة الآن';
-      }
-    }
-
-    function resetCustomerForm() {
-      selectedFiles = [];
-      renderSelectedFiles();
-      document.getElementById('printNotes').value = '';
-      document.getElementById('copiesCount').value = '1';
-      document.getElementById('orderSuccessCard').classList.add('hidden');
-      document.getElementById('uploadForm').classList.remove('hidden');
-    }
-
-    // ==================== عمليات قاعدة البيانات مع رسائل خطأ واضحة ====================
-    async function saveOrder(order) {
-      const baseUrl = getCleanFirebaseBase();
-      if (!baseUrl) {
-        throw new Error('رابط قاعدة بيانات Firebase غير محدد');
-      }
-
-      const endpoint = `${baseUrl}/print_orders/${encodeURIComponent(order.id)}.json`;
-      let response;
-      try {
-        response = await fetch(endpoint, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(order)
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
         });
-      } catch (networkErr) {
-        throw new Error('تعذر الوصول إلى السيرفر. تحقق من اتصال الإنترنت أو رابط قاعدة البيانات.');
       }
 
-      if (!response.ok) {
-        let errorText = '';
-        try {
-          errorText = await response.text();
-        } catch (_) {}
-
-        if (response.status === 401 || response.status === 403) {
-          throw new Error('تم رفض الإرسال بسبب صلاحيات قاعدة البيانات (Permission Denied). راجع قواعد Firebase.');
-        }
-        if (response.status === 413 || /too big|payload/i.test(errorText)) {
-          throw new Error('حجم الملفات المرسلة كبير جداً. قلل عدد الملفات أو اختر صوراً أصغر.');
-        }
-        throw new Error(`فشل حفظ الطلب (رمز الخطأ ${response.status})${errorText ? ': ' + errorText.slice(0, 120) : ''}`);
-      }
-
-      // نسخة احتياطية محلية في حال فتح لوحة الإدارة على نفس الجهاز
-      try {
-        const localList = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || '[]');
-        localList.unshift(order);
-        localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(localList.slice(0, 30)));
-      } catch (_) {}
-    }
-
-    async function loadOrders() {
-      const baseUrl = getCleanFirebaseBase();
-      const syncEl = document.getElementById('lastSyncTime');
-
-      try {
-        const response = await fetch(`${baseUrl}/print_orders.json`);
-        if (!response.ok) {
-          if (response.status === 401 || response.status === 403) {
-            updateConnectionStatusUI(false, 'رفض صلاحيات القراءة من Firebase (Permission Denied)');
+      async function handleIncomingFiles(fileListObj) {
+        const filesArr = Array.from(fileListObj);
+        for (const f of filesArr) {
+          if (f.type && f.type.startsWith("image/")) {
+            const processed = await compressImageFile(f);
+            selectedFiles.push(processed);
           } else {
-            updateConnectionStatusUI(false, `خطأ في جلب الطلبات (${response.status})`);
-          }
-          return;
-        }
-
-        const rawData = await response.json();
-        updateConnectionStatusUI(true);
-
-        let ordersList = [];
-        if (rawData && typeof rawData === 'object') {
-          ordersList = Object.values(rawData).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        }
-
-        let detectedNewOrder = false;
-        ordersList.forEach(order => {
-          if (order && order.id && !knownOrderIds.has(order.id)) {
-            if (!isFirstLoad && order.status === 'new') {
-              detectedNewOrder = true;
+            if (f.size > 7 * 1024 * 1024) {
+              showToast("⚠️ حجم الملف كبير جداً (الحد الأقصى 7 ميجابايت)");
+              continue;
             }
-            knownOrderIds.add(order.id);
+            const raw = await readRawFile(f);
+            selectedFiles.push(raw);
           }
-        });
-
-        if (detectedNewOrder) {
-          playNotificationSound();
-          showToast('🔔 وصل طلب طباعة جديد الآن!', 'success');
         }
-
-        isFirstLoad = false;
-        allOrders = ordersList;
-
-        if (syncEl) {
-          const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          syncEl.textContent = `آخر تحديث: ${nowTime}`;
-        }
-
-        updateNewOrdersBadge();
-        renderAdminOrders();
-      } catch (err) {
-        console.error('خطأ أثناء تحديث الطلبات:', err);
-        updateConnectionStatusUI(false, 'تعذر الاتصال بقاعدة البيانات');
+        renderSelectedFiles();
       }
-    }
 
-    async function testDatabaseConnection() {
-      const baseUrl = getCleanFirebaseBase();
-      const btn = document.getElementById('btnTestConnection');
-      const originalHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳ جاري الفحص...</span>';
+      function formatBytes(bytes) {
+        if (!bytes) return "0 KB";
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
 
-      const probeId = '_connection_probe';
-      const probeUrl = `${baseUrl}/print_orders/${probeId}.json`;
+      function renderSelectedFiles() {
+        if (selectedFiles.length === 0) {
+          selectedFilesList.classList.add("hidden");
+          selectedFilesList.innerHTML = "";
+          return;
+        }
+        selectedFilesList.classList.remove("hidden");
+        selectedFilesList.innerHTML = selectedFiles
+          .map((file, idx) => {
+            const isImg = file.type && file.type.startsWith("image/");
+            const thumbHtml = isImg
+              ? `<img src="${file.dataUrl}" class="file-thumb" alt="" />`
+              : `<div class="file-thumb">📄</div>`;
+            return `
+              <div class="file-item">
+                <div class="file-item-info">
+                  ${thumbHtml}
+                  <div class="file-meta">
+                    <div class="file-name">${escapeHtml(file.name)}</div>
+                    <div class="file-size">${formatBytes(file.size)}</div>
+                  </div>
+                </div>
+                <button type="button" class="remove-file-btn" data-idx="${idx}" title="حذف">✕</button>
+              </div>
+            `;
+          })
+          .join("");
 
-      try {
-        const putRes = await fetch(probeUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ test: true, checkedAt: new Date().toISOString() })
+        selectedFilesList.querySelectorAll(".remove-file-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = parseInt(btn.getAttribute("data-idx"), 10);
+            selectedFiles.splice(i, 1);
+            renderSelectedFiles();
+          });
         });
+      }
 
-        if (!putRes.ok) {
-          const msg = putRes.status === 401 || putRes.status === 403
-            ? 'فشل الفحص: صلاحيات الكتابة غير مفعلة في Firebase Rules (403).'
-            : `فشل الفحص: استجابة السيرفر (${putRes.status}).`;
-          updateConnectionStatusUI(false, msg);
-          showToast(msg, 'error');
+      // Submit order
+      printOrderForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (selectedFiles.length === 0) {
+          showToast("⚠️ من فضلك اختر صورة أو مستنداً أولاً");
+          return;
+        }
+        const name = customerNameInput.value.trim();
+        if (!name) {
+          showToast("⚠️ من فضلك اكتب اسمك");
+          customerNameInput.focus();
           return;
         }
 
-        const getRes = await fetch(probeUrl);
-        if (!getRes.ok) {
-          updateConnectionStatusUI(false, `تمت الكتابة لكن تعذرت القراءة (${getRes.status}).`);
-          showToast(`تعذرت قراءة البيانات (${getRes.status})`, 'error');
-          return;
-        }
-
-        // حذف سجل الاختبار فوراً ليبقى المسار نظيفاً
-        await fetch(probeUrl, { method: 'DELETE' });
-        updateConnectionStatusUI(true, 'الاتصال بقاعدة البيانات سليم 100% (قراءة وكتابة)');
-        showToast('✅ الاتصال بقاعدة البيانات ناجح ويعمل بكفاءة!', 'success');
-      } catch (err) {
-        updateConnectionStatusUI(false, 'فشل الاتصال بالسيرفر أثناء الفحص');
-        showToast('تعذر الاتصال بقاعدة البيانات. تحقق من الشبكة.', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHtml;
-      }
-    }
-
-    async function updateOrderStatus(orderId, newStatus) {
-      const baseUrl = getCleanFirebaseBase();
-      try {
-        const res = await fetch(`${baseUrl}/print_orders/${encodeURIComponent(orderId)}/status.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newStatus)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const statusLabels = {
-          new: 'تمت إعادة الطلب إلى "جديد"',
-          printing: 'تم تحديث الحالة إلى "جاري الطباعة"',
-          printed: 'تم تحديث الحالة إلى "تم التسليم"'
+        const copies = Math.max(1, parseInt(copiesCountInput.value, 10) || 1);
+        const orderCode = String(Math.floor(1000 + Math.random() * 9000));
+        const payload = {
+          orderCode,
+          customerName: name,
+          copies,
+          colorMode: selectedColorMode,
+          createdAt: Date.now(),
+          files: selectedFiles
         };
-        showToast(statusLabels[newStatus] || 'تم تحديث حالة الطلب', 'success');
-        await loadOrders();
-      } catch (err) {
-        console.error('خطأ تحديث الحالة:', err);
-        showToast('تعذر تحديث حالة الطلب في قاعدة البيانات', 'error');
-      }
-    }
 
-    async function deleteOrder(orderId) {
-      const baseUrl = getCleanFirebaseBase();
-      try {
-        const res = await fetch(`${baseUrl}/print_orders/${encodeURIComponent(orderId)}.json`, {
-          method: 'DELETE'
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        knownOrderIds.delete(orderId);
-        showToast('تم حذف الطلب بنجاح', 'info');
-        await loadOrders();
-      } catch (err) {
-        console.error('خطأ حذف الطلب:', err);
-        showToast('تعذر حذف الطلب من قاعدة البيانات', 'error');
-      }
-    }
+        submitOrderBtn.disabled = true;
+        submitOrderBtn.textContent = "⏳ جاري الإرسال...";
 
-    // ==================== عرض الطلبات والبحث والتصفية ====================
-    function updateNewOrdersBadge() {
-      const newCount = allOrders.filter(o => o.status === 'new').length;
-      const badge = document.getElementById('newOrdersBadge');
-      if (newCount > 0) {
-        badge.textContent = String(newCount);
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
+        try {
+          const res = await fetch(`${DB_BASE}.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
 
-    function setAdminFilter(filterKey) {
-      currentFilter = filterKey;
-      ['all', 'new', 'printing', 'printed'].forEach(key => {
-        const btn = document.getElementById('filter-' + key);
-        if (!btn) return;
-        if (key === filterKey) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition shrink-0 cursor-pointer';
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          generatedOrderCode.textContent = `#${orderCode}`;
+          const colorLabel = selectedColorMode === "color" ? "ألوان 🌈" : "أبيض وأسود ⬛";
+          successDetails.textContent = `الاسم: ${name} • عدد النسخ: ${copies} • الطباعة: ${colorLabel}`;
+
+          orderFormCard.classList.add("hidden");
+          orderSuccessCard.classList.remove("hidden");
+          selectedFiles = [];
+          renderSelectedFiles();
+          printOrderForm.reset();
+          copiesCountInput.value = 1;
+          setColorMode("bw");
+        } catch (err) {
+          alert("حدث خطأ أثناء الإرسال: " + err.message);
+        } finally {
+          submitOrderBtn.disabled = false;
+          submitOrderBtn.textContent = "🚀 إرسال للطباعة الآن";
+        }
+      });
+
+      sendAnotherBtn.addEventListener("click", () => {
+        orderSuccessCard.classList.add("hidden");
+        orderFormCard.classList.remove("hidden");
+      });
+
+      // Admin Auth & Navigation
+      function openLoginModal() {
+        unlockAudio();
+        loginErrorMsg.textContent = "";
+        adminPinInput.value = "";
+        loginModal.classList.remove("hidden");
+        setTimeout(() => adminPinInput.focus(), 60);
+      }
+
+      function enterAdminDashboard() {
+        isAdminAuthenticated = true;
+        loginModal.classList.add("hidden");
+        clientView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        openAdminBtn.classList.add("hidden");
+        switchToClientBtn.classList.remove("hidden");
+        isFirstAdminLoad = true;
+        fetchOrders();
+        clearInterval(pollTimer);
+        pollTimer = setInterval(fetchOrders, 4000);
+      }
+
+      openAdminBtn.addEventListener("click", () => {
+        if (isAdminAuthenticated) {
+          enterAdminDashboard();
         } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition shrink-0 cursor-pointer';
+          openLoginModal();
         }
       });
-      renderAdminOrders();
-    }
 
-    function renderAdminOrders() {
-      const container = document.getElementById('ordersContainer');
-      const searchTerm = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
-
-      const filteredOrders = allOrders.filter(order => {
-        if (!order) return false;
-        if (currentFilter !== 'all' && order.status !== currentFilter) return false;
-        if (!searchTerm) return true;
-
-        const nameMatch = (order.customerName || '').toLowerCase().includes(searchTerm);
-        const codeMatch = (order.code || '').toLowerCase().includes(searchTerm);
-        const phoneMatch = (order.customerPhone || '').toLowerCase().includes(searchTerm);
-        const notesMatch = (order.notes || '').toLowerCase().includes(searchTerm);
-        return nameMatch || codeMatch || phoneMatch || notesMatch;
+      switchToClientBtn.addEventListener("click", () => {
+        adminView.classList.add("hidden");
+        clientView.classList.remove("hidden");
+        switchToClientBtn.classList.add("hidden");
+        openAdminBtn.classList.remove("hidden");
+        clearInterval(pollTimer);
       });
 
-      document.getElementById('totalOrdersCount').textContent = `${filteredOrders.length} طلب`;
+      cancelLoginBtn.addEventListener("click", () => {
+        loginModal.classList.add("hidden");
+      });
 
-      if (filteredOrders.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
-            <p class="text-slate-500 font-bold text-base">لا توجد طلبات مطابقة حالياً</p>
-            <p class="text-xs text-slate-400">عندما يرسل أي عميل صوره أو مستنداته ستظهر هنا مباشرة</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = '';
-
-      filteredOrders.forEach(order => {
-        const status = order.status || 'new';
-        const isPrinted = status === 'printed';
-        const isPrinting = status === 'printing';
-        const files = Array.isArray(order.files) ? order.files : [];
-        const timeFormatted = formatArabicDate(order.createdAt);
-
-        let badgeClass = 'bg-amber-100 text-amber-800';
-        let badgeLabel = '● طلب جديد';
-        if (isPrinting) {
-          badgeClass = 'bg-sky-100 text-sky-800';
-          badgeLabel = '⏳ جاري الطباعة';
-        } else if (isPrinted) {
-          badgeClass = 'bg-emerald-100 text-emerald-800';
-          badgeLabel = '✓ تم التسليم';
+      function attemptAdminLogin() {
+        unlockAudio();
+        const entered = adminPinInput.value.trim();
+        if (entered === ADMIN_PASS) {
+          enterAdminDashboard();
+        } else {
+          loginErrorMsg.textContent = "الرمز غير صحيح، حاول مرة أخرى";
+          adminPinInput.value = "";
+          adminPinInput.focus();
         }
+      }
 
-        const borderClass = isPrinted
-          ? 'border-slate-200 opacity-85'
-          : isPrinting
-            ? 'border-sky-300 shadow-sm'
-            : 'border-amber-300 shadow-sm';
-
-        const filesHtml = files.map((file, idx) => {
-          const isImg = file.type && file.type.startsWith('image/');
-          const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="flex items-center gap-3 min-w-0 flex-1">
-                ${isImg
-                  ? `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="w-12 h-12 rounded-lg object-cover border border-slate-300 shrink-0 cursor-pointer hover:opacity-85 transition" onclick="openFilePreview('${escapeHtml(order.id)}', ${idx})" title="معاينة الصورة" />`
-                  : `<div class="w-12 h-12 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center font-extrabold text-xs shrink-0 cursor-pointer" onclick="openFilePreview('${escapeHtml(order.id)}', ${idx})">${getFileExt(file.name)}</div>`
-                }
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(file.name)}</p>
-                  <p class="text-xs text-slate-500">${formatFileSize(file.size || 0)}</p>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                ${(isImg || isPdf) ? `
-                  <button
-                    type="button"
-                    onclick="openFilePreview('${escapeHtml(order.id)}', ${idx})"
-                    class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>👁️ معاينة</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="printOrderFile('${escapeHtml(order.id)}', ${idx})"
-                    class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>🖨️ طباعة مباشرة</span>
-                  </button>
-                ` : ''}
-                <button
-                  type="button"
-                  onclick="openInStandaloneWindow('${escapeHtml(order.id)}', ${idx})"
-                  class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
-                >
-                  <span>↗️ فتح في نافذة مستقلة</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="downloadOrderFile('${escapeHtml(order.id)}', ${idx})"
-                  class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer"
-                >
-                  <span>⬇️ تحميل</span>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-2xl border ${borderClass} p-5 transition space-y-4`;
-        card.innerHTML = `
-          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 font-black text-sm tracking-wide">${escapeHtml(order.code || '#0000')}</span>
-              <div>
-                <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(order.customerName || 'عميل')}</h3>
-                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-0.5">
-                  ${timeFormatted ? `<span>🕒 ${timeFormatted}</span>` : ''}
-                  ${order.customerPhone ? `<span dir="ltr">📞 ${escapeHtml(order.customerPhone)}</span>` : ''}
-                  <span>📁 ${files.length} ملف</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass}">${badgeLabel}</span>
-              ${status === 'new'
-                ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'printing')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition cursor-pointer">بدء الطباعة</button>`
-                : ''
-              }
-              ${!isPrinted
-                ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'printed')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">تم التسليم ✓</button>`
-                : `<button type="button" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'new')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition cursor-pointer">إعادة لـ جديد</button>`
-              }
-              <button
-                type="button"
-                onclick="deleteOrder('${escapeHtml(order.id)}')"
-                class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer"
-                title="حذف الطلب"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- مواصفات الطباعة والملاحظات -->
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">النسخ: <strong class="text-amber-700">${order.copiesCount || 1}</strong></span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">اللون: <strong>${escapeHtml(order.printColor || 'أبيض وأسود')}</strong></span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">المقاس: <strong>${escapeHtml(order.paperSize || 'A4')}</strong></span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800">الوجه: <strong>${escapeHtml(order.printSides || 'وجه واحد')}</strong></span>
-            ${order.notes ? `
-              <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 flex items-center gap-2">
-                <span>ملاحظة: ${escapeHtml(order.notes)}</span>
-                <button
-                  type="button"
-                  onclick="copyOrderNotes('${escapeHtml(order.id)}')"
-                  class="px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-extrabold transition cursor-pointer"
-                >
-                  نسخ الملاحظات
-                </button>
-              </span>
-            ` : ''}
-          </div>
-
-          <!-- ملفات الطلب -->
-          <div class="space-y-2">${filesHtml}</div>
-        `;
-
-        container.appendChild(card);
+      confirmLoginBtn.addEventListener("click", attemptAdminLogin);
+      adminPinInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          attemptAdminLogin();
+        }
       });
-    }
 
-    // ==================== معاينة وطباعة وتحميل ونسخ الملاحظات ====================
-    function copyOrderNotes(orderId) {
-      const order = allOrders.find(o => o.id === orderId);
-      if (!order || !order.notes) return;
+      // Fetch & Render Orders
+      async function fetchOrders() {
+        try {
+          const res = await fetch(`${DB_BASE}.json`);
+          if (!res.ok) throw new Error("فشل الاتصال");
+          const data = await res.json();
+          liveStatusPill.textContent = "🟢 متصل";
+          liveStatusPill.style.color = "#059669";
 
-      const tempInput = document.createElement('textarea');
-      tempInput.value = order.notes;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'absolute';
-      tempInput.style.left = '-9999px';
-      document.body.appendChild(tempInput);
-      tempInput.select();
+          currentOrdersMap = data && typeof data === "object" ? data : {};
+          const keys = Object.keys(currentOrdersMap);
 
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ ملاحظات العميل إلى الحافظة', 'success');
-      } catch (err) {
-        showToast('تعذر نسخ الملاحظات تلقائياً', 'error');
-      } finally {
-        document.body.removeChild(tempInput);
-      }
-    }
-
-    function openFilePreview(orderId, fileIndex) {
-      const order = allOrders.find(o => o.id === orderId);
-      const file = order && Array.isArray(order.files) ? order.files[fileIndex] : null;
-      if (!file) return;
-
-      document.getElementById('previewModalTitle').textContent = `${order.customerName} (${order.code}) — ${file.name}`;
-      document.getElementById('previewPrintBtn').onclick = () => printOrderFile(orderId, fileIndex);
-      document.getElementById('previewStandaloneBtn').onclick = () => openInStandaloneWindow(orderId, fileIndex);
-      document.getElementById('previewDownloadBtn').onclick = () => downloadOrderFile(orderId, fileIndex);
-
-      const modalBody = document.getElementById('previewModalBody');
-      const isImg = file.type && file.type.startsWith('image/');
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-
-      if (isImg) {
-        modalBody.innerHTML = `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="max-w-full max-h-full object-contain rounded-lg shadow" />`;
-      } else if (isPdf) {
-        modalBody.innerHTML = `<iframe src="${file.dataUrl}" class="w-full h-full rounded-lg border-0 bg-white"></iframe>`;
-      } else {
-        modalBody.innerHTML = `
-          <div class="text-center space-y-3 p-6">
-            <p class="font-bold text-slate-700">المعاينة المباشرة متاحة للصور وملفات PDF. يمكنك تحميل الملف لفتحه على الكمبيوتر.</p>
-            <button type="button" onclick="downloadOrderFile('${escapeHtml(orderId)}', ${fileIndex})" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm cursor-pointer">
-              ⬇️ تحميل الملف الآن
-            </button>
-          </div>
-        `;
-      }
-
-      document.getElementById('previewModal').classList.remove('hidden');
-    }
-
-    function closePreviewModal() {
-      document.getElementById('previewModal').classList.add('hidden');
-      document.getElementById('previewModalBody').innerHTML = '';
-    }
-
-    /**
-     * تحويل Data URL إلى Blob ثنائي فعلي للاستخدام في التنزيل أو الفتح في نافذة مستقلة
-     */
-    function dataUrlToBlob(dataUrl, fallbackMime = 'application/octet-stream') {
-      const parts = dataUrl.split(',');
-      const mimeMatch = parts[0].match(/:(.*?);/);
-      const mimeType = mimeMatch ? mimeMatch[1] : fallbackMime;
-      const byteString = atob(parts[1]);
-      const arrayBuffer = new ArrayBuffer(byteString.length);
-      const uint8Array = new Uint8Array(arrayBuffer);
-
-      for (let i = 0; i < byteString.length; i++) {
-        uint8Array[i] = byteString.charCodeAt(i);
-      }
-
-      return new Blob([uint8Array], { type: mimeType });
-    }
-
-    /**
-     * فتح الصورة أو المستند في نافذة متصفح مستقلة تماماً لتجاوز قيود التحميل داخل الإطارات المدمجة
-     */
-    function openInStandaloneWindow(orderId, fileIndex) {
-      const order = allOrders.find(o => o.id === orderId);
-      const file = order && Array.isArray(order.files) ? order.files[fileIndex] : null;
-      if (!file || !file.dataUrl) {
-        showToast('تعذر العثور على بيانات الملف', 'error');
-        return;
-      }
-
-      const safeCustomer = (order.customerName || 'عميل').replace(/[\\/:*?"<>|]/g, '_');
-      const safeCode = (order.code || '').replace('#', '');
-      const downloadFileName = `${safeCustomer}_${safeCode}_${file.name}`;
-      const isImg = file.type && file.type.startsWith('image/');
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-
-      let blobUrl = '';
-      try {
-        const blob = dataUrlToBlob(file.dataUrl, file.type);
-        blobUrl = URL.createObjectURL(blob);
-      } catch (err) {
-        console.warn('تعذر إنشاء Blob URL، سيتم استخدام Data URL مباشرة:', err);
-        blobUrl = file.dataUrl;
-      }
-
-      const standaloneWin = window.open('', '_blank');
-      if (!standaloneWin) {
-        showToast('يرجى السماح بالنوافذ المنبثقة (Pop-ups) في المتصفح لفتح الملف في نافذة مستقلة', 'error');
-        return;
-      }
-
-      standaloneWin.document.open();
-      standaloneWin.document.write(`
-        <!DOCTYPE html>
-        <html lang="ar" dir="rtl">
-        <head>
-          <meta charset="UTF-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>${escapeHtml(downloadFileName)}</title>
-          <style>
-            body {
-              margin: 0;
-              background: #0f172a;
-              color: #f8fafc;
-              font-family: 'Segoe UI', Tahoma, sans-serif;
-              display: flex;
-              flex-direction: column;
-              min-height: 100vh;
+          if (!isFirstAdminLoad) {
+            let hasNew = false;
+            for (const k of keys) {
+              if (!knownOrderIds.has(k)) {
+                hasNew = true;
+                break;
+              }
             }
-            .toolbar {
-              background: #1e293b;
-              padding: 12px 20px;
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              justify-content: space-between;
-              gap: 10px;
-              border-bottom: 1px solid #334155;
-              position: sticky;
-              top: 0;
-              z-index: 10;
+            if (hasNew) {
+              playNotificationSound();
+              showToast("🔔 وصل طلب طباعة جديد!");
             }
-            .title {
-              font-weight: 700;
-              font-size: 14px;
-              word-break: break-all;
-            }
-            .actions {
-              display: flex;
-              gap: 8px;
-              flex-wrap: wrap;
-            }
-            .btn {
-              padding: 8px 16px;
-              border-radius: 10px;
-              border: none;
-              font-weight: 700;
-              font-size: 13px;
-              cursor: pointer;
-              text-decoration: none;
-              display: inline-flex;
-              align-items: center;
-              gap: 6px;
-            }
-            .btn-save { background: #f59e0b; color: #0f172a; }
-            .btn-print { background: #38bdf8; color: #0f172a; }
-            .viewer {
-              flex: 1;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              padding: 16px;
-            }
-            img {
-              max-width: 100%;
-              max-height: calc(100vh - 80px);
-              object-fit: contain;
-              border-radius: 8px;
-              box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-              background: #fff;
-            }
-            iframe {
-              width: 100%;
-              height: calc(100vh - 76px);
-              border: none;
-              border-radius: 8px;
-              background: #fff;
-            }
-            .hint {
-              font-size: 12px;
-              color: #cbd5e1;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="toolbar">
-            <div>
-              <div class="title">${escapeHtml(downloadFileName)}</div>
-              <div class="hint">للحفظ: اضغط زر "حفظ الملف" أو اضغط مطولاً على الصورة (موبايل) / كليك يمين ← حفظ الصورة باسم (كمبيوتر)</div>
-            </div>
-            <div class="actions">
-              <a href="${blobUrl}" download="${escapeHtml(downloadFileName)}" class="btn btn-save">⬇️ حفظ الملف على الجهاز</a>
-              ${(isImg || isPdf) ? `<button type="button" onclick="window.print()" class="btn btn-print">🖨️ طباعة</button>` : ''}
-            </div>
-          </div>
-          <div class="viewer">
-            ${isImg
-              ? `<img src="${blobUrl}" alt="${escapeHtml(downloadFileName)}" />`
-              : isPdf
-                ? `<iframe src="${blobUrl}"></iframe>`
-                : `<div style="text-align:center;padding:40px;">
-                     <p style="margin-bottom:16px;font-size:16px;">الملف جاهز للحفظ على جهازك:</p>
-                     <a href="${blobUrl}" download="${escapeHtml(downloadFileName)}" class="btn btn-save">⬇️ اضغط هنا لحفظ الملف</a>
-                   </div>`
-            }
-          </div>
-        </body>
-        </html>
-      `);
-      standaloneWin.document.close();
-    }
+          }
 
-    function downloadOrderFile(orderId, fileIndex) {
-      const order = allOrders.find(o => o.id === orderId);
-      const file = order && Array.isArray(order.files) ? order.files[fileIndex] : null;
-      if (!file || !file.dataUrl) {
-        showToast('تعذر العثور على بيانات الملف للتحميل', 'error');
-        return;
+          knownOrderIds = new Set(keys);
+          isFirstAdminLoad = false;
+          renderOrders(currentOrdersMap);
+        } catch (err) {
+          liveStatusPill.textContent = "🔴 غير متصل";
+          liveStatusPill.style.color = "#ef4444";
+        }
       }
 
-      const safeCustomer = (order.customerName || 'عميل').replace(/[\\/:*?"<>|]/g, '_');
-      const safeCode = (order.code || '').replace('#', '');
-      const fileName = `${safeCustomer}_${safeCode}_${file.name}`;
-
-      try {
-        const blob = dataUrlToBlob(file.dataUrl, file.type);
-        const blobUrl = URL.createObjectURL(blob);
-
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = fileName;
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-
-        setTimeout(() => {
-          document.body.removeChild(link);
-          URL.revokeObjectURL(blobUrl);
-        }, 2000);
-
-        showToast(`بدأ تحميل الملف: ${file.name} (إذا لم يبدأ، استخدم "فتح في نافذة مستقلة")`, 'success');
-      } catch (err) {
-        console.error('فشل التحميل المباشر via Blob، جاري الفتح في نافذة مستقلة:', err);
-        openInStandaloneWindow(orderId, fileIndex);
-      }
-    }
-
-    function printOrderFile(orderId, fileIndex) {
-      const order = allOrders.find(o => o.id === orderId);
-      const file = order && Array.isArray(order.files) ? order.files[fileIndex] : null;
-      if (!file) return;
-
-      const printWin = window.open('', '_blank');
-      if (!printWin) {
-        showToast('يرجى السماح بالنوافذ المنبثقة (Pop-ups) لفتح نافذة الطباعة', 'error');
-        return;
-      }
-
-      const isImg = file.type && file.type.startsWith('image/');
-      if (isImg) {
-        printWin.document.write(`
-          <html dir="rtl">
-            <head><title>طباعة - ${escapeHtml(file.name)}</title></head>
-            <body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#fff;">
-              <img src="${file.dataUrl}" style="max-width:100%;max-height:100vh;object-fit:contain;" onload="window.print();" />
-            </body>
-          </html>
-        `);
-      } else {
-        printWin.document.write(`
-          <html>
-            <head><title>طباعة - ${escapeHtml(file.name)}</title></head>
-            <body style="margin:0;">
-              <iframe src="${file.dataUrl}" style="border:0;width:100vw;height:100vh;"></iframe>
-            </body>
-          </html>
-        `);
-      }
-      printWin.document.close();
-    }
-
-    // ==================== باركود QR للعملاء ====================
-    function openQrModal() {
-      const cleanUrl = window.location.origin + window.location.pathname;
-      document.getElementById('qrShopName').textContent = appConfig.shopName;
-      document.getElementById('qrUrlText').textContent = cleanUrl;
-
-      const qrContainer = document.getElementById('qrcodeBox');
-      qrContainer.innerHTML = '';
-
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrContainer, {
-          text: cleanUrl,
-          width: 180,
-          height: 180,
-          colorDark: '#0f172a',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
-
-      document.getElementById('qrModal').classList.remove('hidden');
-    }
-
-    function copyShopLink() {
-      const cleanUrl = window.location.origin + window.location.pathname;
-      const tempInput = document.createElement('input');
-      tempInput.value = cleanUrl;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ رابط الصفحة للعملاء', 'success');
-      } catch (err) {
-        showToast('تعذر نسخ الرابط تلقائياً', 'error');
-      } finally {
-        document.body.removeChild(tempInput);
-      }
-    }
-
-    function printQrPoster() {
-      const qrHtml = document.getElementById('printableQrArea').innerHTML;
-      const posterWin = window.open('', '_blank');
-      if (!posterWin) return;
-
-      posterWin.document.write(`
-        <html dir="rtl">
-          <head>
-            <title>ملصق QR للعملاء</title>
-            <style>
-              body { font-family: 'Cairo', Tahoma, Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-              .poster { border: 3px solid #0f172a; border-radius: 24px; padding: 36px; text-align: center; max-width: 420px; }
-              img { margin: 16px auto; }
-            </style>
-          </head>
-          <body onload="window.print()">
-            <div class="poster">${qrHtml}</div>
-          </body>
-        </html>
-      `);
-      posterWin.document.close();
-    }
-
-    // ==================== الإعدادات ====================
-    function openSettingsModal() {
-      document.getElementById('settingShopName').value = appConfig.shopName;
-      document.getElementById('settingAdminPin').value = appConfig.adminPin;
-      document.getElementById('settingFirebaseUrl').value = appConfig.firebaseUrl || DEFAULT_FIREBASE_URL;
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-
-    function saveSettings() {
-      appConfig.shopName = document.getElementById('settingShopName').value.trim() || 'مركز اونلاين لخدمات الدفع والخدمات التعليمية';
-      appConfig.adminPin = document.getElementById('settingAdminPin').value.trim() || '1234';
-      appConfig.firebaseUrl = document.getElementById('settingFirebaseUrl').value.trim() || DEFAULT_FIREBASE_URL;
-
-      try {
-        localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig));
-      } catch (_) {}
-
-      document.getElementById('shopTitleDisplay').textContent = appConfig.shopName;
-      document.getElementById('settingsModal').classList.add('hidden');
-      updateConnectionStatusUI(true);
-      showToast('تم حفظ الإعدادات بنجاح', 'success');
-      loadOrders();
-    }
-
-    // ==================== دوال مساعدة ====================
-    function formatFileSize(bytes) {
-      if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
-
-    function getFileExt(filename) {
-      if (!filename || !filename.includes('.')) return 'FILE';
-      return filename.split('.').pop().toUpperCase().slice(0, 4);
-    }
-
-    function formatArabicDate(isoStr) {
-      if (!isoStr) return '';
-      try {
-        const dateObj = new Date(isoStr);
-        if (Number.isNaN(dateObj.getTime())) return '';
-        return (
-          dateObj.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
-          ' - ' +
-          dateObj.toLocaleDateString('ar-EG')
+      function renderOrders(ordersObj) {
+        const entries = Object.entries(ordersObj).sort(
+          (a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)
         );
-      } catch (_) {
-        return '';
+
+        totalOrdersCount.textContent = entries.length;
+
+        if (entries.length === 0) {
+          ordersGrid.innerHTML = "";
+          ordersEmptyState.classList.remove("hidden");
+          return;
+        }
+
+        ordersEmptyState.classList.add("hidden");
+        ordersGrid.innerHTML = entries
+          .map(([id, order]) => {
+            const isColor = order.colorMode === "color";
+            const colorBadge = isColor
+              ? `<span class="badge badge-color">🌈 ألوان</span>`
+              : `<span class="badge badge-bw">⬛ أبيض وأسود</span>`;
+            const copiesBadge = `<span class="badge badge-copies">🔢 ${order.copies || 1} نسخة</span>`;
+            const timeStr = order.createdAt
+              ? new Date(order.createdAt).toLocaleTimeString("ar-EG", {
+                  hour: "2-digit",
+                  minute: "2-digit"
+                })
+              : "";
+
+            const filesHtml = (order.files || [])
+              .map((file, fIdx) => {
+                return `
+                  <div class="order-file-row">
+                    <div class="order-file-header">
+                      <span class="order-file-title" title="${escapeHtml(file.name)}">📎 ${escapeHtml(file.name)}</span>
+                      <span style="font-size: 0.75rem; color: var(--muted);">${formatBytes(file.size)}</span>
+                    </div>
+                    <div class="order-file-btns">
+                      <button type="button" class="btn btn-outline btn-sm" data-action="preview" data-id="${id}" data-fidx="${fIdx}">👁️ معاينة</button>
+                      <button type="button" class="btn btn-success btn-sm" data-action="download" data-id="${id}" data-fidx="${fIdx}">⬇️ تحميل</button>
+                      <button type="button" class="btn btn-primary btn-sm" data-action="print" data-id="${id}" data-fidx="${fIdx}">🖨️ طباعة</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="order-card">
+                <div>
+                  <div class="order-card-top">
+                    <div>
+                      <div class="customer-name">👤 ${escapeHtml(order.customerName || "عميل")} <span style="color: var(--primary); font-size: 0.9rem;">#${escapeHtml(order.orderCode || "")}</span></div>
+                      <div class="order-time">🕒 ${timeStr}</div>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" data-action="delete-one" data-id="${id}">🗑️ حذف</button>
+                  </div>
+
+                  <div class="badges-row" style="margin: 12px 0;">
+                    ${colorBadge}
+                    ${copiesBadge}
+                  </div>
+
+                  <div class="order-files-list">
+                    ${filesHtml}
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
       }
-    }
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[char]));
-    }
+      // Event delegation for order cards
+      ordersGrid.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
 
-    window.onload = initApp;
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        const order = currentOrdersMap[id];
+        if (!order) return;
+
+        if (action === "delete-one") {
+          if (!confirm(`هل تريد حذف طلب "${order.customerName}"؟`)) return;
+          try {
+            await fetch(`${DB_BASE}/${id}.json`, { method: "DELETE" });
+            delete currentOrdersMap[id];
+            knownOrderIds.delete(id);
+            renderOrders(currentOrdersMap);
+            showToast("🗑️ تم حذف الطلب");
+          } catch (err) {
+            showToast("⚠️ تعذر الحذف");
+          }
+          return;
+        }
+
+        const fIdx = parseInt(btn.getAttribute("data-fidx"), 10);
+        const file = (order.files || [])[fIdx];
+        if (!file) return;
+
+        if (action === "preview") {
+          openPreview(file);
+        } else if (action === "download") {
+          downloadFileObject(file);
+        } else if (action === "print") {
+          printFileObject(file);
+        }
+      });
+
+      // Delete All Orders
+      deleteAllOrdersBtn.addEventListener("click", async () => {
+        const count = Object.keys(currentOrdersMap).length;
+        if (count === 0) {
+          showToast("لا توجد طلبات لمسحها");
+          return;
+        }
+        if (!confirm(`هل أنت متأكد من مسح جميع الطلبات (${count} طلب) نهائياً؟`)) return;
+
+        try {
+          await fetch(`${DB_BASE}.json`, { method: "DELETE" });
+          currentOrdersMap = {};
+          knownOrderIds.clear();
+          renderOrders(currentOrdersMap);
+          showToast("🗑️ تم مسح جميع الطلبات بنجاح");
+        } catch (err) {
+          showToast("⚠️ تعذر مسح الطلبات");
+        }
+      });
+
+      refreshOrdersBtn.addEventListener("click", () => {
+        fetchOrders();
+        showToast("🔄 تم تحديث القائمة");
+      });
+
+      testSoundBtn.addEventListener("click", () => {
+        playNotificationSound();
+        showToast("🔊 الصوت يعمل بنجاح!");
+      });
+
+      // File Helpers (Blob Download, Standalone Tab, Preview, Print)
+      function dataUrlToBlobUrl(dataUrl) {
+        const parts = dataUrl.split(",");
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const bstr = atob(parts[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+          u8arr[n] = bstr.charCodeAt(n);
+        }
+        const blob = new Blob([u8arr], { type: mime });
+        return URL.createObjectURL(blob);
+      }
+
+      function downloadFileObject(file) {
+        try {
+          const blobUrl = dataUrlToBlobUrl(file.dataUrl);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = file.name || "file";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+          showToast("⬇️ بدأ تحميل الملف");
+        } catch (e) {
+          openInStandaloneTab(file);
+        }
+      }
+
+      function openInStandaloneTab(file) {
+        const win = window.open("", "_blank");
+        if (!win) {
+          showToast("⚠️ المتصفح منع فتح نافذة جديدة");
+          return;
+        }
+        const isImg = file.type && file.type.startsWith("image/");
+        win.document.write(`
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head><meta charset="UTF-8"><title>${escapeHtml(file.name)}</title></head>
+          <body style="margin:0;background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;">
+            <div style="padding:12px;background:#1e293b;display:flex;justify-content:center;gap:12px;">
+              <a href="${file.dataUrl}" download="${escapeHtml(file.name)}" style="background:#10b981;color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">⬇️ حفظ على الجهاز</a>
+              <button onclick="window.print()" style="background:#4f46e5;color:#fff;padding:8px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">🖨️ طباعة</button>
+            </div>
+            <div style="padding:20px;">
+              ${isImg ? `<img src="${file.dataUrl}" style="max-width:100%;height:auto;" />` : `<iframe src="${file.dataUrl}" style="width:100%;height:88vh;border:none;background:#fff;"></iframe>`}
+            </div>
+          </body>
+          </html>
+        `);
+        win.document.close();
+      }
+
+      function printFileObject(file) {
+        const isImg = file.type && file.type.startsWith("image/");
+        if (!isImg) {
+          openInStandaloneTab(file);
+          return;
+        }
+        const win = window.open("", "_blank");
+        if (!win) {
+          showToast("⚠️ اسمح بالنوافذ المنبثقة للطباعة");
+          return;
+        }
+        win.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head><title>طباعة - ${escapeHtml(file.name)}</title>
+          <style>@media print { body { margin: 0; } img { max-width: 100%; max-height: 100vh; } }</style>
+          </head>
+          <body style="margin:0;display:flex;justify-content:center;align-items:center;">
+            <img src="${file.dataUrl}" onload="setTimeout(function(){window.print();window.close();}, 250);" />
+          </body>
+          </html>
+        `);
+        win.document.close();
+      }
+
+      function openPreview(file) {
+        activePreviewFile = file;
+        previewFileTitle.textContent = file.name;
+        const isImg = file.type && file.type.startsWith("image/");
+        const isPdf = file.type === "application/pdf" || (file.name && file.name.toLowerCase().endsWith(".pdf"));
+
+        if (isImg) {
+          previewContentArea.innerHTML = `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" />`;
+        } else if (isPdf) {
+          previewContentArea.innerHTML = `<iframe src="${file.dataUrl}"></iframe>`;
+        } else {
+          previewContentArea.innerHTML = `<div style="color:#fff;padding:30px;">لا تتوفر معاينة مباشرة لهذا النوع، اضغط "تحميل" لفتحه على جهازك.</div>`;
+        }
+        previewModal.classList.remove("hidden");
+      }
+
+      closePreviewBtn.addEventListener("click", () => {
+        previewModal.classList.add("hidden");
+        previewContentArea.innerHTML = "";
+        activePreviewFile = null;
+      });
+
+      previewOpenTabBtn.addEventListener("click", () => {
+        if (activePreviewFile) openInStandaloneTab(activePreviewFile);
+      });
+
+      previewDownloadBtn.addEventListener("click", () => {
+        if (activePreviewFile) downloadFileObject(activePreviewFile);
+      });
+
+      previewPrintBtn.addEventListener("click", () => {
+        if (activePreviewFile) printFileObject(activePreviewFile);
+      });
+
+      // QR Code Poster
+      qrPosterBtn.addEventListener("click", () => {
+        const cleanUrl = window.location.href.split("?")[0];
+        const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(cleanUrl)}`;
+        qrImageWrap.innerHTML = `<img src="${qrApi}" alt="QR Code" style="width:220px;height:220px;display:block;" />`;
+        qrUrlText.textContent = cleanUrl;
+        qrModal.classList.remove("hidden");
+      });
+
+      closeQrBtn.addEventListener("click", () => qrModal.classList.add("hidden"));
+
+      printQrBtn.addEventListener("click", () => {
+        const cleanUrl = window.location.href.split("?")[0];
+        const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(cleanUrl)}`;
+        const win = window.open("", "_blank");
+        if (!win) return;
+        win.document.write(`
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head><meta charset="UTF-8"><title>باركود الطباعة</title></head>
+          <body style="font-family:sans-serif;text-align:center;padding:40px;">
+            <h1 style="font-size:28px;margin-bottom:8px;">مركز اونلاين لخدمات الدفع والخدمات التعليمية</h1>
+            <h2 style="font-size:22px;color:#4f46e5;margin-bottom:24px;">امسح الباركود لإرسال ملفاتك أو صورك للطباعة فوراً 📱🖨️</h2>
+            <img src="${qrApi}" style="width:300px;height:300px;border:4px solid #4f46e5;border-radius:20px;padding:12px;" onload="setTimeout(function(){window.print();}, 400);" />
+            <p style="margin-top:20px;font-size:16px;color:#334155;">${cleanUrl}</p>
+          </body>
+          </html>
+        `);
+        win.document.close();
+      });
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Check URL query ?admin=1
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        openLoginModal();
+      }
+    })();
   </script>
 </body>
 </html>
