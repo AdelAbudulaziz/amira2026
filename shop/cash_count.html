@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عد النقدية - مركز اونلاين للخدمات التعليمية والالكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2f7 0%, #dbe4ee 100%);
+            color: #0f172a;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .header-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 26px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-right: 6px solid #2563eb;
+        }
+        .header-box h1 {
+            margin: 0;
+            font-size: 21px;
+            color: #1d4ed8;
+        }
+        .header-box p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nav-btn:hover {
+            background: #1e293b;
+        }
+        .nav-btn.budget {
+            background: #16a34a;
+        }
+        .nav-btn.budget:hover {
+            background: #15803d;
+        }
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .toolbar-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .reset-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .reset-btn:hover {
+            background-color: #b91c1c;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+        th, td {
+            padding: 12px 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 15px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+        .denom-cell {
+            font-weight: bold;
+            color: #1d4ed8;
+            font-size: 15px;
+        }
+        .count-input {
+            width: 135px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        .count-input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .val-cell {
+            font-weight: bold;
+            color: #15803d;
+            font-size: 16px;
+        }
+        tfoot {
+            background-color: #f0fdf4;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        tfoot td {
+            padding: 15px 12px;
+            border-top: 2px solid #16a34a;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+            .header-actions,
+            .reset-btn {
+                display: none !important;
+            }
+            .header-box,
+            .card-box {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 8px 0 !important;
+            }
+            thead {
+                background-color: #e2e8f0 !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th, td {
+                border: 1px solid #475569 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h1>عد النقدية — مركز اونلاين للخدمات التعليمية والالكترونية</h1>
+            <p>حساب قيمة جميع الفئات النقدية وجمع الجدول بالكامل وربطه بالميزانية</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="nav-btn" onclick="window.print()">🖨 طباعة</button>
+            <a href="budget.html" class="nav-btn budget">← العودة للميزانية</a>
+            <a href="index.html" class="nav-btn">الشاشة الرئيسية</a>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="toolbar">
+            <div class="toolbar-title">جدول عد الفئات النقدية</div>
+            <button type="button" class="reset-btn" id="resetCashBtn">تصفير الأعداد</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الفئة</th>
+                        <th>العدد</th>
+                        <th>القيمة (الفئة × العدد)</th>
+                    </tr>
+                </thead>
+                <tbody id="cashBody"></tbody>
+                <tfoot>
+                    <tr>
+                        <td style="color: #1e293b;">إجمالي الجدول:</td>
+                        <td id="totalCount" style="color: #1d4ed8;">0</td>
+                        <td id="totalCash" style="color: #15803d; font-size: 18px;">0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+window.onload = function () {
+    var CASH_STORAGE_KEY = "shop_cash_count_v3";
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+
+    var denominations = [
+        { label: "200", factor: 200, key: "200" },
+        { label: "100", factor: 100, key: "100" },
+        { label: "50",  factor: 50,  key: "50" },
+        { label: "25",  factor: 25,  key: "25" },
+        { label: "20",  factor: 20,  key: "20" },
+        { label: "10",  factor: 10,  key: "10" },
+        { label: "5",   factor: 5,   key: "5" },
+        { label: "1",   factor: 1,   key: "1" },
+        { label: "فئة أخرى (العدد × 1)", factor: 1, key: "other_x1" }
+    ];
+
+    var cashBody = document.getElementById("cashBody");
+    var totalCountEl = document.getElementById("totalCount");
+    var totalCashEl = document.getElementById("totalCash");
+    var resetCashBtn = document.getElementById("resetCashBtn");
+    var inputsByDenom = [];
+
+    function pushCloud(key, val) {
+        if (window.ShopCloud && typeof window.ShopCloud.push === "function") {
+            window.ShopCloud.push(key, val);
+        }
+    }
+
+    function readCounts() {
+        try {
+            var savedRaw = localStorage.getItem(CASH_STORAGE_KEY);
+            if (savedRaw) {
+                var parsed = JSON.parse(savedRaw) || {};
+                return parsed.counts || {};
+            }
+        } catch (e) {}
+        return {};
+    }
+
+    function buildRows() {
+        var savedCounts = readCounts();
+        cashBody.innerHTML = "";
+        inputsByDenom = [];
+
+        for (var i = 0; i < denominations.length; i++) {
+            var d = denominations[i];
+            var tr = document.createElement("tr");
+
+            var tdDenom = document.createElement("td");
+            tdDenom.className = "denom-cell";
+            tdDenom.textContent = d.label;
+
+            var tdCount = document.createElement("td");
+            var input = document.createElement("input");
+            input.type = "number";
+            input.className = "count-input";
+            input.min = "0";
+            input.step = "any";
+            input.placeholder = "0";
+            if (savedCounts[d.key] !== undefined && savedCounts[d.key] !== "") {
+                input.value = savedCounts[d.key];
+            }
+
+            var tdVal = document.createElement("td");
+            tdVal.className = "val-cell";
+            tdVal.textContent = "0.00";
+
+            inputsByDenom.push({
+                factor: d.factor,
+                key: d.key,
+                input: input,
+                valCell: tdVal
+            });
+
+            input.oninput = function () { calculateCash(false); };
+            input.onchange = function () { calculateCash(false); };
+
+            tdCount.appendChild(input);
+            tr.appendChild(tdDenom);
+            tr.appendChild(tdCount);
+            tr.appendChild(tdVal);
+            cashBody.appendChild(tr);
+        }
+    }
+
+    function calculateCash(skipCloudPush) {
+        var sumCount = 0;
+        var sumTotal = 0;
+        var currentCountsObj = {};
+
+        for (var i = 0; i < inputsByDenom.length; i++) {
+            var row = inputsByDenom[i];
+            currentCountsObj[row.key] = row.input.value;
+
+            var cnt = parseFloat(row.input.value);
+            if (isNaN(cnt) || cnt < 0) cnt = 0;
+
+            var rowValue = row.factor * cnt;
+            row.valCell.textContent = rowValue.toFixed(2);
+
+            sumCount += cnt;
+            sumTotal += rowValue;
+        }
+
+        totalCountEl.textContent = sumCount;
+        totalCashEl.textContent = sumTotal.toFixed(2);
+
+        try {
+            var cashPayload = {
+                counts: currentCountsObj,
+                totalCash: sumTotal
+            };
+            localStorage.setItem(CASH_STORAGE_KEY, JSON.stringify(cashPayload));
+
+            var sumObj = { inventory: 0, creditors: 0, debtors: 0 };
+            var oldSum = localStorage.getItem(SUMMARY_KEY);
+            if (oldSum) {
+                sumObj = Object.assign(sumObj, JSON.parse(oldSum) || {});
+            }
+            delete sumObj.expenses;
+            sumObj.cash = sumTotal;
+            localStorage.setItem(SUMMARY_KEY, JSON.stringify(sumObj));
+
+            if (!skipCloudPush) {
+                pushCloud(CASH_STORAGE_KEY, cashPayload);
+                pushCloud(SUMMARY_KEY, sumObj);
+            }
+        } catch (e) {}
+    }
+
+    resetCashBtn.onclick = function () {
+        var ok = confirm("هل أنت متأكد أنك تريد تصفير جميع أعداد الفئات النقدية؟");
+        if (!ok) return;
+        for (var i = 0; i < inputsByDenom.length; i++) {
+            inputsByDenom[i].input.value = "";
+        }
+        calculateCash(false);
+    };
+
+    buildRows();
+    calculateCash(true);
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        window.ShopCloud.onUpdate(CASH_STORAGE_KEY, function () {
+            buildRows();
+            calculateCash(true);
+        });
+    }
+};
+</script>
+
+</body>
+</html>

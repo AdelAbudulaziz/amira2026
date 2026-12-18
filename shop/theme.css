@@ -1,0 +1,11 @@
+@font-face {
+    font-family: 'AlarabiyaNormal';
+    src: url('fonts/Alarabiya%20Normal%20Font.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+*, *::before, *::after {
+    font-family: 'AlarabiyaNormal', Tahoma, Arial, sans-serif !important;
+}

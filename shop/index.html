@@ -1,1 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة المحل - مركز أونلاين للخدمات التعليمية والإلكترونية</title>
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        :root {
+            --bg: #f4f6f9;
+            --ink: #0f172a;
+            --muted: #475569;
 
+            --c-inv: #d97706;     --c-inv-bg: #fffbeb;     --c-inv-bd: #fcd34d;
+            --c-deb: #0284c7;     --c-deb-bg: #f0f9ff;     --c-deb-bd: #7dd3fc;
+            --c-crd: #e11d48;     --c-crd-bg: #fff1f2;     --c-crd-bd: #fda4af;
+            --c-prf: #059669;     --c-prf-bg: #ecfdf5;     --c-prf-bd: #6ee7b7;
+            --c-wal: #0d9488;     --c-wal-bg: #f0fdfa;     --c-wal-bd: #5eead4;
+            --c-csh: #2563eb;     --c-csh-bg: #eff6ff;     --c-csh-bd: #93c5fd;
+            --c-prv: #475569;     --c-prv-bg: #f8fafc;     --c-prv-bd: #cbd5e1;
+            --c-sht: #ea580c;     --c-sht-bg: #fff7ed;     --c-sht-bd: #fdba74;
+            --c-prt: #4f46e5;     --c-prt-bg: #eef2ff;     --c-prt-bd: #a5b4fc;
+            --c-bdg: #7c3aed;     --c-bdg-bg: #f5f3ff;     --c-bdg-bd: #c4b5fd;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            padding: 24px 18px 96px;
+            background:
+                radial-gradient(900px 420px at 92% -5%, rgba(13, 148, 136, 0.10), transparent 60%),
+                radial-gradient(800px 420px at 8% 10%, rgba(79, 70, 229, 0.10), transparent 60%),
+                var(--bg);
+        }
+
+        .spot-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.22), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.24), transparent 48%),
+                linear-gradient(145deg, #060b16 0%, #0f172a 55%, #111827 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            backdrop-filter: blur(8px);
+            transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease;
+        }
+        .spot-intro.gone {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+        .spot-ring {
+            position: relative;
+            max-width: 430px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 34px;
+            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            animation: introFloatIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes introFloatIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .spot-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(20, 184, 166, 0.16);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            color: #5eead4;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        .spot-ring h2 {
+            margin: 0 0 8px;
+            color: #ffffff;
+            font-size: 32px;
+            letter-spacing: -0.3px;
+        }
+        .spot-ring p {
+            margin: 0 0 24px;
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .spot-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #14b8a6 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 12px 26px rgba(20, 184, 166, 0.28);
+            transition: transform 0.18s ease, filter 0.18s ease;
+        }
+        .spot-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .container { max-width: 1220px; margin: 0 auto; }
+        .header-bar {
+            background: linear-gradient(125deg, #0f172a 0%, #1e293b 65%, #134e4a 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 22px 26px;
+            border-bottom: 4px solid #14b8a6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+        }
+        .header-bar h1 { margin: 0; font-size: 22px; }
+        .header-bar p { margin: 5px 0 0; font-size: 13px; color: #cbd5e1; }
+        .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn {
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 15px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+        .btn:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+        .btn.teal { background: #0d9488; border-color: #2dd4bf; }
+        .btn.green { background: #059669; border-color: #34d399; }
+        .btn.blue { background: #2563eb; border-color: #60a5fa; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: var(--box-bg, #ffffff);
+            border: 2px solid var(--box-bd, #e2e8f0);
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+        }
+        .kpi-card span {
+            font-size: 12px;
+            color: var(--box-color, var(--ink));
+            font-weight: bold;
+            display: block;
+        }
+        .kpi-card strong {
+            font-size: 22px;
+            margin-top: 6px;
+            display: block;
+            color: var(--box-color, var(--ink));
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+        .panel {
+            background: var(--box-bg, #ffffff);
+            border: 2px solid var(--box-bd, #e2e8f0);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px rgba(15, 23, 42, 0.10);
+        }
+        .panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .panel h2 { margin: 0; font-size: 17px; color: var(--box-color, var(--ink)); }
+        .pill {
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: var(--box-color, var(--ink));
+            border: 1px solid var(--box-bd, #e2e8f0);
+            white-space: nowrap;
+        }
+        .panel p { margin: 0 0 16px; font-size: 13px; color: #334155; line-height: 1.6; }
+        .panel-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--box-bd, #e2e8f0);
+        }
+        .panel-foot strong { font-size: 16px; color: var(--box-color, var(--ink)); }
+        .panel-foot a {
+            text-decoration: none;
+            background: var(--box-color, #0f172a);
+            color: #ffffff;
+            padding: 9px 15px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .panel-foot a:hover { filter: brightness(0.92); }
+
+        .tone-inv { --box-bg: var(--c-inv-bg); --box-bd: var(--c-inv-bd); --box-color: var(--c-inv); }
+        .tone-deb { --box-bg: var(--c-deb-bg); --box-bd: var(--c-deb-bd); --box-color: var(--c-deb); }
+        .tone-crd { --box-bg: var(--c-crd-bg); --box-bd: var(--c-crd-bd); --box-color: var(--c-crd); }
+        .tone-prf { --box-bg: var(--c-prf-bg); --box-bd: var(--c-prf-bd); --box-color: var(--c-prf); }
+        .tone-wal { --box-bg: var(--c-wal-bg); --box-bd: var(--c-wal-bd); --box-color: var(--c-wal); }
+        .tone-csh { --box-bg: var(--c-csh-bg); --box-bd: var(--c-csh-bd); --box-color: var(--c-csh); }
+        .tone-prv { --box-bg: var(--c-prv-bg); --box-bd: var(--c-prv-bd); --box-color: var(--c-prv); }
+        .tone-sht { --box-bg: var(--c-sht-bg); --box-bd: var(--c-sht-bd); --box-color: var(--c-sht); }
+        .tone-prt { --box-bg: var(--c-prt-bg); --box-bd: var(--c-prt-bd); --box-color: var(--c-prt); }
+        .tone-bdg { --box-bg: var(--c-bdg-bg); --box-bd: var(--c-bdg-bd); --box-color: var(--c-bdg); }
+
+        .scroll-top-fab {
+            position: fixed !important;
+            bottom: 24px !important;
+            left: 24px !important;
+            z-index: 2147483647 !important;
+            background: #0f172a !important;
+            color: #ffffff !important;
+            border: 2px solid #14b8a6 !important;
+            border-radius: 999px !important;
+            padding: 12px 18px !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="spot-intro" id="spotIntro">
+    <div class="spot-ring">
+        <div class="spot-badge">✦ نظام إدارة متكامل</div>
+        <h2>مركز أونلاين</h2>
+        <p>للخدمات التعليمية والإلكترونية<br>جاهزية كاملة للعمل المحلي والسحابي</p>
+        <button type="button" class="spot-btn" id="enterSpotBtn">الدخول إلى اللوحة</button>
+    </div>
+</div>
+
+<div class="container">
+    <header class="header-bar">
+        <div>
+            <h1>مركز أونلاين للخدمات التعليمية والإلكترونية</h1>
+            <p>لوحة التحكم الرئيسية — المخزون، الحسابات، المحافظ، النقدية، الأرباح، والمخصصات</p>
+        </div>
+        <div class="header-actions">
+            <a href="profits.html" class="btn green">+ أرباح قطعة بقطعة</a>
+            <a href="cash_count.html" class="btn blue">عد الفلوس</a>
+            <a href="wallets_count.html" class="btn teal">المحافظ</a>
+            <a href="budget.html" class="btn">الميزانية</a>
+            <button type="button" class="btn" id="exportBackupBtn">💾 حفظ نسخة</button>
+            <button type="button" class="btn" id="importBackupBtn">📥 استيراد نسخة</button>
+            <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none;">
+            <button type="button" class="btn" id="replaySpotBtn">إعادة الإنترو</button>
+            <button type="button" class="btn" onclick="if (window.ShopAuth && window.ShopAuth.logout) window.ShopAuth.logout();">تسجيل خروج</button>
+        </div>
+    </header>
+
+    <section class="kpi-grid">
+        <div class="kpi-card tone-inv">
+            <span>قيمة المخزون</span>
+            <strong id="kpiInventory">0.00</strong>
+        </div>
+        <div class="kpi-card tone-deb">
+            <span>المدينون (لنا)</span>
+            <strong id="kpiDebtors">0.00</strong>
+        </div>
+        <div class="kpi-card tone-crd">
+            <span>الدائنون (علينا)</span>
+            <strong id="kpiCreditors">0.00</strong>
+        </div>
+        <div class="kpi-card tone-wal">
+            <span>المحافظ الإلكترونية</span>
+            <strong id="kpiWallets">0.00</strong>
+        </div>
+        <div class="kpi-card tone-prf">
+            <span>أرباح قطعة بقطعة</span>
+            <strong id="kpiPieceProfits">0.00</strong>
+        </div>
+    </section>
+
+    <main class="cards-grid">
+        <article class="panel tone-inv">
+            <div>
+                <div class="panel-top">
+                    <h2>المخزون والبضاعة</h2>
+                    <span class="pill">📦 مخزون</span>
+                </div>
+                <p>إدارة الأصناف، التكلفة، أسعار البيع، والتحديث المتتابع.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashInventory">0.00</strong>
+                <a href="inventory.html">فتح المخزون</a>
+            </div>
+        </article>
+
+        <article class="panel tone-sht">
+            <div>
+                <div class="panel-top">
+                    <h2>النواقص</h2>
+                    <span class="pill">⚠️ أقل من 2</span>
+                </div>
+                <p>الأصناف التي رصيدها أقل من 2 وحساب تكلفة إعادة الشراء.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashShortages">0 صنف</strong>
+                <a href="shortages.html">فتح النواقص</a>
+            </div>
+        </article>
+
+        <article class="panel tone-deb">
+            <div>
+                <div class="panel-top">
+                    <h2>المدينون (لنا عند الناس)</h2>
+                    <span class="pill">🧾 عملاء</span>
+                </div>
+                <p>متابعة أرصدة العملاء، المحصل، والمتبقي مع البحث والطباعة.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashDebtors">0.00</strong>
+                <a href="debtors.html">فتح المدينون</a>
+            </div>
+        </article>
+
+        <article class="panel tone-crd">
+            <div>
+                <div class="panel-top">
+                    <h2>الدائنون (علينا للغير)</h2>
+                    <span class="pill">💳 موردون</span>
+                </div>
+                <p>تسجيل الموردين والالتزامات والمدفوعات وتقارير الديون.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashCreditors">0.00</strong>
+                <a href="creditors.html">فتح الدائنون</a>
+            </div>
+        </article>
+
+        <article class="panel tone-wal">
+            <div>
+                <div class="panel-top">
+                    <h2>المحافظ الإلكترونية</h2>
+                    <span class="pill">📱 فودافون كاش</span>
+                </div>
+                <p>متابعة أرصدة المحافظ، الحدود الشهرية، والتحويلات اليومية.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashWallets">0.00</strong>
+                <a href="wallets_count.html">فتح المحافظ</a>
+            </div>
+        </article>
+
+        <article class="panel tone-csh">
+            <div>
+                <div class="panel-top">
+                    <h2>عد النقدية (عد الفلوس)</h2>
+                    <span class="pill">💵 نقدية</span>
+                </div>
+                <p>حساب قيمة جميع الفئات النقدية وجمع الجدول وربطه بالميزانية.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashCash">0.00</strong>
+                <a href="cash_count.html">فتح عد الفلوس</a>
+            </div>
+        </article>
+
+        <article class="panel tone-prf">
+            <div>
+                <div class="panel-top">
+                    <h2>أرباح قطعة بقطعة</h2>
+                    <span class="pill">📈 أرباح</span>
+                </div>
+                <p>تسجيل ربح كل خدمة يومياً ومعرفة ربح اليوم وتعديل السجلات.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashPieceProfits">0.00</strong>
+                <a href="profits.html">فتح الأرباح</a>
+            </div>
+        </article>
+
+        <article class="panel tone-prt">
+            <div>
+                <div class="panel-top">
+                    <h2>الشركاء والحصص</h2>
+                    <span class="pill">🤝 شركاء</span>
+                </div>
+                <p>متابعة رؤوس الأموال، نسب المشاركة، وتوزيع الأرباح.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashPartners">نشط</strong>
+                <a href="shares.html">فتح الشركاء</a>
+            </div>
+        </article>
+
+        <article class="panel tone-bdg">
+            <div>
+                <div class="panel-top">
+                    <h2>الميزانية العامة</h2>
+                    <span class="pill">📊 ميزانية</span>
+                </div>
+                <p>حساب صافي المركز المالي وتوزيع الحصص والمخصصات.</p>
+            </div>
+            <div class="panel-foot">
+                <strong>نشط</strong>
+                <a href="budget.html">فتح الميزانية</a>
+            </div>
+        </article>
+
+        <article class="panel tone-prv">
+            <div>
+                <div class="panel-top">
+                    <h2>المخصصات الشهرية</h2>
+                    <span class="pill">🛠 مخصصات</span>
+                </div>
+                <p>تسجيل مخصص كل شهر (آلات وماكينات + إهلاك عام) وجمع الكل.</p>
+            </div>
+            <div class="panel-foot">
+                <strong id="dashProvision">0.00</strong>
+                <a href="provision.html">فتح المخصصات</a>
+            </div>
+        </article>
+    </main>
+</div>
+
+<button type="button" class="scroll-top-fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ لأعلى</button>
+
+<script>
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+    var CASH_STORAGE_KEY = "shop_cash_count_v3";
+    var PROV_LIST_KEY = "shop_provisions_monthly_v1";
+    var ITEMS_STORAGE_KEY = "shop_inventory_items_v1";
+    var DEBTORS_STORAGE_KEY = "shop_debtors_items_v1";
+    var CREDITORS_STORAGE_KEY = "shop_creditors_items_v1";
+
+    var BACKUP_KEYS = [
+        SUMMARY_KEY,
+        CASH_STORAGE_KEY,
+        PROV_LIST_KEY,
+        ITEMS_STORAGE_KEY,
+        DEBTORS_STORAGE_KEY,
+        CREDITORS_STORAGE_KEY,
+        "shop_profit_entries_v2",
+        "shop_wallets_list_v2",
+        "shop_wallets_v1",
+        "vodafone_wallets_v1",
+        "shop_partners_shares_v1"
+    ];
+
+    var spotIntro = document.getElementById("spotIntro");
+    var spotTimer = null;
+
+    function hideSpot() {
+        clearTimeout(spotTimer);
+        spotIntro.classList.add("gone");
+    }
+
+    function showSpot() {
+        clearTimeout(spotTimer);
+        spotIntro.classList.remove("gone");
+        spotTimer = setTimeout(hideSpot, 1250);
+    }
+
+    document.getElementById("enterSpotBtn").onclick = hideSpot;
+    document.getElementById("replaySpotBtn").onclick = showSpot;
+
+    function fmt(n) {
+        var v = parseFloat(n);
+        return (isNaN(v) ? 0 : v).toFixed(2);
+    }
+
+    function normalizeList(val) {
+        if (Array.isArray(val)) return val;
+        if (val && typeof val === "object" && Array.isArray(val.items)) return val.items;
+        return null;
+    }
+
+    function sumArrayField(key, fields) {
+        try {
+            var raw = localStorage.getItem(key);
+            if (!raw) return 0;
+            var data = JSON.parse(raw);
+            var arr = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+            return arr.reduce(function (acc, item) {
+                if (!item || typeof item !== "object") return acc;
+                for (var i = 0; i < fields.length; i++) {
+                    var val = parseFloat(item[fields[i]]);
+                    if (!isNaN(val)) return acc + val;
+                }
+                return acc;
+            }, 0);
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function sumProvisionsList() {
+        try {
+            var raw = localStorage.getItem(PROV_LIST_KEY);
+            if (!raw) return 0;
+            var arr = JSON.parse(raw);
+            if (!Array.isArray(arr)) return 0;
+            return arr.reduce(function (acc, item) {
+                if (!item || typeof item !== "object") return acc;
+                var m = parseFloat(item.machines) || 0;
+                var d = parseFloat(item.depreciation) || 0;
+                return acc + m + d;
+            }, 0);
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function readCashTotal() {
+        try {
+            var raw = localStorage.getItem(CASH_STORAGE_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.totalCash !== undefined && !isNaN(parseFloat(parsed.totalCash))) {
+                return parseFloat(parsed.totalCash);
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function countShortages() {
+        try {
+            var raw = localStorage.getItem(ITEMS_STORAGE_KEY);
+            var arr = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(arr)) return 0;
+            return arr.filter(function (item) {
+                return (parseFloat(item && item.qty) || 0) < 2;
+            }).length;
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function loadDashboardNumbers() {
+        var summary = {
+            inventory: 0,
+            debtors: 0,
+            creditors: 0,
+            wallets: 0,
+            cash: 0,
+            provision: 0,
+            pieceProfits: 0
+        };
+        try {
+            var raw = localStorage.getItem(SUMMARY_KEY);
+            if (raw) {
+                var parsed = JSON.parse(raw) || {};
+                delete parsed.expenses;
+                summary = Object.assign(summary, parsed);
+            }
+        } catch (e) {}
+
+        var inventory = parseFloat(summary.inventory) || sumArrayField(ITEMS_STORAGE_KEY, ["total", "value"]);
+        var debtors = parseFloat(summary.debtors) || 0;
+        var creditors = parseFloat(summary.creditors) || 0;
+
+        var wallets = parseFloat(summary.wallets ?? summary.walletsBalance) ||
+            sumArrayField("shop_wallets_list_v2", ["balance", "amount"]) ||
+            sumArrayField("shop_wallets_v1", ["balance", "amount"]) ||
+            sumArrayField("vodafone_wallets_v1", ["balance", "amount"]);
+
+        var cashFromStorage = readCashTotal();
+        var cash = (cashFromStorage !== null) ? cashFromStorage : (parseFloat(summary.cash) || 0);
+
+        var provision = (summary.provision !== undefined && summary.provision !== null && !isNaN(parseFloat(summary.provision)))
+            ? parseFloat(summary.provision)
+            : sumProvisionsList();
+
+        var pieceProfits = parseFloat(summary.pieceProfits) ||
+            sumArrayField("shop_profit_entries_v2", ["profit", "amount"]);
+
+        document.getElementById("kpiInventory").textContent = fmt(inventory);
+        document.getElementById("kpiDebtors").textContent = fmt(debtors);
+        document.getElementById("kpiCreditors").textContent = fmt(creditors);
+        document.getElementById("kpiWallets").textContent = fmt(wallets);
+        document.getElementById("kpiPieceProfits").textContent = fmt(pieceProfits);
+
+        document.getElementById("dashInventory").textContent = fmt(inventory);
+        document.getElementById("dashShortages").textContent = countShortages() + " صنف";
+        document.getElementById("dashDebtors").textContent = fmt(debtors);
+        document.getElementById("dashCreditors").textContent = fmt(creditors);
+        document.getElementById("dashWallets").textContent = fmt(wallets);
+        document.getElementById("dashCash").textContent = fmt(cash);
+        document.getElementById("dashPieceProfits").textContent = fmt(pieceProfits);
+        document.getElementById("dashProvision").textContent = fmt(provision);
+
+        try {
+            var partnersRaw = localStorage.getItem("shop_partners_shares_v1");
+            if (partnersRaw) {
+                var pData = JSON.parse(partnersRaw);
+                var pCount = Array.isArray(pData) ? pData.length : (pData && Array.isArray(pData.partners) ? pData.partners.length : 0);
+                if (pCount > 0) document.getElementById("dashPartners").textContent = pCount + " شركاء";
+            }
+        } catch (e) {}
+    }
+
+    function exportBackupJson() {
+        var dump = {
+            exportedAt: new Date().toISOString(),
+            data: {}
+        };
+        BACKUP_KEYS.forEach(function (k) {
+            var raw = localStorage.getItem(k);
+            if (raw !== null) {
+                try {
+                    var parsed = JSON.parse(raw);
+                    if (k === SUMMARY_KEY && parsed && typeof parsed === "object") {
+                        delete parsed.expenses;
+                    }
+                    dump.data[k] = parsed;
+                } catch (e) {
+                    dump.data[k] = raw;
+                }
+            }
+        });
+        var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "shop-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function applyBackupData(payload) {
+        var data = (payload && typeof payload === "object" && payload.data && typeof payload.data === "object")
+            ? payload.data
+            : payload;
+        if (!data || typeof data !== "object") {
+            alert("ملف النسخة الاحتياطية غير صالح.");
+            return;
+        }
+        if (!confirm("هل أنت متأكد من استيراد هذه النسخة؟ سيتم استبدال البيانات الحالية بالموجودة في الملف.")) {
+            return;
+        }
+
+        if (window.ShopCloud && typeof window.ShopCloud.pausePull === "function") {
+            window.ShopCloud.pausePull(12000);
+        }
+
+        var debtorsCount = 0;
+        var creditorsCount = 0;
+        var importedKeys = 0;
+
+        Object.keys(data).forEach(function (k) {
+            if (BACKUP_KEYS.indexOf(k) === -1) return;
+            var val = data[k];
+            if (typeof val === "string") {
+                try { val = JSON.parse(val); } catch (e) {}
+            }
+
+            if (k === DEBTORS_STORAGE_KEY || k === CREDITORS_STORAGE_KEY) {
+                var list = normalizeList(val);
+                if (list) {
+                    val = list;
+                    if (k === DEBTORS_STORAGE_KEY) debtorsCount = list.length;
+                    if (k === CREDITORS_STORAGE_KEY) creditorsCount = list.length;
+                }
+            }
+
+            if (k === SUMMARY_KEY && val && typeof val === "object") {
+                delete val.expenses;
+            }
+
+            var strVal = (typeof val === "string") ? val : JSON.stringify(val);
+            localStorage.setItem(k, strVal);
+            importedKeys++;
+
+            if (window.ShopCloud && typeof window.ShopCloud.push === "function") {
+                window.ShopCloud.push(k, val);
+            }
+        });
+
+        loadDashboardNumbers();
+        alert(
+            "تم استيراد " + importedKeys + " مفاتيح بنجاح.\n" +
+            "المدينون: " + debtorsCount + " سجل\n" +
+            "الدائنون: " + creditorsCount + " سجل"
+        );
+        window.location.reload();
+    }
+
+    var exportBtn = document.getElementById("exportBackupBtn");
+    var importBtn = document.getElementById("importBackupBtn");
+    var importFile = document.getElementById("importBackupFile");
+
+    if (exportBtn) exportBtn.onclick = exportBackupJson;
+    if (importBtn && importFile) {
+        importBtn.onclick = function () { importFile.value = ""; importFile.click(); };
+        importFile.onchange = function () {
+            var file = importFile.files && importFile.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+                try {
+                    var parsed = JSON.parse(reader.result);
+                    applyBackupData(parsed);
+                } catch (e) {
+                    alert("تعذر قراءة ملف JSON.");
+                }
+            };
+            reader.readAsText(file);
+        };
+    }
+
+    window.onload = function () {
+        if (sessionStorage.getItem("spot_intro_seen_v2") === "1") {
+            spotIntro.classList.add("gone");
+        } else {
+            sessionStorage.setItem("spot_intro_seen_v2", "1");
+            spotTimer = setTimeout(hideSpot, 1250);
+        }
+
+        loadDashboardNumbers();
+        if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+            BACKUP_KEYS.forEach(function (key) {
+                window.ShopCloud.onUpdate(key, loadDashboardNumbers);
+            });
+        }
+    };
+</script>
+</body>
+</html>

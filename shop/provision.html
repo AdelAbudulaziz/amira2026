@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المخصصات الشهرية - مركز اونلاين للخدمات التعليمية والالكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2f7 0%, #dbe4ee 100%);
+            color: #0f172a;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        .header-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 26px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-right: 6px solid #475569;
+        }
+        .header-box h1 {
+            margin: 0;
+            font-size: 21px;
+            color: #334155;
+        }
+        .header-box p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nav-btn:hover {
+            background: #1e293b;
+        }
+        .nav-btn.budget {
+            background: #16a34a;
+        }
+        .nav-btn.budget:hover {
+            background: #15803d;
+        }
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .form-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #cbd5e1;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+        .form-group input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #475569;
+        }
+        .preview-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            padding: 0 14px;
+            height: 40px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        #saveProvBtn {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            height: 40px;
+            white-space: nowrap;
+        }
+        #saveProvBtn:hover {
+            background-color: #15803d;
+        }
+        #saveProvBtn.editing {
+            background-color: #2563eb;
+        }
+        #cancelProvBtn {
+            display: none;
+            background-color: #64748b;
+            color: #ffffff;
+            border: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            height: 40px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+        th, td {
+            padding: 12px 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+        tbody tr.active-edit {
+            background-color: #dbeafe;
+        }
+        .month-cell {
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .row-sum-cell {
+            font-weight: bold;
+            color: #b91c1c;
+        }
+        .edit-btn {
+            background-color: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+        .del-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+        tfoot {
+            background-color: #fef2f2;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        tfoot td {
+            padding: 15px 10px;
+            border-top: 2px solid #dc2626;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+            .header-actions,
+            .form-box,
+            th.col-actions,
+            td.col-actions {
+                display: none !important;
+            }
+            .header-box,
+            .card-box {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 8px 0 !important;
+            }
+            thead {
+                background-color: #e2e8f0 !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th, td {
+                border: 1px solid #475569 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h1>المخصصات الشهرية — مركز اونلاين للخدمات التعليمية والالكترونية</h1>
+            <p>تسجيل مخصص كل شهر على حدة (آلات وماكينات + إهلاك عام) وجمع كل المخصصات</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="nav-btn" onclick="window.print()">🖨 طباعة</button>
+            <a href="budget.html" class="nav-btn budget">← العودة للميزانية</a>
+            <a href="index.html" class="nav-btn">الشاشة الرئيسية</a>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="form-box">
+            <div class="form-group">
+                <label for="monthInput">الشهر / التاريخ</label>
+                <input type="text" id="monthInput" placeholder="مثال: ديسمبر 2026 أو 2026-12">
+            </div>
+
+            <div class="form-group">
+                <label for="machinesInput">مخصص آلات وماكينات</label>
+                <input type="number" id="machinesInput" placeholder="0.00" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="depreciationInput">مخصص الإهلاك العام</label>
+                <input type="number" id="depreciationInput" placeholder="0.00" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="notesInput">ملاحظات</label>
+                <input type="text" id="notesInput" placeholder="ملاحظات الشهر">
+            </div>
+
+            <div class="preview-box" id="monthTotalPreview">إجمالي الشهر: 0.00</div>
+
+            <div class="btn-group">
+                <button type="button" id="saveProvBtn">+ إضافة الشهر</button>
+                <button type="button" id="cancelProvBtn">إلغاء</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 65px;">مسلسل</th>
+                        <th>الشهر / التاريخ</th>
+                        <th>مخصص آلات وماكينات</th>
+                        <th>مخصص الإهلاك العام</th>
+                        <th>إجمالي الشهر</th>
+                        <th>ملاحظات</th>
+                        <th class="col-actions" style="width: 145px;">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="provisionsBody"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2" style="text-align: left; padding-left: 15px; color: #0f172a;">
+                            إجمالي كل المخصصات:
+                        </td>
+                        <td id="totalMachinesAll">0.00</td>
+                        <td id="totalDepreciationAll">0.00</td>
+                        <td id="totalProvisionsAll" style="color: #b91c1c; font-size: 17px;">0.00</td>
+                        <td colspan="2" style="color: #64748b; font-size: 13px; font-weight: normal;" id="provMonthsCount">
+                            عدد الشهور: 0
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+window.onload = function () {
+    var PROV_LIST_KEY = "shop_provisions_monthly_v1";
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+
+    var monthInput = document.getElementById("monthInput");
+    var machinesInput = document.getElementById("machinesInput");
+    var depreciationInput = document.getElementById("depreciationInput");
+    var notesInput = document.getElementById("notesInput");
+    var monthTotalPreview = document.getElementById("monthTotalPreview");
+
+    var saveProvBtn = document.getElementById("saveProvBtn");
+    var cancelProvBtn = document.getElementById("cancelProvBtn");
+    var provisionsBody = document.getElementById("provisionsBody");
+
+    var provisionsList = [];
+    var editingIndex = -1;
+
+    function pushCloud(key, val) {
+        if (window.ShopCloud && typeof window.ShopCloud.push === "function") {
+            window.ShopCloud.push(key, val);
+        }
+    }
+
+    function getDefaultMonth() {
+        var months = [
+            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+            "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+        ];
+        var d = new Date();
+        return months[d.getMonth()] + " " + d.getFullYear();
+    }
+
+    function updateRowPreview() {
+        var m = parseFloat(machinesInput.value) || 0;
+        var dep = parseFloat(depreciationInput.value) || 0;
+        monthTotalPreview.textContent = "إجمالي الشهر: " + (m + dep).toFixed(2);
+    }
+
+    function saveAndSyncTotal(grandTotal, skipCloudPush) {
+        try {
+            localStorage.setItem(PROV_LIST_KEY, JSON.stringify(provisionsList));
+
+            var sumObj = { inventory: 0, creditors: 0, debtors: 0 };
+            var oldSum = localStorage.getItem(SUMMARY_KEY);
+            if (oldSum) {
+                sumObj = Object.assign(sumObj, JSON.parse(oldSum) || {});
+            }
+            delete sumObj.expenses;
+            sumObj.provision = grandTotal;
+            localStorage.setItem(SUMMARY_KEY, JSON.stringify(sumObj));
+
+            if (!skipCloudPush) {
+                pushCloud(PROV_LIST_KEY, provisionsList);
+                pushCloud(SUMMARY_KEY, sumObj);
+            }
+        } catch (e) {}
+    }
+
+    function loadProvisions() {
+        try {
+            var raw = localStorage.getItem(PROV_LIST_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            provisionsList = Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            provisionsList = [];
+        }
+        renderTable(true);
+    }
+
+    function resetForm() {
+        monthInput.value = getDefaultMonth();
+        machinesInput.value = "";
+        depreciationInput.value = "";
+        notesInput.value = "";
+        updateRowPreview();
+        monthInput.focus();
+    }
+
+    function exitEditMode() {
+        editingIndex = -1;
+        saveProvBtn.textContent = "+ إضافة الشهر";
+        saveProvBtn.className = "";
+        cancelProvBtn.style.display = "none";
+        resetForm();
+    }
+
+    function renderTable(skipCloudPush) {
+        provisionsBody.innerHTML = "";
+        var sumMachines = 0;
+        var sumDep = 0;
+        var sumAll = 0;
+
+        if (provisionsList.length === 0) {
+            provisionsBody.innerHTML = "<tr><td colspan='7' class='empty-msg'>لا توجد مخصصات شهرية مسجلة بعد — أضف أول شهر من الأعلى</td></tr>";
+        } else {
+            for (var i = 0; i < provisionsList.length; i++) {
+                (function (idx) {
+                    var item = provisionsList[idx];
+                    var mVal = parseFloat(item.machines) || 0;
+                    var dVal = parseFloat(item.depreciation) || 0;
+                    var rowSum = mVal + dVal;
+
+                    sumMachines += mVal;
+                    sumDep += dVal;
+                    sumAll += rowSum;
+
+                    var tr = document.createElement("tr");
+                    if (idx === editingIndex) tr.className = "active-edit";
+
+                    var tdSerial = document.createElement("td"); tdSerial.textContent = idx + 1;
+                    var tdMonth = document.createElement("td"); tdMonth.className = "month-cell"; tdMonth.textContent = item.month || "";
+                    var tdMachines = document.createElement("td"); tdMachines.textContent = mVal.toFixed(2);
+                    var tdDep = document.createElement("td"); tdDep.textContent = dVal.toFixed(2);
+                    var tdRowSum = document.createElement("td"); tdRowSum.className = "row-sum-cell"; tdRowSum.textContent = rowSum.toFixed(2);
+                    var tdNotes = document.createElement("td"); tdNotes.textContent = item.notes || "-";
+                    var tdAction = document.createElement("td"); tdAction.className = "col-actions";
+
+                    var editBtn = document.createElement("button");
+                    editBtn.type = "button"; editBtn.className = "edit-btn"; editBtn.textContent = "تعديل";
+                    editBtn.onclick = function () {
+                        editingIndex = idx;
+                        monthInput.value = item.month || "";
+                        machinesInput.value = mVal;
+                        depreciationInput.value = dVal;
+                        notesInput.value = item.notes || "";
+                        saveProvBtn.textContent = "حفظ التعديل";
+                        saveProvBtn.className = "editing";
+                        cancelProvBtn.style.display = "inline-block";
+                        updateRowPreview();
+                        renderTable(true);
+                        monthInput.focus();
+                    };
+
+                    var delBtn = document.createElement("button");
+                    delBtn.type = "button"; delBtn.className = "del-btn"; delBtn.textContent = "حذف";
+                    delBtn.onclick = function () {
+                        if (!confirm("هل أنت متأكد أنك تريد حذف مخصص شهر: (" + item.month + ")؟")) return;
+                        if (editingIndex === idx) exitEditMode();
+                        else if (editingIndex > idx) editingIndex--;
+                        provisionsList.splice(idx, 1);
+                        renderTable(false);
+                    };
+
+                    tdAction.appendChild(editBtn);
+                    tdAction.appendChild(delBtn);
+
+                    tr.appendChild(tdSerial);
+                    tr.appendChild(tdMonth);
+                    tr.appendChild(tdMachines);
+                    tr.appendChild(tdDep);
+                    tr.appendChild(tdRowSum);
+                    tr.appendChild(tdNotes);
+                    tr.appendChild(tdAction);
+                    provisionsBody.appendChild(tr);
+                })(i);
+            }
+        }
+
+        document.getElementById("totalMachinesAll").textContent = sumMachines.toFixed(2);
+        document.getElementById("totalDepreciationAll").textContent = sumDep.toFixed(2);
+        document.getElementById("totalProvisionsAll").textContent = sumAll.toFixed(2);
+        document.getElementById("provMonthsCount").textContent = "عدد الشهور: " + provisionsList.length;
+
+        saveAndSyncTotal(sumAll, skipCloudPush);
+    }
+
+    machinesInput.oninput = updateRowPreview;
+    machinesInput.onchange = updateRowPreview;
+    depreciationInput.oninput = updateRowPreview;
+    depreciationInput.onchange = updateRowPreview;
+
+    saveProvBtn.onclick = function () {
+        var mLabel = monthInput.value.trim();
+        var mVal = parseFloat(machinesInput.value) || 0;
+        var dVal = parseFloat(depreciationInput.value) || 0;
+        var nVal = notesInput.value.trim();
+
+        if (!mLabel) {
+            alert("من فضلك اكتب الشهر أو التاريخ");
+            monthInput.focus();
+            return;
+        }
+
+        var record = {
+            month: mLabel,
+            machines: mVal,
+            depreciation: dVal,
+            notes: nVal
+        };
+
+        if (editingIndex >= 0) {
+            provisionsList[editingIndex] = record;
+            exitEditMode();
+        } else {
+            provisionsList.push(record);
+            resetForm();
+        }
+
+        renderTable(false);
+    };
+
+    cancelProvBtn.onclick = function () {
+        exitEditMode();
+        renderTable(true);
+    };
+
+    monthInput.value = getDefaultMonth();
+    updateRowPreview();
+    loadProvisions();
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        window.ShopCloud.onUpdate(PROV_LIST_KEY, function () {
+            if (editingIndex === -1) loadProvisions();
+        });
+    }
+};
+</script>
+
+</body>
+</html>

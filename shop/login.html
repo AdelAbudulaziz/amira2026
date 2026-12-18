@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - مركز اونلاين للخدمات التعليمية والالكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #0f172a;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 26px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+            border-top: 6px solid #2563eb;
+        }
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            color: #0f172a;
+        }
+        .subtitle {
+            margin: 0 0 22px 0;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: #ffffff;
+        }
+        .error-box {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        .login-btn {
+            width: 100%;
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .login-btn:hover {
+            background: #15803d;
+        }
+        .hint-box {
+            margin-top: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <span class="badge">بوابة الدخول والصلاحيات</span>
+    <h1>مركز اونلاين للخدمات التعليمية والالكترونية</h1>
+    <p class="subtitle">اختر الحساب وسجّل الدخول للمتابعة حسب الصلاحيات المحددة</p>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="userSelect">الحساب</label>
+            <select id="userSelect">
+                <option value="admin">عادل (مدير النظام — صلاحية كاملة)</option>
+                <option value="omar">عمر (محدد الصلاحيات)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="passInput">كلمة المرور</label>
+            <input type="password" id="passInput" placeholder="أدخل كلمة المرور" required>
+        </div>
+
+        <button type="submit" class="login-btn">تسجيل الدخول</button>
+    </form>
+
+   
+
+<script>
+window.onload = function () {
+    var SESSION_KEY = "shop_active_session_v1";
+
+    // كلمات المرور الافتراضية للتجربة المحلية (يمكن تغييرها بسهولة)
+    var accounts = {
+        admin: {
+            username: "admin",
+            displayName: "عادل",
+            role: "admin",
+            pass: "07770505",
+            allowedPages: ["*"]
+        },
+        omar: {
+            username: "omar",
+            displayName: "عمر",
+            role: "limited",
+            pass: "123",
+            allowedPages: [
+                "index.html",
+                "cash_count.html",
+                "wallets_count.html",
+                "inventory.html",
+                "debtors.html",
+                "creditors.html"
+            ]
+        }
+    };
+
+    var loginForm = document.getElementById("loginForm");
+    var userSelect = document.getElementById("userSelect");
+    var passInput = document.getElementById("passInput");
+    var errorBox = document.getElementById("errorBox");
+
+    loginForm.onsubmit = function (e) {
+        e.preventDefault();
+        var selectedKey = userSelect.value;
+        var enteredPass = passInput.value;
+        var acc = accounts[selectedKey];
+
+        if (!acc || enteredPass !== acc.pass) {
+            errorBox.textContent = "كلمة المرور غير صحيحة لهذا الحساب.";
+            errorBox.style.display = "block";
+            passInput.focus();
+            return;
+        }
+
+        errorBox.style.display = "none";
+
+        try {
+            localStorage.setItem(SESSION_KEY, JSON.stringify({
+                username: acc.username,
+                displayName: acc.displayName,
+                role: acc.role,
+                allowedPages: acc.allowedPages,
+                loginAt: new Date().toISOString()
+            }));
+        } catch (err) {}
+
+        window.location.href = "index.html";
+    };
+};
+</script>
+
+</body>
+</html>

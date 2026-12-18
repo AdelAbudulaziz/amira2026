@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رصيد المحافظ الإلكترونية - مركز اونلاين للخدمات التعليمية والالكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2f7 0%, #dbe4ee 100%);
+            color: #0f172a;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        .header-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 26px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-right: 6px solid #7c3aed;
+        }
+        .header-box h1 {
+            margin: 0;
+            font-size: 21px;
+            color: #6d28d9;
+        }
+        .header-box p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .nav-btn:hover {
+            background: #1e293b;
+        }
+        .nav-btn.budget {
+            background: #16a34a;
+        }
+        .nav-btn.budget:hover {
+            background: #15803d;
+        }
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .form-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #cbd5e1;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 170px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+        .form-group input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        #saveWalletBtn {
+            background-color: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            height: 40px;
+        }
+        #saveWalletBtn:hover {
+            background-color: #6d28d9;
+        }
+        #saveWalletBtn.editing {
+            background-color: #2563eb;
+        }
+        #saveWalletBtn.editing:hover {
+            background-color: #1d4ed8;
+        }
+        #cancelEditBtn {
+            display: none;
+            background-color: #64748b;
+            color: #ffffff;
+            border: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            height: 40px;
+        }
+        #cancelEditBtn:hover {
+            background-color: #475569;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+        th, td {
+            padding: 12px 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tbody tr:hover {
+            background-color: #f5f3ff;
+        }
+        tbody tr.active-edit {
+            background-color: #ede9fe;
+        }
+        .wallet-label {
+            font-weight: bold;
+            color: #5b21b6;
+        }
+        .wallet-phone {
+            font-weight: bold;
+            color: #0f172a;
+            direction: ltr;
+            display: inline-block;
+        }
+        .bal-input {
+            width: 145px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        .bal-input:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+        .bal-view {
+            font-weight: bold;
+            color: #15803d;
+            font-size: 15px;
+        }
+        .edit-btn {
+            background-color: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 6px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+        .edit-btn:hover {
+            background-color: #b45309;
+        }
+        .del-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 6px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .del-btn:hover {
+            background-color: #b91c1c;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+        tfoot {
+            background-color: #f0fdf4;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        tfoot td {
+            padding: 15px 12px;
+            border-top: 2px solid #16a34a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h1>رصيد المحافظ الإلكترونية — مركز اونلاين للخدمات التعليمية والالكترونية</h1>
+            <p>إضافة وتعديل وحذف المحافظ والأرصدة وحساب الإجمالي تلقائياً</p>
+        </div>
+        <div class="header-actions">
+            <a href="budget.html" class="nav-btn budget">← العودة للميزانية</a>
+            <a href="index.html" class="nav-btn">الشاشة الرئيسية</a>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="form-box">
+            <div class="form-group">
+                <label for="walletTitleInput">اسم / وصف المحفظة</label>
+                <input type="text" id="walletTitleInput" placeholder="مثال: المحفظة الخامسة">
+            </div>
+
+            <div class="form-group">
+                <label for="walletPhoneInput">رقم المحفظة</label>
+                <input type="text" id="walletPhoneInput" placeholder="مثال: 010xxxxxxxx">
+            </div>
+
+            <div class="form-group">
+                <label for="walletBalanceInput">الرصيد</label>
+                <input type="number" id="walletBalanceInput" placeholder="0.00" step="any">
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="saveWalletBtn">+ إضافة محفظة</button>
+                <button type="button" id="cancelEditBtn">إلغاء</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 65px;">مسلسل</th>
+                        <th>المحفظة</th>
+                        <th>رقم المحفظة</th>
+                        <th>تعديل الرصيد</th>
+                        <th>رصيد المحفظة</th>
+                        <th style="width: 150px;">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="walletsBody"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" style="text-align: left; padding-left: 18px; color: #0f172a;">إجمالي أرصدة المحافظ:</td>
+                        <td id="totalWalletsBalance" style="color: #15803d; font-size: 18px;">0.00</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+window.onload = function () {
+    var WALLETS_KEY = "shop_wallets_list_v2";
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+
+    var defaultWallets = [
+        { title: "المحفظة", phone: "01003076076", balance: 0 },
+        { title: "المحفظة الثانية", phone: "0106129258", balance: 0 },
+        { title: "المحفظة الثالثة", phone: "01006317903", balance: 0 },
+        { title: "المحفظة الرابعة", phone: "0101727770", balance: 0 }
+    ];
+
+    var walletsBody = document.getElementById("walletsBody");
+    var totalWalletsBalanceEl = document.getElementById("totalWalletsBalance");
+
+    var walletTitleInput = document.getElementById("walletTitleInput");
+    var walletPhoneInput = document.getElementById("walletPhoneInput");
+    var walletBalanceInput = document.getElementById("walletBalanceInput");
+    var saveWalletBtn = document.getElementById("saveWalletBtn");
+    var cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    var walletsList = [];
+    var editingIndex = -1;
+
+    function pushCloud(key, val) {
+        if (window.ShopCloud && typeof window.ShopCloud.push === "function") {
+            window.ShopCloud.push(key, val);
+        }
+    }
+
+    function loadWallets() {
+        try {
+            var raw = localStorage.getItem(WALLETS_KEY);
+            if (raw !== null) {
+                var parsed = JSON.parse(raw);
+                walletsList = Array.isArray(parsed) ? parsed : [];
+            } else {
+                walletsList = defaultWallets.slice();
+            }
+        } catch (e) {
+            walletsList = defaultWallets.slice();
+        }
+        renderTable(true);
+    }
+
+    function saveAndSyncTotal(sumTotal, skipCloudPush) {
+        try {
+            localStorage.setItem(WALLETS_KEY, JSON.stringify(walletsList));
+
+            var sumObj = { inventory: 0, creditors: 0, debtors: 0 };
+            var oldSum = localStorage.getItem(SUMMARY_KEY);
+            if (oldSum) {
+                sumObj = Object.assign(sumObj, JSON.parse(oldSum) || {});
+            }
+            delete sumObj.expenses;
+            sumObj.wallets = sumTotal;
+            sumObj.walletsBalance = sumTotal;
+            localStorage.setItem(SUMMARY_KEY, JSON.stringify(sumObj));
+
+            if (!skipCloudPush) {
+                pushCloud(WALLETS_KEY, walletsList);
+                pushCloud(SUMMARY_KEY, sumObj);
+            }
+        } catch (e) {}
+    }
+
+    function recomputeTotalOnly() {
+        var totalSum = 0;
+        for (var i = 0; i < walletsList.length; i++) {
+            totalSum += (parseFloat(walletsList[i].balance) || 0);
+        }
+        totalWalletsBalanceEl.textContent = totalSum.toFixed(2);
+        saveAndSyncTotal(totalSum, false);
+    }
+
+    function resetForm() {
+        walletTitleInput.value = "";
+        walletPhoneInput.value = "";
+        walletBalanceInput.value = "";
+        walletTitleInput.focus();
+    }
+
+    function exitEditMode() {
+        editingIndex = -1;
+        saveWalletBtn.textContent = "+ إضافة محفظة";
+        saveWalletBtn.className = "";
+        cancelEditBtn.style.display = "none";
+        resetForm();
+    }
+
+    function renderTable(skipCloudPush) {
+        walletsBody.innerHTML = "";
+        var totalSum = 0;
+
+        if (walletsList.length === 0) {
+            var trEmpty = document.createElement("tr");
+            var tdEmpty = document.createElement("td");
+            tdEmpty.colSpan = 6;
+            tdEmpty.className = "empty-msg";
+            tdEmpty.textContent = "لا توجد محافظ مسجلة حالياً — أضف محفظة جديدة من الأعلى";
+            trEmpty.appendChild(tdEmpty);
+            walletsBody.appendChild(trEmpty);
+        } else {
+            for (var i = 0; i < walletsList.length; i++) {
+                (function (idx) {
+                    var w = walletsList[idx];
+                    var bal = parseFloat(w.balance) || 0;
+                    totalSum += bal;
+
+                    var tr = document.createElement("tr");
+                    if (idx === editingIndex) {
+                        tr.className = "active-edit";
+                    }
+
+                    var tdSerial = document.createElement("td");
+                    tdSerial.textContent = idx + 1;
+
+                    var tdTitle = document.createElement("td");
+                    tdTitle.className = "wallet-label";
+                    tdTitle.textContent = w.title;
+
+                    var tdPhone = document.createElement("td");
+                    var phoneSpan = document.createElement("span");
+                    phoneSpan.className = "wallet-phone";
+                    phoneSpan.textContent = w.phone;
+                    tdPhone.appendChild(phoneSpan);
+
+                    var tdInput = document.createElement("td");
+                    var input = document.createElement("input");
+                    input.type = "number";
+                    input.className = "bal-input";
+                    input.step = "any";
+                    input.value = bal;
+
+                    var tdView = document.createElement("td");
+                    tdView.className = "bal-view";
+                    tdView.textContent = bal.toFixed(2);
+
+                    function onBalChange() {
+                        var val = parseFloat(input.value) || 0;
+                        walletsList[idx].balance = val;
+                        tdView.textContent = val.toFixed(2);
+                        if (editingIndex === idx) {
+                            walletBalanceInput.value = val;
+                        }
+                        recomputeTotalOnly();
+                    }
+                    input.onkeyup = onBalChange;
+                    input.onchange = onBalChange;
+
+                    tdInput.appendChild(input);
+
+                    var tdAction = document.createElement("td");
+
+                    var editBtn = document.createElement("button");
+                    editBtn.type = "button";
+                    editBtn.className = "edit-btn";
+                    editBtn.textContent = "تعديل";
+                    editBtn.onclick = function () {
+                        editingIndex = idx;
+                        walletTitleInput.value = w.title;
+                        walletPhoneInput.value = w.phone;
+                        walletBalanceInput.value = bal;
+                        saveWalletBtn.textContent = "حفظ التعديل";
+                        saveWalletBtn.className = "editing";
+                        cancelEditBtn.style.display = "inline-block";
+                        renderTable(true);
+                        walletTitleInput.focus();
+                    };
+
+                    var delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "del-btn";
+                    delBtn.textContent = "حذف";
+                    delBtn.onclick = function () {
+                        var sure = confirm("هل أنت متأكد أنك تريد حذف المحفظة: (" + w.title + " - " + w.phone + ")؟");
+                        if (!sure) return;
+                        if (editingIndex === idx) {
+                            exitEditMode();
+                        } else if (editingIndex > idx) {
+                            editingIndex--;
+                        }
+                        walletsList.splice(idx, 1);
+                        renderTable(false);
+                    };
+
+                    tdAction.appendChild(editBtn);
+                    tdAction.appendChild(delBtn);
+
+                    tr.appendChild(tdSerial);
+                    tr.appendChild(tdTitle);
+                    tr.appendChild(tdPhone);
+                    tr.appendChild(tdInput);
+                    tr.appendChild(tdView);
+                    tr.appendChild(tdAction);
+                    walletsBody.appendChild(tr);
+                })(i);
+            }
+        }
+
+        totalWalletsBalanceEl.textContent = totalSum.toFixed(2);
+        saveAndSyncTotal(totalSum, skipCloudPush);
+    }
+
+    saveWalletBtn.onclick = function () {
+        var titleVal = walletTitleInput.value.replace(/^\s+|\s+$/g, "");
+        var phoneVal = walletPhoneInput.value.replace(/^\s+|\s+$/g, "");
+        var balVal = parseFloat(walletBalanceInput.value);
+        if (isNaN(balVal)) balVal = 0;
+
+        if (!phoneVal) {
+            alert("من فضلك اكتب رقم المحفظة");
+            walletPhoneInput.focus();
+            return;
+        }
+
+        if (!titleVal) {
+            titleVal = "محفظة " + (editingIndex >= 0 ? editingIndex + 1 : walletsList.length + 1);
+        }
+
+        var walletObj = {
+            title: titleVal,
+            phone: phoneVal,
+            balance: balVal
+        };
+
+        if (editingIndex >= 0) {
+            walletsList[editingIndex] = walletObj;
+            exitEditMode();
+        } else {
+            walletsList.push(walletObj);
+            resetForm();
+        }
+
+        renderTable(false);
+    };
+
+    cancelEditBtn.onclick = function () {
+        exitEditMode();
+        renderTable(true);
+    };
+
+    loadWallets();
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        window.ShopCloud.onUpdate(WALLETS_KEY, function () {
+            if (editingIndex === -1) loadWallets();
+        });
+    }
+};
+</script>
+
+</body>
+</html>

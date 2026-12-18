@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة الأصناف والمخزون</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            margin-top: 0;
+            color: #1f2d3d;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .form-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #dcdcdc;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 145px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        .form-group input {
+            padding: 9px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        #addBtn {
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            height: 38px;
+        }
+        #addBtn:hover {
+            background-color: #219150;
+        }
+        #addBtn.editing {
+            background-color: #2980b9;
+        }
+        #addBtn.editing:hover {
+            background-color: #1f6391;
+        }
+        #cancelBtn {
+            display: none;
+            background-color: #7f8c8d;
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            height: 38px;
+        }
+        #cancelBtn:hover {
+            background-color: #636e72;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        thead {
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        th, td {
+            padding: 11px 8px;
+            border: 1px solid #ccc;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tbody tr.active-edit {
+            background-color: #eaf4fc;
+        }
+        .total-cell {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .edit-btn {
+            background-color: #f39c12;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+        .edit-btn:hover {
+            background-color: #d68910;
+        }
+        .del-btn {
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .del-btn:hover {
+            background-color: #c0392b;
+        }
+        tfoot {
+            background-color: #ecf0f1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>جدول الأصناف والتكلفة</h2>
+
+    <div class="form-box">
+        <div class="form-group">
+            <label for="nameInput">اسم السلعة</label>
+            <input type="text" id="nameInput" placeholder="مثال: أرز 5 كجم">
+        </div>
+        <div class="form-group">
+            <label for="costInput">التكلفة</label>
+            <input type="number" id="costInput" placeholder="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="priceInput">سعر البيع</label>
+            <input type="number" id="priceInput" placeholder="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="qtyInput">العدد</label>
+            <input type="number" id="qtyInput" placeholder="0" step="any">
+        </div>
+        <div class="btn-group">
+            <button type="button" id="addBtn">+ إضافة للجدول</button>
+            <button type="button" id="cancelBtn">إلغاء</button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 65px;">مسلسل</th>
+                <th>اسم السلعة</th>
+                <th>التكلفة</th>
+                <th>سعر البيع</th>
+                <th>العدد</th>
+                <th>إجمالي القيمة (التكلفة × العدد)</th>
+                <th style="width: 135px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align: left; padding-left: 15px;">الإجمالي الكلي:</td>
+                <td id="totalQty">0</td>
+                <td id="totalValue" style="color: #27ae60;">0.00</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    var addBtn = document.getElementById("addBtn");
+    var cancelBtn = document.getElementById("cancelBtn");
+    var nameInput = document.getElementById("nameInput");
+    var costInput = document.getElementById("costInput");
+    var priceInput = document.getElementById("priceInput");
+    var qtyInput = document.getElementById("qtyInput");
+    var itemsBody = document.getElementById("itemsBody");
+
+    // متغير لتخزين الصف الجاري تعديله حالياً
+    var currentEditingRow = null;
+
+    addBtn.onclick = function () {
+        var name = nameInput.value.trim();
+        var cost = parseFloat(costInput.value);
+        var price = parseFloat(priceInput.value);
+        var qty = parseFloat(qtyInput.value);
+
+        if (!name) {
+            alert("اكتب اسم السلعة أولاً");
+            nameInput.focus();
+            return;
+        }
+        if (isNaN(cost)) {
+            alert("اكتب التكلفة بشكل صحيح");
+            costInput.focus();
+            return;
+        }
+        if (isNaN(price)) {
+            alert("اكتب سعر البيع بشكل صحيح");
+            priceInput.focus();
+            return;
+        }
+        if (isNaN(qty) || qty <= 0) {
+            alert("اكتب العدد بشكل صحيح");
+            qtyInput.focus();
+            return;
+        }
+
+        var rowTotal = cost * qty;
+
+        if (currentEditingRow !== null) {
+            // تحديث بيانات الصف الحالي
+            currentEditingRow.cells[1].textContent = name;
+            currentEditingRow.cells[2].textContent = cost.toFixed(2);
+            currentEditingRow.cells[3].textContent = price.toFixed(2);
+            currentEditingRow.cells[4].textContent = qty;
+            currentEditingRow.cells[5].textContent = rowTotal.toFixed(2);
+
+            exitEditMode();
+        } else {
+            // إنشاء صف جديد
+            var tr = document.createElement("tr");
+
+            var tdSerial = document.createElement("td");
+
+            var tdName = document.createElement("td");
+            tdName.textContent = name;
+
+            var tdCost = document.createElement("td");
+            tdCost.textContent = cost.toFixed(2);
+
+            var tdPrice = document.createElement("td");
+            tdPrice.textContent = price.toFixed(2);
+
+            var tdQty = document.createElement("td");
+            tdQty.textContent = qty;
+
+            var tdTotal = document.createElement("td");
+            tdTotal.className = "total-cell";
+            tdTotal.textContent = rowTotal.toFixed(2);
+
+            var tdAction = document.createElement("td");
+
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "edit-btn";
+            editBtn.textContent = "تعديل";
+            editBtn.onclick = function () {
+                startEditRow(tr);
+            };
+
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "del-btn";
+            delBtn.textContent = "حذف";
+            delBtn.onclick = function () {
+                if (currentEditingRow === tr) {
+                    exitEditMode();
+                }
+                tr.remove();
+                recalculate();
+            };
+
+            tdAction.appendChild(editBtn);
+            tdAction.appendChild(delBtn);
+
+            tr.appendChild(tdSerial);
+            tr.appendChild(tdName);
+            tr.appendChild(tdCost);
+            tr.appendChild(tdPrice);
+            tr.appendChild(tdQty);
+            tr.appendChild(tdTotal);
+            tr.appendChild(tdAction);
+
+            itemsBody.appendChild(tr);
+            resetInputs();
+        }
+
+        recalculate();
+    };
+
+    function startEditRow(tr) {
+        if (currentEditingRow) {
+            currentEditingRow.classList.remove("active-edit");
+        }
+        currentEditingRow = tr;
+        tr.classList.add("active-edit");
+
+        nameInput.value = tr.cells[1].textContent;
+        costInput.value = parseFloat(tr.cells[2].textContent);
+        priceInput.value = parseFloat(tr.cells[3].textContent);
+        qtyInput.value = parseFloat(tr.cells[4].textContent);
+
+        addBtn.textContent = "حفظ التعديل";
+        addBtn.className = "editing";
+        cancelBtn.style.display = "inline-block";
+        nameInput.focus();
+    }
+
+    function exitEditMode() {
+        if (currentEditingRow) {
+            currentEditingRow.classList.remove("active-edit");
+        }
+        currentEditingRow = null;
+        addBtn.textContent = "+ إضافة للجدول";
+        addBtn.className = "";
+        cancelBtn.style.display = "none";
+        resetInputs();
+    }
+
+    cancelBtn.onclick = function () {
+        exitEditMode();
+    };
+
+    function resetInputs() {
+        nameInput.value = "";
+        costInput.value = "";
+        priceInput.value = "";
+        qtyInput.value = "";
+        nameInput.focus();
+    }
+
+    function recalculate() {
+        var rows = itemsBody.getElementsByTagName("tr");
+        var sumQty = 0;
+        var sumVal = 0;
+
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].cells[0].textContent = i + 1;
+            var q = parseFloat(rows[i].cells[4].textContent) || 0;
+            var v = parseFloat(rows[i].cells[5].textContent) || 0;
+            sumQty += q;
+            sumVal += v;
+        }
+
+        document.getElementById("totalQty").textContent = sumQty;
+        document.getElementById("totalValue").textContent = sumVal.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

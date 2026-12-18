@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الميزانية النهائية وتوزيع الأرباح - مركز اونلاين للخدمات التعليمية والالكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2f7 0%, #dbe4ee 100%);
+            color: #0f172a;
+            padding: 30px 20px 90px;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .header-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 26px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-right: 6px solid #16a34a;
+        }
+        .header-box h1 {
+            margin: 0;
+            font-size: 21px;
+            color: #15803d;
+        }
+        .header-box p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .back-btn {
+            background: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background: #1e293b;
+        }
+        .print-btn {
+            background: #15803d;
+        }
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            margin-bottom: 24px;
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #0f172a;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+        th, td {
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        th {
+            text-align: center;
+        }
+        td.item-name {
+            font-weight: bold;
+            color: #1e293b;
+            text-align: right;
+        }
+        td.item-value {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        td.item-action {
+            text-align: center;
+            width: 185px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+        .row-plus td.item-name { color: #15803d; }
+        .row-minus td.item-name { color: #b91c1c; }
+        .row-capital { background-color: #fefce8 !important; }
+        .row-capital td.item-name { color: #a16207; }
+        .val-input {
+            width: 160px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        .val-input:focus {
+            outline: none;
+            border-color: #16a34a;
+        }
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 145px;
+            height: 36px;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .link-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        .btn-cash      { background-color: #2563eb; }
+        .btn-inventory { background-color: #0284c7; }
+        .btn-debtors   { background-color: #d97706; }
+        .btn-wallets   { background-color: #7c3aed; }
+        .btn-creditors { background-color: #dc2626; }
+        .btn-provision { background-color: #475569; }
+        .btn-shares    { background-color: #0d9488; }
+        .auto-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 145px;
+            height: 36px;
+            font-size: 12px;
+            color: #64748b;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .subtotal-row {
+            background-color: #eff6ff !important;
+            font-weight: bold;
+        }
+        .subtotal-row td {
+            padding: 13px 14px;
+            border-top: 2px solid #93c5fd;
+            border-bottom: 2px solid #93c5fd;
+        }
+        .final-profit-row {
+            background-color: #f0fdf4 !important;
+            font-weight: bold;
+        }
+        .final-profit-row td {
+            padding: 16px 14px;
+            border-top: 2px solid #16a34a;
+            font-size: 17px;
+        }
+        .num-positive { color: #15803d; font-weight: bold; }
+        .num-negative { color: #dc2626; font-weight: bold; }
+        .num-neutral  { color: #0f172a; font-weight: bold; }
+        .partner-select-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+        }
+        .partner-select-bar label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        #partnerSelect {
+            min-width: 230px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .selected-partner-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #065f46;
+        }
+        .empty-shares-note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .scroll-top-fab {
+            position: fixed !important;
+            bottom: 24px !important;
+            left: 24px !important;
+            z-index: 2147483647 !important;
+            background: #0f172a !important;
+            color: #ffffff !important;
+            border: 2px solid #38bdf8 !important;
+            border-radius: 999px !important;
+            padding: 12px 18px !important;
+            font-size: 14px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35) !important;
+        }
+        @media print {
+            body { background: #ffffff !important; padding: 0 !important; color: #000000 !important; }
+            .header-actions, .scroll-top-fab, .link-btn, .auto-badge, .partner-select-bar { display: none !important; }
+            .card-box, .header-box { box-shadow: none !important; border: 1px solid #475569 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h1>الميزانية النهائية وتوزيع الأرباح — مركز اونلاين للخدمات التعليمية والالكترونية</h1>
+            <p>حساب صافي القيمة الجديدة بعد الجرد، ربح هذا الشهر، وتوزيع الأرباح على الشركاء</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="back-btn print-btn" onclick="window.print()">🖨 طباعة</button>
+            <a href="index.html" class="back-btn">→ العودة للشاشة الرئيسية</a>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="section-head">
+            <h2>1. الميزانية النهائية</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>البند</th>
+                        <th>القيمة</th>
+                        <th>الانتقال للصفحة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-plus">
+                        <td class="item-name">+ النقدية</td>
+                        <td class="item-value"><span id="cashDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="cash_count.html" class="link-btn btn-cash">عد النقدية</a></td>
+                    </tr>
+                    <tr class="row-plus">
+                        <td class="item-name">+ البضاعة</td>
+                        <td class="item-value"><span id="inventoryDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="inventory.html" class="link-btn btn-inventory">صفحة البضاعة</a></td>
+                    </tr>
+                    <tr class="row-plus">
+                        <td class="item-name">+ المدينون</td>
+                        <td class="item-value"><span id="debtorsDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="debtors.html" class="link-btn btn-debtors">صفحة المدينون</a></td>
+                    </tr>
+                    <tr class="row-plus">
+                        <td class="item-name">+ رصيد فوري</td>
+                        <td class="item-value"><input type="number" class="val-input" id="fawryInput" step="any" placeholder="0.00"></td>
+                        <td class="item-action"><span class="auto-badge">إدخال مباشر</span></td>
+                    </tr>
+                    <tr class="row-plus">
+                        <td class="item-name">+ رصيد شركة سوبر باي</td>
+                        <td class="item-value"><input type="number" class="val-input" id="superPayInput" step="any" placeholder="0.00"></td>
+                        <td class="item-action"><span class="auto-badge">إدخال مباشر</span></td>
+                    </tr>
+                    <tr class="row-plus">
+                        <td class="item-name">+ رصيد المحافظ الإلكترونية</td>
+                        <td class="item-value"><span id="walletsDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="wallets_count.html" class="link-btn btn-wallets">عد المحافظ</a></td>
+                    </tr>
+                    <tr class="row-minus">
+                        <td class="item-name">− الدائنون</td>
+                        <td class="item-value"><span id="creditorsDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="creditors.html" class="link-btn btn-creditors">صفحة الدائنون</a></td>
+                    </tr>
+                    <tr class="row-minus">
+                        <td class="item-name">− المخصص</td>
+                        <td class="item-value"><span id="provisionDisplay" class="num-neutral">0.00</span></td>
+                        <td class="item-action"><a href="provision.html" class="link-btn btn-provision">صفحة المخصص</a></td>
+                    </tr>
+                    <tr class="subtotal-row">
+                        <td class="item-name" style="color: #1d4ed8;">صافي القيمة الجديدة بعد الجرد</td>
+                        <td class="item-value" colspan="2"><span id="netAfterInventory" class="num-positive">0.00</span></td>
+                    </tr>
+                    <tr class="row-capital">
+                        <td class="item-name">− رأس المال الأساسي (إدخال يدوي)</td>
+                        <td class="item-value"><input type="number" class="val-input" id="baseCapitalInput" step="any" placeholder="0.00"></td>
+                        <td class="item-action"><span class="auto-badge">إدخال يدوي</span></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="final-profit-row">
+                        <td class="item-name" style="color: #15803d;">ربح هذا الشهر</td>
+                        <td class="item-value" colspan="2"><span id="monthProfit" class="num-positive">0.00</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="section-head">
+            <h2>2. توزيع الأرباح على الشركاء</h2>
+            <a href="shares.html" class="link-btn btn-shares">صفحة الشركاء (shares)</a>
+        </div>
+
+        <div class="empty-shares-note" id="emptySharesNote">
+            لا يوجد شركاء مسجلون حالياً — اضغط على زر "صفحة الشركاء (shares)" لإضافة أسماء الشركاء ونسبهم.
+        </div>
+
+        <div class="partner-select-bar">
+            <label for="partnerSelect">الشريك الأول / اختر الشريك من القائمة:</label>
+            <select id="partnerSelect">
+                <option value="">-- اختر الشريك --</option>
+            </select>
+
+            <div class="selected-partner-card" id="selectedPartnerCard" style="display: none;">
+                <span>نسبة الشريك: <strong id="selPartnerPercent">0%</strong></span>
+                <span>نصيبه بالجنيه: <strong id="selPartnerAmount">0.00 جنيه</strong></span>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">مسلسل</th>
+                        <th>اسم الشريك</th>
+                        <th>نسبة الشريك (%)</th>
+                        <th>نصيبه بالجنيه من ربح هذا الشهر</th>
+                    </tr>
+                </thead>
+                <tbody id="sharesDistributionBody"></tbody>
+                <tfoot>
+                    <tr style="background-color: #f1f5f9; font-weight: bold;">
+                        <td colspan="2" style="text-align: left; padding-left: 15px;">الإجمالي الموزع:</td>
+                        <td style="text-align: center;" id="totalSharesPercent">0%</td>
+                        <td style="text-align: center; color: #15803d;" id="totalSharesMoney">0.00 جنيه</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<button type="button" class="scroll-top-fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ لأعلى</button>
+
+<script>
+window.onload = function () {
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+    var BUDGET_DATA_KEY = "shop_budget_values_v1";
+    var SHARES_KEY = "shop_partners_shares_v1";
+
+    var fawryInput = document.getElementById("fawryInput");
+    var superPayInput = document.getElementById("superPayInput");
+    var baseCapitalInput = document.getElementById("baseCapitalInput");
+    var provisionDisplay = document.getElementById("provisionDisplay");
+
+    var partnerSelect = document.getElementById("partnerSelect");
+    var selectedPartnerCard = document.getElementById("selectedPartnerCard");
+    var selPartnerPercent = document.getElementById("selPartnerPercent");
+    var selPartnerAmount = document.getElementById("selPartnerAmount");
+    var sharesDistributionBody = document.getElementById("sharesDistributionBody");
+    var emptySharesNote = document.getElementById("emptySharesNote");
+
+    var linked = { cash: 0, inventory: 0, debtors: 0, wallets: 0, creditors: 0, provision: 0 };
+    var partnersList = [];
+    var currentMonthProfit = 0;
+
+    function pushCloud(key, val) {
+        if (window.ShopCloud && typeof window.ShopCloud.push === "function") {
+            window.ShopCloud.push(key, val);
+        }
+    }
+
+    function loadData(preserveInputs) {
+        try {
+            var savedSummary = localStorage.getItem(SUMMARY_KEY);
+            if (savedSummary) {
+                var s = JSON.parse(savedSummary) || {};
+                linked.cash = parseFloat(s.cash) || 0;
+                linked.inventory = parseFloat(s.inventory) || 0;
+                linked.debtors = parseFloat(s.debtors) || 0;
+                linked.wallets = parseFloat(s.wallets ?? s.walletsBalance) || 0;
+                linked.creditors = parseFloat(s.creditors) || 0;
+                linked.provision = parseFloat(s.provision) || 0;
+            }
+        } catch (e) {}
+
+        document.getElementById("cashDisplay").textContent = linked.cash.toFixed(2);
+        document.getElementById("inventoryDisplay").textContent = linked.inventory.toFixed(2);
+        document.getElementById("debtorsDisplay").textContent = linked.debtors.toFixed(2);
+        document.getElementById("walletsDisplay").textContent = linked.wallets.toFixed(2);
+        document.getElementById("creditorsDisplay").textContent = linked.creditors.toFixed(2);
+        provisionDisplay.textContent = linked.provision.toFixed(2);
+
+        if (!preserveInputs) {
+            try {
+                var savedBudget = localStorage.getItem(BUDGET_DATA_KEY);
+                if (savedBudget) {
+                    var b = JSON.parse(savedBudget) || {};
+                    if (b.fawry !== undefined && b.fawry !== "") fawryInput.value = b.fawry;
+                    if (b.superPay !== undefined && b.superPay !== "") superPayInput.value = b.superPay;
+                    if (b.baseCapital !== undefined && b.baseCapital !== "") baseCapitalInput.value = b.baseCapital;
+                }
+            } catch (e) {}
+        }
+
+        try {
+            var savedShares = localStorage.getItem(SHARES_KEY);
+            var parsedShares = savedShares ? JSON.parse(savedShares) : [];
+            partnersList = Array.isArray(parsedShares) ? parsedShares : [];
+        } catch (e) {
+            partnersList = [];
+        }
+
+        populatePartnerDropdown();
+        calculateBudget(true);
+    }
+
+    function populatePartnerDropdown() {
+        var oldVal = partnerSelect.value;
+        partnerSelect.innerHTML = '<option value="">-- اختر الشريك من القائمة --</option>';
+
+        if (partnersList.length === 0) {
+            emptySharesNote.style.display = "block";
+        } else {
+            emptySharesNote.style.display = "none";
+            for (var i = 0; i < partnersList.length; i++) {
+                var opt = document.createElement("option");
+                opt.value = i;
+                opt.textContent = partnersList[i].name + " (" + partnersList[i].percent + "%)";
+                partnerSelect.appendChild(opt);
+            }
+            if (oldVal !== "" && partnersList[oldVal]) {
+                partnerSelect.value = oldVal;
+            } else {
+                partnerSelect.value = "0";
+            }
+        }
+    }
+
+    function renderProfitDistribution() {
+        sharesDistributionBody.innerHTML = "";
+        var totalPct = 0;
+        var totalMoney = 0;
+
+        if (partnersList.length === 0) {
+            var trEmpty = document.createElement("tr");
+            var tdEmpty = document.createElement("td");
+            tdEmpty.colSpan = 4;
+            tdEmpty.style.textAlign = "center";
+            tdEmpty.style.color = "#64748b";
+            tdEmpty.style.padding = "18px";
+            tdEmpty.textContent = "لا توجد بيانات شركاء بعد — أضفهم من صفحة (shares.html)";
+            trEmpty.appendChild(tdEmpty);
+            sharesDistributionBody.appendChild(trEmpty);
+        } else {
+            for (var i = 0; i < partnersList.length; i++) {
+                var p = partnersList[i];
+                var pct = parseFloat(p.percent) || 0;
+                var shareMoney = (currentMonthProfit * pct) / 100;
+
+                totalPct += pct;
+                totalMoney += shareMoney;
+
+                var tr = document.createElement("tr");
+                tr.innerHTML =
+                    "<td style='text-align:center;'>" + (i + 1) + "</td>" +
+                    "<td style='text-align:center;font-weight:bold;'>" + (p.name || "") + "</td>" +
+                    "<td style='text-align:center;font-weight:bold;'>" + pct + "%</td>" +
+                    "<td style='text-align:center;font-weight:bold;' class='" + (shareMoney < 0 ? "num-negative" : "num-positive") + "'>" + shareMoney.toFixed(2) + " جنيه</td>";
+                sharesDistributionBody.appendChild(tr);
+            }
+        }
+
+        document.getElementById("totalSharesPercent").textContent = totalPct + "%";
+        document.getElementById("totalSharesMoney").textContent = totalMoney.toFixed(2) + " جنيه";
+        updateSelectedPartnerCard();
+    }
+
+    function updateSelectedPartnerCard() {
+        var idx = partnerSelect.value;
+        if (idx === "" || !partnersList[idx]) {
+            selectedPartnerCard.style.display = "none";
+            return;
+        }
+        var partner = partnersList[idx];
+        var pct = parseFloat(partner.percent) || 0;
+        var amountEgp = (currentMonthProfit * pct) / 100;
+
+        selPartnerPercent.textContent = pct + "%";
+        selPartnerAmount.textContent = amountEgp.toFixed(2) + " جنيه";
+        selPartnerAmount.style.color = amountEgp < 0 ? "#dc2626" : "#15803d";
+        selectedPartnerCard.style.display = "flex";
+    }
+
+    function calculateBudget(skipCloudPush) {
+        var fawry = parseFloat(fawryInput.value) || 0;
+        var superPay = parseFloat(superPayInput.value) || 0;
+        var baseCapital = parseFloat(baseCapitalInput.value) || 0;
+
+        var totalPlus = linked.cash + linked.inventory + linked.debtors + fawry + superPay + linked.wallets;
+        var totalMinus = linked.creditors + linked.provision;
+        var netAfterInventory = totalPlus - totalMinus;
+        var monthProfit = netAfterInventory - baseCapital;
+        currentMonthProfit = monthProfit;
+
+        var afterInvEl = document.getElementById("netAfterInventory");
+        afterInvEl.textContent = netAfterInventory.toFixed(2);
+        afterInvEl.className = netAfterInventory < 0 ? "num-negative" : "num-positive";
+
+        var monthProfitEl = document.getElementById("monthProfit");
+        monthProfitEl.textContent = monthProfit.toFixed(2);
+        monthProfitEl.className = monthProfit < 0 ? "num-negative" : "num-positive";
+
+        try {
+            var budgetPayload = {
+                fawry: fawryInput.value,
+                superPay: superPayInput.value,
+                baseCapital: baseCapitalInput.value,
+                netAfterInventory: netAfterInventory,
+                monthProfit: monthProfit
+            };
+            localStorage.setItem(BUDGET_DATA_KEY, JSON.stringify(budgetPayload));
+
+            var sumObj = { inventory: 0, creditors: 0, debtors: 0 };
+            var oldSum = localStorage.getItem(SUMMARY_KEY);
+            if (oldSum) sumObj = Object.assign(sumObj, JSON.parse(oldSum) || {});
+            delete sumObj.expenses;
+            sumObj.netProfit = monthProfit;
+            localStorage.setItem(SUMMARY_KEY, JSON.stringify(sumObj));
+
+            if (!skipCloudPush) {
+                pushCloud(BUDGET_DATA_KEY, budgetPayload);
+                pushCloud(SUMMARY_KEY, sumObj);
+            }
+        } catch (e) {}
+
+        renderProfitDistribution();
+    }
+
+    var inputs = [fawryInput, superPayInput, baseCapitalInput];
+    for (var i = 0; i < inputs.length; i++) {
+        inputs[i].onkeyup = function () { calculateBudget(false); };
+        inputs[i].onchange = function () { calculateBudget(false); };
+    }
+    partnerSelect.onchange = updateSelectedPartnerCard;
+
+    loadData(false);
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        [SUMMARY_KEY, SHARES_KEY, BUDGET_DATA_KEY].forEach(function (key) {
+            window.ShopCloud.onUpdate(key, function () {
+                loadData(true);
+            });
+        });
+    }
+};
+</script>
+</body>
+</html>

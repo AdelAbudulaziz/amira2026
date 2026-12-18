@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النواقص (رصيد أقل من 2) - مركز أونلاين</title>
+    <style>
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+            padding: 24px 18px 90px;
+        }
+        .container { max-width: 1150px; margin: 0 auto; }
+        .header-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-right: 6px solid #ea580c;
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .header-box h1 { margin: 0; font-size: 21px; color: #c2410c; }
+        .header-box p { margin: 5px 0 0; font-size: 13px; color: #64748b; }
+        .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn {
+            text-decoration: none;
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn.orange { background: #ea580c; }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .kpi {
+            background: #fff7ed;
+            border: 2px solid #fdba74;
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+        .kpi span { display: block; font-size: 12px; font-weight: bold; color: #9a3412; }
+        .kpi strong { display: block; font-size: 24px; margin-top: 6px; color: #c2410c; }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .toolbar input {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            min-width: 240px;
+            font-size: 13px;
+        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        thead { background: #0f172a; color: #ffffff; }
+        th, td { border: 1px solid #e2e8f0; padding: 11px 10px; font-size: 14px; }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+        .qty-zero { color: #dc2626; font-weight: bold; background: #fef2f2; }
+        .qty-low { color: #c2410c; font-weight: bold; background: #fff7ed; }
+        .empty-msg { text-align: center; color: #64748b; padding: 22px; }
+        @media print {
+            body { background: #ffffff !important; padding: 0 !important; }
+            .header-actions, .toolbar { display: none !important; }
+            .card, .header-box, .kpi { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h1>قائمة النواقص — رصيد أقل من 2</h1>
+            <p>عرض تلقائي للأصناف التي تحتاج إعادة شراء من المخزون</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="btn orange" onclick="window.print()">🖨 طباعة النواقص</button>
+            <a href="inventory.html" class="btn">إدارة المخزون</a>
+            <a href="index.html" class="btn">→ الرئيسية</a>
+        </div>
+    </div>
+
+    <div class="kpi-row">
+        <div class="kpi">
+            <span>عدد أصناف النواقص</span>
+            <strong id="shortCount">0</strong>
+        </div>
+        <div class="kpi">
+            <span>أصناف رصيدها صفر</span>
+            <strong id="zeroCount">0</strong>
+        </div>
+        <div class="kpi">
+            <span>تقدير تكلفة إعادة الشراء (حد 2)</span>
+            <strong id="restockCost">0.00</strong>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="بحث باسم السلعة...">
+            <div style="font-size:13px;font-weight:bold;color:#9a3412;" id="statusText">الحد الأدنى: أقل من 2</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:65px;">مسلسل</th>
+                        <th>اسم السلعة</th>
+                        <th>الرصيد الحالي</th>
+                        <th>التكلفة</th>
+                        <th>سعر البيع</th>
+                        <th>المطلوب للوصول لـ 2</th>
+                        <th>تكلفة الاستكمال</th>
+                    </tr>
+                </thead>
+                <tbody id="shortagesBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var ITEMS_KEY = "shop_inventory_items_v1";
+    var THRESHOLD = 2;
+
+    var tbody = document.getElementById("shortagesBody");
+    var searchInput = document.getElementById("searchInput");
+
+    function loadInventory() {
+        try {
+            var raw = localStorage.getItem(ITEMS_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function render() {
+        var q = (searchInput.value || "").trim().toLowerCase();
+        var items = loadInventory();
+        var shortages = items.filter(function (item) {
+            var qty = parseFloat(item && item.qty);
+            if (isNaN(qty)) qty = 0;
+            if (qty >= THRESHOLD) return false;
+            if (!q) return true;
+            return String(item.name || "").toLowerCase().indexOf(q) !== -1;
+        });
+
+        var zeroItems = shortages.filter(function (item) {
+            return (parseFloat(item.qty) || 0) <= 0;
+        }).length;
+
+        var totalRestockCost = 0;
+        tbody.innerHTML = "";
+
+        if (shortages.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='7' class='empty-msg'>لا توجد نواقص حالياً — كل الأصناف رصيدها 2 أو أكثر</td></tr>";
+        } else {
+            shortages.forEach(function (item, idx) {
+                var qty = parseFloat(item.qty) || 0;
+                var cost = parseFloat(item.cost) || 0;
+                var price = parseFloat(item.price) || 0;
+                var needed = Math.max(0, THRESHOLD - qty);
+                var rowCost = needed * cost;
+                totalRestockCost += rowCost;
+
+                var tr = document.createElement("tr");
+
+                var tdIdx = document.createElement("td"); tdIdx.textContent = idx + 1;
+                var tdName = document.createElement("td"); tdName.textContent = item.name || "";
+                var tdQty = document.createElement("td");
+                tdQty.textContent = qty;
+                tdQty.className = qty <= 0 ? "qty-zero" : "qty-low";
+
+                var tdCost = document.createElement("td"); tdCost.textContent = cost.toFixed(2);
+                var tdPrice = document.createElement("td"); tdPrice.textContent = price.toFixed(2);
+                var tdNeed = document.createElement("td"); tdNeed.textContent = needed;
+                var tdRowCost = document.createElement("td"); tdRowCost.textContent = rowCost.toFixed(2);
+
+                tr.appendChild(tdIdx);
+                tr.appendChild(tdName);
+                tr.appendChild(tdQty);
+                tr.appendChild(tdCost);
+                tr.appendChild(tdPrice);
+                tr.appendChild(tdNeed);
+                tr.appendChild(tdRowCost);
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById("shortCount").textContent = shortages.length;
+        document.getElementById("zeroCount").textContent = zeroItems;
+        document.getElementById("restockCost").textContent = totalRestockCost.toFixed(2);
+    }
+
+    searchInput.oninput = render;
+    render();
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        window.ShopCloud.onUpdate(ITEMS_KEY, render);
+    }
+    window.addEventListener("storage", function (e) {
+        if (e.key === ITEMS_KEY) render();
+    });
+})();
+</script>
+</body>
+</html>

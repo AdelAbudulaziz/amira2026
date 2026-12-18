@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="theme.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرباح الخدمات اليومية - مركز أونلاين</title>
+    <script src="cloud_sync.js"></script>
+    <script src="auth.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 22px;
+            background: #f3f6fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+        }
+        .hero-header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .hero-header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .badge-status {
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-status.online {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(74, 222, 128, 0.5);
+            color: #bbf7d0;
+        }
+        .main-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .kpi-card {
+            border-radius: 16px;
+            padding: 18px 20px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }
+        .kpi-grand {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border-right: 6px solid #f59e0b;
+        }
+        .kpi-grand strong {
+            color: #fbbf24;
+            font-size: 26px;
+            display: block;
+            margin-top: 4px;
+        }
+        .kpi-today {
+            background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+            border-right: 6px solid #a7f3d0;
+        }
+        .kpi-today strong {
+            color: #ffffff;
+            font-size: 26px;
+            display: block;
+            margin-top: 4px;
+        }
+        .kpi-sub {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+        .section-title {
+            margin: 0 0 14px;
+            font-size: 16px;
+            color: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 10px;
+        }
+        .srv-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid #2563eb;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+        .srv-box span {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+        }
+        .srv-box strong {
+            display: block;
+            font-size: 19px;
+            color: #1d4ed8;
+            margin-top: 6px;
+        }
+        .srv-box small {
+            display: block;
+            font-size: 11px;
+            color: #059669;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        .form-row > div {
+            flex: 1;
+            min-width: 155px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        input, select, button {
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        button {
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+        }
+        .btn-primary { background: #2563eb; color: #ffffff; height: 40px; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-green { background: #16a34a; color: #ffffff; height: 40px; }
+        .btn-green:hover { background: #15803d; }
+        .btn-dark { background: #0f172a; color: #ffffff; height: 38px; }
+        .btn-light { background: rgba(255,255,255,0.16); color: #ffffff; height: 38px; }
+        .btn-light:hover { background: rgba(255,255,255,0.26); }
+        .btn-gray { background: #64748b; color: #ffffff; height: 40px; }
+        .btn-edit { background: #d97706; color: #ffffff; padding: 5px 10px; font-size: 12px; margin-left: 4px; }
+        .btn-red { background: #dc2626; color: #ffffff; padding: 5px 10px; font-size: 12px; }
+        .day-filter-bar {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .day-filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .tag {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .status-msg {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #15803d;
+            min-height: 18px;
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        thead { background: #0f172a; color: #ffffff; }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 11px 9px;
+            font-size: 14px;
+        }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+        tbody tr:hover { background: #eff6ff; }
+        tbody tr.editing-row { background: #fef3c7; }
+        .top-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 11px 16px;
+            z-index: 950;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+        }
+        @media print {
+            .no-print, .top-btn { display: none !important; }
+            body { background: #ffffff !important; padding: 0 !important; }
+            .card, .hero-header, .kpi-card { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero-header">
+        <div>
+            <h1>سجل الأرباح قطعة بقطعة — مركز أونلاين</h1>
+            <p>متابعة ربح كل خدمة يومياً وإجمالي الأرباح الكلي</p>
+        </div>
+        <div class="header-actions">
+            <span class="badge-status" id="connBadge">وضع أوفلاين / محلي</span>
+            <div class="header-actions no-print">
+                <button class="btn-light" type="button" onclick="window.print()">🖨 طباعة</button>
+                <a href="budget.html"><button class="btn-green" type="button">الميزانية</button></a>
+                <a href="index.html"><button class="btn-light" type="button">→ الرئيسية</button></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-kpis">
+        <div class="kpi-card kpi-today">
+            <div>
+                <div style="font-size:14px;font-weight:bold;" id="dayKpiLabel">إجمالي أرباح اليوم</div>
+                <strong id="dayTotalValue">0.00</strong>
+                <div class="kpi-sub" id="dayOpsCount">عدد العمليات: 0</div>
+            </div>
+            <div style="font-size:34px;">📅</div>
+        </div>
+
+        <div class="kpi-card kpi-grand">
+            <div>
+                <div style="font-size:14px;font-weight:bold;color:#fde68a;">الإجمالي الكلي لكل الأرباح</div>
+                <strong id="grandTotalValue">0.00</strong>
+                <div class="kpi-sub" id="allOpsCount">إجمالي السجلات: 0</div>
+            </div>
+            <div style="font-size:34px;">💰</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">
+            <span>إجمالي الأرباح حسب كل خدمة (الكلي + ربح اليوم المحدد)</span>
+        </div>
+        <div class="services-grid" id="servicesSummaryGrid"></div>
+    </div>
+
+    <div class="card no-print">
+        <h3 style="margin-top:0;" id="entryFormTitle">إضافة ربح جديد</h3>
+        <div class="form-row">
+            <div>
+                <label for="serviceSelect">الخدمة</label>
+                <select id="serviceSelect"></select>
+            </div>
+            <div>
+                <label for="profitInput">الربح</label>
+                <input type="number" id="profitInput" step="any" placeholder="0.00">
+            </div>
+            <div>
+                <label for="dateInput">التاريخ</label>
+                <input type="date" id="dateInput">
+            </div>
+            <div>
+                <label for="notesInput">ملاحظة</label>
+                <input type="text" id="notesInput" placeholder="اختياري">
+            </div>
+            <button class="btn-green" id="addEntryBtn" type="button">+ تسجيل</button>
+            <button class="btn-gray" id="cancelEditBtn" type="button" style="display:none;">إلغاء</button>
+        </div>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid #e2e8f0;">
+        <div class="form-row">
+            <div>
+                <label for="newServiceInput">إضافة خدمة جديدة للقائمة</label>
+                <input type="text" id="newServiceInput" placeholder="مثال: شحن كهرباء أو فواتير">
+            </div>
+            <button class="btn-dark" id="addServiceBtn" type="button">+ إضافة خدمة</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+        <div class="service-tags" id="servicesTags"></div>
+    </div>
+
+    <div class="card">
+        <div class="day-filter-bar no-print">
+            <div class="day-filter-controls">
+                <label for="filterDateInput" style="margin:0;color:#065f46;font-size:13px;">حساب أرباح يوم محدد:</label>
+                <input type="date" id="filterDateInput">
+                <button type="button" class="btn-green" id="todayFilterBtn" style="height:36px;padding:0 12px;">أرباح النهارده</button>
+                <button type="button" class="btn-dark" id="showAllFilterBtn" style="height:36px;padding:0 12px;">عرض كل الأيام</button>
+            </div>
+            <div style="font-size:13px;font-weight:bold;color:#065f46;" id="filterHintText"></div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:65px;">مسلسل</th>
+                        <th>الخدمة</th>
+                        <th>الربح</th>
+                        <th>التاريخ</th>
+                        <th>ملاحظات</th>
+                        <th class="no-print" style="width:140px;">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="entriesBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<button class="top-btn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ لأعلى</button>
+
+<script>
+(function () {
+    var SERVICES_KEY = "shop_profit_services_v2";
+    var ENTRIES_KEY = "shop_profit_entries_v2";
+    var SUMMARY_KEY = "shop_accounting_summary_v1";
+
+    var DEFAULT_SERVICES = [
+        "فودافون كاش",
+        "تصوير وطباعة",
+        "اكسسوار موبايل",
+        "مكتبة",
+        "عمولة خدمات",
+        "أخرى"
+    ];
+
+    var hasDirectRest = !!(window.ShopCloud && window.ShopCloud.url && window.ShopCloud.headers);
+    var hasUnifiedCloud = !!(window.ShopCloud && typeof window.ShopCloud.push === "function");
+    var base = hasDirectRest ? (window.ShopCloud.url + "/rest/v1") : "";
+    var h = hasDirectRest ? Object.assign({}, window.ShopCloud.headers, { "Prefer": "return=representation" }) : {};
+
+    var services = [];
+    var entries = [];
+    var editingId = null;
+    var showAllDays = false;
+
+    function getTodayStr() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    var sel = document.getElementById("serviceSelect");
+    var profitInput = document.getElementById("profitInput");
+    var dateInput = document.getElementById("dateInput");
+    var notesInput = document.getElementById("notesInput");
+    var addEntryBtn = document.getElementById("addEntryBtn");
+    var cancelEditBtn = document.getElementById("cancelEditBtn");
+    var entryFormTitle = document.getElementById("entryFormTitle");
+    var statusEl = document.getElementById("statusMsg");
+    var connBadge = document.getElementById("connBadge");
+    var filterDateInput = document.getElementById("filterDateInput");
+
+    dateInput.value = getTodayStr();
+    filterDateInput.value = getTodayStr();
+
+    function setStatus(msg, isErr) {
+        statusEl.style.color = isErr ? "#b91c1c" : "#15803d";
+        statusEl.textContent = msg || "";
+    }
+
+    function setOnlineBadge(online) {
+        if (online) {
+            connBadge.textContent = "متصل بالسحابة";
+            connBadge.className = "badge-status online";
+        } else {
+            connBadge.textContent = "وضع أوفلاين / محلي";
+            connBadge.className = "badge-status";
+        }
+    }
+
+    function loadLocal() {
+        try {
+            var sRaw = localStorage.getItem(SERVICES_KEY);
+            var sArr = sRaw ? JSON.parse(sRaw) : null;
+            services = (Array.isArray(sArr) && sArr.length) ? sArr : DEFAULT_SERVICES.slice();
+        } catch (e) {
+            services = DEFAULT_SERVICES.slice();
+        }
+
+        DEFAULT_SERVICES.forEach(function (defName) {
+            if (services.indexOf(defName) === -1) services.unshift(defName);
+        });
+
+        try {
+            var eRaw = localStorage.getItem(ENTRIES_KEY);
+            var eArr = eRaw ? JSON.parse(eRaw) : null;
+            entries = Array.isArray(eArr) ? eArr : [];
+        } catch (e) {
+            entries = [];
+        }
+    }
+
+    function saveLocal(skipCloudPush) {
+        try {
+            localStorage.setItem(SERVICES_KEY, JSON.stringify(services));
+            localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries));
+            if (!skipCloudPush && hasUnifiedCloud) {
+                window.ShopCloud.push(SERVICES_KEY, services);
+                window.ShopCloud.push(ENTRIES_KEY, entries);
+            }
+        } catch (e) {}
+    }
+
+    function genId() {
+        return "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    }
+
+    function exitEditMode() {
+        editingId = null;
+        entryFormTitle.textContent = "إضافة ربح جديد";
+        addEntryBtn.textContent = "+ تسجيل";
+        addEntryBtn.className = "btn-green";
+        cancelEditBtn.style.display = "none";
+        profitInput.value = "";
+        notesInput.value = "";
+        dateInput.value = getTodayStr();
+    }
+
+    function startEdit(entry) {
+        editingId = entry.id;
+        entryFormTitle.textContent = "تعديل سجل ربح";
+        addEntryBtn.textContent = "حفظ التعديل";
+        addEntryBtn.className = "btn-primary";
+        cancelEditBtn.style.display = "inline-block";
+
+        if (services.indexOf(entry.service_name) === -1) {
+            services.push(entry.service_name);
+            saveLocal(false);
+        }
+        render(true);
+        sel.value = entry.service_name;
+        profitInput.value = entry.profit;
+        dateInput.value = entry.entry_date || getTodayStr();
+        notesInput.value = entry.notes || "";
+        profitInput.focus();
+    }
+
+    function render(skipCloudPush) {
+        var prevSel = sel.value;
+        sel.innerHTML = "";
+        var tags = document.getElementById("servicesTags");
+        tags.innerHTML = "";
+
+        var selectedDay = filterDateInput.value || getTodayStr();
+        var allTotals = {};
+        var dayTotals = {};
+        var grandTotal = 0;
+        var dayTotal = 0;
+        var dayCount = 0;
+
+        services.forEach(function (name) {
+            allTotals[name] = 0;
+            dayTotals[name] = 0;
+
+            var opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            sel.appendChild(opt);
+
+            var tag = document.createElement("span");
+            tag.className = "tag";
+            tag.appendChild(document.createTextNode(name + " "));
+
+            var del = document.createElement("button");
+            del.className = "btn-red";
+            del.type = "button";
+            del.textContent = "×";
+            del.onclick = function () {
+                if (!confirm("حذف الخدمة: " + name + "؟")) return;
+                services = services.filter(function (s) { return s !== name; });
+                saveLocal(false);
+                render(false);
+                if (hasDirectRest && navigator.onLine) {
+                    fetch(base + "/profit_services?name=eq." + encodeURIComponent(name), {
+                        method: "DELETE",
+                        headers: h
+                    }).catch(function () {});
+                }
+            };
+            tag.appendChild(del);
+            tags.appendChild(tag);
+        });
+
+        if (prevSel && allTotals[prevSel] !== undefined) sel.value = prevSel;
+
+        entries.forEach(function (e) {
+            var val = parseFloat(e.profit) || 0;
+            grandTotal += val;
+            if (allTotals[e.service_name] === undefined) allTotals[e.service_name] = 0;
+            allTotals[e.service_name] += val;
+
+            if (e.entry_date === selectedDay) {
+                dayTotal += val;
+                dayCount++;
+                if (dayTotals[e.service_name] === undefined) dayTotals[e.service_name] = 0;
+                dayTotals[e.service_name] += val;
+            }
+        });
+
+        var isToday = selectedDay === getTodayStr();
+        document.getElementById("dayKpiLabel").textContent = isToday
+            ? "إجمالي أرباح اليوم (" + selectedDay + ")"
+            : "إجمالي أرباح يوم (" + selectedDay + ")";
+        document.getElementById("dayTotalValue").textContent = dayTotal.toFixed(2);
+        document.getElementById("dayOpsCount").textContent = "عدد عمليات هذا اليوم: " + dayCount;
+
+        document.getElementById("grandTotalValue").textContent = grandTotal.toFixed(2);
+        document.getElementById("allOpsCount").textContent = "إجمالي كل السجلات: " + entries.length;
+
+        var grid = document.getElementById("servicesSummaryGrid");
+        grid.innerHTML = "";
+        Object.keys(allTotals).forEach(function (name) {
+            var box = document.createElement("div");
+            box.className = "srv-box";
+
+            var span = document.createElement("span");
+            span.textContent = name;
+
+            var strong = document.createElement("strong");
+            strong.textContent = (allTotals[name] || 0).toFixed(2);
+
+            var small = document.createElement("small");
+            small.textContent = "اليوم: " + (dayTotals[name] || 0).toFixed(2);
+
+            box.appendChild(span);
+            box.appendChild(strong);
+            box.appendChild(small);
+            grid.appendChild(box);
+        });
+
+        var visibleEntries = showAllDays
+            ? entries
+            : entries.filter(function (e) { return e.entry_date === selectedDay; });
+
+        document.getElementById("filterHintText").textContent = showAllDays
+            ? "يتم عرض كل الأيام (" + entries.length + " عملية)"
+            : "يتم عرض عمليات يوم " + selectedDay + " فقط (" + visibleEntries.length + " عملية)";
+
+        var tbody = document.getElementById("entriesBody");
+        tbody.innerHTML = "";
+
+        if (visibleEntries.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='6' style='padding:18px;color:#64748b;'>لا توجد أرباح مسجلة في هذا العرض</td></tr>";
+        } else {
+            visibleEntries.forEach(function (e, i) {
+                var val = parseFloat(e.profit) || 0;
+                var tr = document.createElement("tr");
+                if (editingId !== null && String(e.id) === String(editingId)) {
+                    tr.className = "editing-row";
+                }
+
+                var tdIdx = document.createElement("td");
+                tdIdx.textContent = i + 1;
+
+                var tdSrv = document.createElement("td");
+                tdSrv.textContent = e.service_name || "";
+
+                var tdVal = document.createElement("td");
+                tdVal.style.fontWeight = "bold";
+                tdVal.style.color = "#15803d";
+                tdVal.textContent = val.toFixed(2);
+
+                var tdDate = document.createElement("td");
+                tdDate.textContent = e.entry_date || "-";
+
+                var tdNotes = document.createElement("td");
+                tdNotes.textContent = e.notes || "-";
+
+                var tdAct = document.createElement("td");
+                tdAct.className = "no-print";
+
+                var editBtn = document.createElement("button");
+                editBtn.className = "btn-edit";
+                editBtn.type = "button";
+                editBtn.textContent = "تعديل";
+                editBtn.onclick = function () { startEdit(e); };
+
+                var delBtn = document.createElement("button");
+                delBtn.className = "btn-red";
+                delBtn.type = "button";
+                delBtn.textContent = "حذف";
+                delBtn.onclick = function () {
+                    if (!confirm("حذف هذا السجل؟")) return;
+                    entries = entries.filter(function (row) { return String(row.id) !== String(e.id); });
+                    if (String(editingId) === String(e.id)) exitEditMode();
+                    saveLocal(false);
+                    render(false);
+                    if (hasDirectRest && navigator.onLine && String(e.id).indexOf("local_") !== 0) {
+                        fetch(base + "/profit_entries?id=eq." + encodeURIComponent(e.id), {
+                            method: "DELETE",
+                            headers: h
+                        }).catch(function () {});
+                    }
+                };
+
+                tdAct.appendChild(editBtn);
+                tdAct.appendChild(delBtn);
+
+                tr.appendChild(tdIdx);
+                tr.appendChild(tdSrv);
+                tr.appendChild(tdVal);
+                tr.appendChild(tdDate);
+                tr.appendChild(tdNotes);
+                tr.appendChild(tdAct);
+                tbody.appendChild(tr);
+            });
+        }
+
+        try {
+            var sum = JSON.parse(localStorage.getItem(SUMMARY_KEY) || "{}");
+            delete sum.expenses;
+            sum.pieceProfits = grandTotal;
+            localStorage.setItem(SUMMARY_KEY, JSON.stringify(sum));
+            if (!skipCloudPush && hasUnifiedCloud) {
+                window.ShopCloud.push(SUMMARY_KEY, sum);
+            }
+        } catch (err) {}
+    }
+
+    filterDateInput.onchange = function () {
+        showAllDays = false;
+        render(true);
+    };
+    document.getElementById("todayFilterBtn").onclick = function () {
+        filterDateInput.value = getTodayStr();
+        showAllDays = false;
+        render(true);
+    };
+    document.getElementById("showAllFilterBtn").onclick = function () {
+        showAllDays = true;
+        render(true);
+    };
+
+    cancelEditBtn.onclick = function () {
+        exitEditMode();
+        render(true);
+    };
+
+    addEntryBtn.onclick = function () {
+        var service_name = sel.value;
+        var profit = parseFloat(profitInput.value);
+        var entry_date = dateInput.value || getTodayStr();
+        var notes = notesInput.value.trim();
+
+        if (!service_name || isNaN(profit)) {
+            alert("من فضلك أدخل الخدمة والربح بشكل صحيح");
+            profitInput.focus();
+            return;
+        }
+
+        if (editingId !== null) {
+            var updatedRecord = {
+                id: editingId,
+                service_name: service_name,
+                profit: profit,
+                entry_date: entry_date,
+                notes: notes
+            };
+            entries = entries.map(function (row) {
+                return String(row.id) === String(editingId) ? updatedRecord : row;
+            });
+            saveLocal(false);
+            exitEditMode();
+            render(false);
+            setStatus("تم تحديث السجل بنجاح.", false);
+
+            if (hasDirectRest && navigator.onLine && String(updatedRecord.id).indexOf("local_") !== 0) {
+                fetch(base + "/profit_entries?id=eq." + encodeURIComponent(updatedRecord.id), {
+                    method: "PATCH",
+                    headers: h,
+                    body: JSON.stringify({
+                        service_name: service_name,
+                        profit: profit,
+                        entry_date: entry_date,
+                        notes: notes
+                    })
+                }).then(function (r) { setOnlineBadge(r.ok); }).catch(function () { setOnlineBadge(false); });
+            }
+            return;
+        }
+
+        var newEntry = {
+            id: genId(),
+            service_name: service_name,
+            profit: profit,
+            entry_date: entry_date,
+            notes: notes
+        };
+
+        entries.unshift(newEntry);
+        filterDateInput.value = entry_date;
+        showAllDays = false;
+        saveLocal(false);
+        profitInput.value = "";
+        notesInput.value = "";
+        profitInput.focus();
+        render(false);
+        setStatus("تم تسجيل الربح بنجاح.", false);
+
+        if (hasDirectRest && navigator.onLine) {
+            fetch(base + "/profit_entries", {
+                method: "POST",
+                headers: h,
+                body: JSON.stringify({
+                    service_name: service_name,
+                    profit: profit,
+                    entry_date: entry_date,
+                    notes: notes
+                })
+            })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (rows) {
+                setOnlineBadge(true);
+                if (Array.isArray(rows) && rows[0] && rows[0].id) {
+                    newEntry.id = rows[0].id;
+                    saveLocal(false);
+                    render(false);
+                }
+            })
+            .catch(function () { setOnlineBadge(false); });
+        }
+    };
+
+    document.getElementById("addServiceBtn").onclick = function () {
+        var input = document.getElementById("newServiceInput");
+        var name = input.value.trim();
+        if (!name) return alert("اكتب اسم الخدمة أولاً");
+
+        if (services.indexOf(name) === -1) {
+            services.push(name);
+            saveLocal(false);
+        }
+        input.value = "";
+        sel.value = name;
+        render(false);
+        setStatus("تمت إضافة الخدمة: " + name, false);
+
+        if (hasDirectRest && navigator.onLine) {
+            fetch(base + "/profit_services", {
+                method: "POST",
+                headers: h,
+                body: JSON.stringify({ name: name })
+            }).then(function (r) { setOnlineBadge(r.ok); }).catch(function () { setOnlineBadge(false); });
+        }
+    };
+
+    function syncFromCloudIfOnline() {
+        if (!hasDirectRest || !navigator.onLine) {
+            setOnlineBadge(hasUnifiedCloud && navigator.onLine);
+            return;
+        }
+        Promise.all([
+            fetch(base + "/profit_services?order=created_at.asc", { headers: h }).then(function (r) { return r.ok ? r.json() : null; }),
+            fetch(base + "/profit_entries?order=created_at.desc", { headers: h }).then(function (r) { return r.ok ? r.json() : null; })
+        ]).then(function (res) {
+            if (!res[0] || !res[1]) {
+                setOnlineBadge(false);
+                return;
+            }
+            setOnlineBadge(true);
+            if (Array.isArray(res[0]) && res[0].length > 0) {
+                var cloudNames = res[0].map(function (s) { return s.name; });
+                DEFAULT_SERVICES.forEach(function (def) {
+                    if (cloudNames.indexOf(def) === -1) cloudNames.unshift(def);
+                });
+                services = cloudNames;
+            }
+            if (Array.isArray(res[1]) && res[1].length > 0) {
+                var seen = {};
+                var merged = [];
+                entries.filter(function (e) { return String(e.id).indexOf("local_") === 0; })
+                    .concat(res[1])
+                    .forEach(function (row) {
+                        var key = String(row.id);
+                        if (!seen[key]) {
+                            seen[key] = true;
+                            merged.push(row);
+                        }
+                    });
+                entries = merged;
+            }
+            saveLocal(true);
+            render(true);
+        }).catch(function () {
+            setOnlineBadge(false);
+        });
+    }
+
+    loadLocal();
+    render(true);
+
+    if (window.ShopCloud && typeof window.ShopCloud.onUpdate === "function") {
+        [ENTRIES_KEY, SERVICES_KEY].forEach(function (k) {
+            window.ShopCloud.onUpdate(k, function () {
+                if (editingId === null) {
+                    loadLocal();
+                    render(true);
+                }
+            });
+        });
+    }
+
+    syncFromCloudIfOnline();
+    setInterval(syncFromCloudIfOnline, 10000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><title>رفع النسخة الاحتياطية</title></head>
+<body style="font-family:Tahoma;padding:30px;">
+    <h3>رفع ملف النسخة الاحتياطية JSON إلى Supabase</h3>
+    <input type="file" id="jsonFile" accept=".json">
+    <pre id="status"></pre>
+    <script src="cloud_sync.js"></script>
+    <script>
+        document.getElementById("jsonFile").onchange = function (e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                var parsed = JSON.parse(ev.target.result);
+                var map = parsed.data || parsed;
+                var keys = Object.keys(map);
+                Promise.all(keys.map(function (k) {
+                    localStorage.setItem(k, map[k]);
+                    return window.ShopCloud.pushKey(k, map[k]);
+                })).then(function () {
+                    document.getElementById("status").textContent = "تم رفع " + keys.length + " مفاتيح بنجاح.";
+                });
+            };
+            reader.readAsText(file, "UTF-8");
+        };
+    </script>
+</body>
+</html>
