@@ -1404,10 +1404,13 @@
               canvas.width = w;
               canvas.height = h;
               const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              const baseName = (file.name || "image").replace(/\.[^/.]+$/, "");
               resolve({
-                name: file.name,
+                name: baseName + ".jpg",
                 type: "image/jpeg",
                 size: Math.round((compressedDataUrl.length * 3) / 4),
                 dataUrl: compressedDataUrl
@@ -1895,17 +1898,51 @@
         return URL.createObjectURL(blob);
       }
 
-      function downloadFileObject(file) {
+      function ensureJpegFilename(file) {
+        const isImg = (file.type && file.type.startsWith("image/")) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || "");
+        if (!isImg) return file.name || "file";
+        const base = (file.name || "image").replace(/\.[^/.]+$/, "");
+        return base + ".jpg";
+      }
+
+      function convertDataUrlToJpeg(dataUrl) {
+        return new Promise((resolve) => {
+          if (!dataUrl || dataUrl.startsWith("data:image/jpeg")) {
+            resolve(dataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL("image/jpeg", 0.88));
+          };
+          img.onerror = function () {
+            resolve(dataUrl);
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      async function downloadFileObject(file) {
         try {
-          const blobUrl = dataUrlToBlobUrl(file.dataUrl);
+          const isImg = (file.type && file.type.startsWith("image/")) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || "");
+          const finalDataUrl = isImg ? await convertDataUrlToJpeg(file.dataUrl) : file.dataUrl;
+          const downloadName = ensureJpegFilename(file);
+          const blobUrl = dataUrlToBlobUrl(finalDataUrl);
           const a = document.createElement("a");
           a.href = blobUrl;
-          a.download = file.name || "file";
+          a.download = downloadName;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-          showToast("⬇️ بدأ تحميل الملف");
+          showToast(isImg ? "⬇️ بدأ تحميل الصورة بصيغة JPEG" : "⬇️ بدأ تحميل الملف");
         } catch (e) {
           openInStandaloneTab(file);
         }
@@ -1924,7 +1961,7 @@
           <head><meta charset="UTF-8"><title>${escapeHtml(file.name)}</title></head>
           <body style="margin:0;background:#090d16;color:#fff;font-family:sans-serif;text-align:center;">
             <div style="padding:14px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:center;gap:12px;">
-              <a href="${file.dataUrl}" download="${escapeHtml(file.name)}" style="background:#059669;color:#fff;padding:9px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">⬇️ حفظ على الجهاز</a>
+              <a href="${file.dataUrl}" download="${escapeHtml(ensureJpegFilename(file))}" style="background:#059669;color:#fff;padding:9px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">⬇️ حفظ على الجهاز</a>
               <button onclick="window.print()" style="background:#2563eb;color:#fff;padding:9px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">🖨️ طباعة</button>
             </div>
             <div style="padding:20px;">
